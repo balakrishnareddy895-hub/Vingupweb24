@@ -14,6 +14,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Unzip archive if present
+        run: |
+          if [ -f "VINGUP_CHAT_WEBSITE_2.4_VINGUP_CHAT_FINAL.zip" ]; then
+            unzip -o VINGUP_CHAT_WEBSITE_2.4_VINGUP_CHAT_FINAL.zip -d extracted_site
+          fi
+
       - name: Find project directory and validate JSON
         run: |
           MANIFEST_PATH=$(find . -name "manifest.webmanifest" -print -quit)

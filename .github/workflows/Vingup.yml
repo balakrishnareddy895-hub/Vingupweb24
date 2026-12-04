@@ -1,0 +1,43 @@
+name: Validate and Deploy PWA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files (manifest & update.json)
+        run: |
+          jq empty manifest.webmanifest
+          jq empty update.json
+          jq empty vercel.json
+
+      - name: Ensure owner-config.js exists
+        run: |
+          if [ ! -f owner-config.js ]; then
+            cp owner-config.example.js owner-config.js
+          fi
+
+  deploy-vercel:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to Vercel Production
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
+          

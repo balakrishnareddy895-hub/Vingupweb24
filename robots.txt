@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vingup_chat.app/sitemap.xml

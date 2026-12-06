@@ -1,0 +1,15 @@
+{
+  "app": "Vingup Chat",
+  "versionCode": 89,
+  "versionName": "4.10.3",
+  "apkUrl": "",
+  "mandatory": false,
+  "minSupportedVersionCode": 89,
+  "notes": [
+    "Owner-only secure release management with verified MFA.",
+    "Release authorization and audit are enforced server-side.",
+    "Normal Android update preserves app data when package ID and signing key remain unchanged."
+  ],
+  "sha256": "",
+  "playStoreUrl": ""
+}

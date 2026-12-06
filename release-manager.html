@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css"><title>Vingup Chat Owner Release Manager</title></head>
+<body>
+<main class="section" style="max-width:920px;margin:auto">
+<a class="outline-btn" href="index.html">← Back to Vingup Chat</a>
+<div class="eyebrow" style="margin-top:30px">OWNER-ONLY RELEASE MANAGER</div>
+<h1>Secure Vingup Chat app updates</h1>
+<p>This page is locked to the Vingup Chat <b>super_admin + verified MFA (AAL2)</b> account. Normal users must never receive this control.</p>
+<div id="status" class="modal-card" style="margin:18px 0">Not signed in.</div>
+<div id="login" class="modal-card" style="display:grid;gap:12px">
+<label>Owner email<input id="email" type="email" autocomplete="username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password"></label>
+<button class="gradient-btn" id="loginBtn">Owner sign in</button>
+</div>
+<div id="mfa" class="modal-card" style="display:none;grid-template-columns:1fr;gap:12px">
+<h3>Verify owner MFA</h3><p>Enter the current code from your enrolled authenticator. Release controls remain locked until AAL2 is verified.</p>
+<input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit code"><button class="gradient-btn" id="mfaBtn">Verify MFA</button>
+</div>
+<div id="release" class="modal-card" style="display:none;grid-template-columns:1fr;gap:12px">
+<h3>Publish signed release</h3>
+<label>Version code<input id="vc" type="number" min="1" value="89"></label>
+<label>Version name<input id="vn" value="4.10.3"></label>
+<label>Minimum supported version code<input id="min" type="number" min="1" value="88"></label>
+<label>Signed APK file<input id="apk" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+<label>SHA-256 (recommended: calculate before publishing)<input id="sha" placeholder="64 hex characters"></label>
+<label>Google Play Store URL (optional)<input id="playStoreUrl" type="url" placeholder="https://play.google.com/store/apps/details?id=com.vingup_chat.social.app"></label>
+<label><input id="mandatory" type="checkbox"> Mandatory release</label>
+<label>Release notes<textarea id="notes" rows="6">Security and performance update.</textarea></label>
+<button class="gradient-btn" id="publishBtn">Authorize & prepare release</button>
+<button class="outline-btn" id="signoutBtn">Owner sign out</button>
+<pre id="output" style="white-space:pre-wrap"></pre>
+</div>
+</main>
+<script src="owner-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL=window.Vingup Chat_SUPABASE_URL||'';
+const SUPABASE_ANON_KEY=window.Vingup Chat_SUPABASE_ANON_KEY||'';
+const statusEl=document.getElementById('status'); const login=document.getElementById('login'); const mfa=document.getElementById('mfa'); const release=document.getElementById('release');
+let sb=null, factorId=null, challengeId=null;
+function status(t,bad=false){statusEl.textContent=t;statusEl.style.borderColor=bad?'#ff5577':'#22d3ee'}
+async function init(){if(!SUPABASE_URL||!SUPABASE_ANON_KEY){status('Configure Vingup Chat_SUPABASE_URL and Vingup Chat_SUPABASE_ANON_KEY before using the owner release manager.',true);return} sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:true}});}
+async function ownerCheck(){const {data,error}=await sb.rpc('vingup_chat_is_owner');if(error||data!==true){status('Access denied. This account is not the verified Vingup Chat owner.',true);await sb.auth.signOut();return false}return true}
+async function startMfa(){const {data,error}=await sb.auth.mfa.listFactors();if(error){status(error.message,true);return} const verified=(data.all||[]).filter(f=>f.factor_type==='totp'&&f.status==='verified'); if(!verified.length){status('Owner MFA is not enrolled. Release controls are locked.',true);return} factorId=verified[0].id;const ch=await sb.auth.mfa.challenge({factorId});if(ch.error){status(ch.error.message,true);return}challengeId=ch.data.id;login.style.display='none';mfa.style.display='grid';status('Password accepted. Complete owner MFA to unlock release controls.')}
+document.getElementById('loginBtn').onclick=async()=>{if(!sb)return;const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;if(!email||!password)return;const r=await sb.auth.signInWithPassword({email,password});if(r.error){status(r.error.message,true);return}await startMfa()};
+document.getElementById('mfaBtn').onclick=async()=>{const code=document.getElementById('otp').value.trim();const r=await sb.auth.mfa.verify({factorId,challengeId,code});if(r.error){status('MFA verification failed.',true);return}const ok=await ownerCheck();if(!ok)return;mfa.style.display='none';release.style.display='grid';status('OWNER VERIFIED • AAL2 • Release controls unlocked.')};
+document.getElementById('signoutBtn').onclick=async()=>{await sb?.auth.signOut();release.style.display='none';login.style.display='grid';status('Owner signed out. Release controls are locked.')};
+document.getElementById('publishBtn').onclick=async()=>{if(!sb)return;const vc=Number(document.getElementById('vc').value),vn=document.getElementById('vn').value.trim(),min=Number(document.getElementById('min').value),file=document.getElementById('apk').files[0],sha=document.getElementById('sha').value.trim().toLowerCase(),playStoreUrl=document.getElementById('playStoreUrl').value.trim(),mandatory=document.getElementById('mandatory').checked,notes=document.getElementById('notes').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!file||!vn||!vc){status('Choose the signed APK and enter a version.',true);return}if(!/^[a-f0-9]{64}$/.test(sha)){status('Enter a valid SHA-256 checksum before publishing.',true);return}status('Server-authorizing owner release…');const a=await sb.rpc('vingup_chat_owner_release_authorize',{p_action:'release_publish',p_version_code:vc,p_version_name:vn});if(a.error||a.data!==true){status('Release authorization denied.',true);return}const path=`releases/${vc}-${vn}.apk`;const up=await sb.storage.from('vingup_chat-releases').upload(path,file,{upsert:true,contentType:'application/vnd.android.package-archive'});if(up.error){status('APK upload failed: '+up.error.message,true);return}const signed=await sb.storage.from('vingup_chat-releases').createSignedUrl(path,3600);if(signed.error){status('Could not create signed download URL.',true);return}const manifest={app:'Vingup Chat',versionCode:vc,versionName:vn,apkUrl:signed.data.signedUrl,playStoreUrl,sha256:sha,mandatory,minSupportedVersionCode:min,notes};document.getElementById('output').textContent=JSON.stringify(manifest,null,2);status('Owner release authorized and APK uploaded. Deploy this update.json as the active release manifest. The signed APK URL expires in 1 hour.');};
+init();
+</script>
+</body></html>

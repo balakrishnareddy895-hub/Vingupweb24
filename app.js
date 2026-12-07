@@ -1,5 +1,5 @@
 // VINGUP CHAT — SUPABASE AUTHENTICATION
-// Updated: Gmail verification and callback handling
+// Separate Login and Create Account options
 
 const SUPABASE_URL =
   'https://cazgotgxstywzcieksgi.supabase.co';
@@ -30,7 +30,7 @@ const toast = $('#toast');
 
 let authMode = 'signup';
 
-// Toast notifications
+// Notifications
 function showToast(message) {
   if (!toast) return;
 
@@ -44,39 +44,139 @@ function showToast(message) {
   }, 5000);
 }
 
-// Open login or signup
+// Update form labels
+function updateAuthLabels() {
+  const title = $('#modalTitle');
+  const description = $('#modalText');
+  const password = $('#authPass');
+  const submit = $('#authForm button[type="submit"]');
+
+  if (title) {
+    title.textContent =
+      authMode === 'login'
+        ? 'Welcome Back'
+        : 'Join Vingup Chat';
+  }
+
+  if (description) {
+    description.textContent =
+      authMode === 'login'
+        ? 'Log in to your existing account.'
+        : 'Create your new Vingup Chat account.';
+  }
+
+  if (password) {
+    password.autocomplete =
+      authMode === 'login'
+        ? 'current-password'
+        : 'new-password';
+  }
+
+  if (submit) {
+    submit.textContent =
+      authMode === 'login'
+        ? 'Login'
+        : 'Create Account';
+  }
+
+  const switchButton = $('#authModeSwitch');
+
+  if (switchButton) {
+    switchButton.textContent =
+      authMode === 'login'
+        ? 'New here? Create Account'
+        : 'Already have an account? Login';
+  }
+}
+
+// Open authentication modal
 function openModal(type) {
+  if (!modal) return;
+
   authMode = type;
+  updateAuthLabels();
 
   modal.classList.add('show');
   modal.setAttribute('aria-hidden', 'false');
 
-  $('#modalTitle').textContent =
-    type === 'login'
-      ? 'Welcome back'
-      : 'Join Vingup Chat';
-
-  $('#modalText').textContent =
-    type === 'login'
-      ? 'Log in to your Vingup Chat account.'
-      : 'Create your Vingup Chat account.';
-
-  $('#authPass').autocomplete =
-    type === 'login'
-      ? 'current-password'
-      : 'new-password';
-
-  setTimeout(() => $('#authUser').focus(), 50);
+  setTimeout(() => {
+    $('#authUser')?.focus();
+  }, 100);
 }
 
 // Close modal
 function closeModal() {
+  if (!modal) return;
+
   modal.classList.remove('show');
   modal.setAttribute('aria-hidden', 'true');
 }
 
-// Modal controls
+// Add separate Login option beside existing signup buttons
+function addLoginButtons() {
+  document.querySelectorAll('[data-modal="signup"]').forEach(button => {
+
+    if (button.dataset.loginAdded === 'true') return;
+
+    button.dataset.loginAdded = 'true';
+
+    const loginButton = document.createElement('button');
+
+    loginButton.type = 'button';
+    loginButton.textContent = 'Login';
+    loginButton.className = button.className;
+    loginButton.removeAttribute('data-modal');
+
+    loginButton.style.marginLeft = '10px';
+
+    loginButton.addEventListener('click', () => {
+      openModal('login');
+    });
+
+    button.parentNode.insertBefore(
+      loginButton,
+      button.nextSibling
+    );
+  });
+}
+
+// Add login/signup switching inside modal
+function addAuthSwitch() {
+  const form = $('#authForm');
+
+  if (!form || $('#authModeSwitch')) return;
+
+  const switchButton = document.createElement('button');
+
+  switchButton.type = 'button';
+  switchButton.id = 'authModeSwitch';
+  switchButton.textContent = 'Already have an account? Login';
+
+  switchButton.style.display = 'block';
+  switchButton.style.width = '100%';
+  switchButton.style.marginTop = '15px';
+  switchButton.style.padding = '12px';
+  switchButton.style.background = 'transparent';
+  switchButton.style.border = '1px solid #8b5cf6';
+  switchButton.style.borderRadius = '12px';
+  switchButton.style.color = 'white';
+  switchButton.style.cursor = 'pointer';
+
+  switchButton.addEventListener('click', () => {
+    authMode =
+      authMode === 'login'
+        ? 'signup'
+        : 'login';
+
+    updateAuthLabels();
+  });
+
+  form.appendChild(switchButton);
+}
+
+// Modal buttons
 document.addEventListener('click', event => {
+
   const button = event.target.closest('[data-modal]');
 
   if (button) {
@@ -89,87 +189,107 @@ document.addEventListener('click', event => {
   ) {
     closeModal();
   }
+
 });
 
+// Escape key
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     closeModal();
   }
 });
 
-// Handle registration and login
-$('#authForm').addEventListener('submit', async event => {
-  event.preventDefault();
+// Authentication form
+const authForm = $('#authForm');
 
-  const email = $('#authUser').value.trim();
-  const password = $('#authPass').value;
+if (authForm) {
 
-  const button =
-    $('#authForm button[type="submit"]');
+  authForm.addEventListener('submit', async event => {
 
-  if (!email || !password) {
-    showToast('Enter your email and password.');
-    return;
-  }
+    event.preventDefault();
 
-  button.disabled = true;
-  button.textContent = 'Please wait...';
+    const email = $('#authUser')?.value.trim();
+    const password = $('#authPass')?.value;
 
-  try {
-    let result;
+    const button =
+      $('#authForm button[type="submit"]');
 
-    if (authMode === 'signup') {
-
-      result = await db.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: REDIRECT_URL
-        }
-      });
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      if (result.data.session) {
-        showToast('Your Vingup Chat account is ready!');
-        closeModal();
-      } else {
-        showToast(
-          'Registration successful! Please verify your email using the latest Gmail confirmation link.'
-        );
-      }
-
-    } else {
-
-      result = await db.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (result.error) {
-        throw result.error;
-      }
-
-      showToast('Welcome back to Vingup Chat!');
-      closeModal();
+    if (!email || !password) {
+      showToast('Enter your email and password.');
+      return;
     }
 
-  } catch (error) {
-    console.error('Authentication error:', error);
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Please wait...';
+    }
 
-    showToast(
-      error.message || 'Authentication failed. Please try again.'
-    );
+    try {
 
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Continue';
-  }
-});
+      let result;
 
-// Detect Gmail verification and authentication callbacks
+      if (authMode === 'signup') {
+
+        result = await db.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: REDIRECT_URL
+          }
+        });
+
+        if (result.error) throw result.error;
+
+        if (result.data.session) {
+
+          showToast('Your account is ready!');
+          closeModal();
+
+        } else {
+
+          showToast(
+            'Account registration received. Please verify your email.'
+          );
+
+        }
+
+      } else {
+
+        result = await db.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (result.error) throw result.error;
+
+        showToast('Login successful! Welcome to Vingup Chat.');
+
+        closeModal();
+
+      }
+
+    } catch (error) {
+
+      console.error('Authentication error:', error);
+
+      showToast(
+        error.message || 'Authentication failed. Please try again.'
+      );
+
+    } finally {
+
+      if (button) {
+        button.disabled = false;
+        updateAuthLabels();
+      }
+
+    }
+
+  });
+
+}
+
+// Handle verification callback
 async function handleAuthCallback() {
 
   try {
@@ -178,38 +298,38 @@ async function handleAuthCallback() {
       window.location.search
     );
 
+    const hashParams = new URLSearchParams(
+      window.location.hash.replace(/^#/, '')
+    );
+
     const errorDescription =
-      params.get('error_description');
+      params.get('error_description') ||
+      hashParams.get('error_description');
 
     const errorCode =
-      params.get('error');
+      params.get('error') ||
+      hashParams.get('error');
 
     if (errorDescription || errorCode) {
+
       showToast(
         errorDescription ||
-        'Email verification failed. Please request a new confirmation email.'
+        'Email verification failed. Please request a new email.'
       );
+
       return;
     }
 
-    // Supabase JS automatically processes supported
-    // PKCE and email verification callbacks.
-
     const { data, error } = await db.auth.getSession();
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     if (data.session) {
 
-      showToast(
-        'Email verified successfully! Welcome to Vingup Chat.'
-      );
+      showToast('Welcome to Vingup Chat!');
 
       closeModal();
 
-      // Remove authentication parameters from address bar.
       window.history.replaceState(
         {},
         document.title,
@@ -220,20 +340,21 @@ async function handleAuthCallback() {
 
   } catch (error) {
 
-    console.error('Verification callback:', error);
+    console.error('Authentication callback:', error);
 
     showToast(
-      'Unable to complete verification. Please try again.'
+      'Unable to complete authentication. Please try again.'
     );
 
   }
+
 }
 
-// Listen for authentication changes
+// Authentication state changes
 db.auth.onAuthStateChange((event, session) => {
 
   if (event === 'SIGNED_IN' && session) {
-    showToast('You are signed in to Vingup Chat.');
+    console.log('Vingup Chat user signed in.');
   }
 
   if (event === 'SIGNED_OUT') {
@@ -242,48 +363,60 @@ db.auth.onAuthStateChange((event, session) => {
 
 });
 
-// Check verification callback when page loads
-window.addEventListener('load', () => {
-  handleAuthCallback();
-});
-
 // Mobile navigation
-$('#menuBtn').addEventListener('click', () => {
+const menuButton = $('#menuBtn');
+const navigation = $('#nav');
 
-  const nav = $('#nav');
+if (menuButton && navigation) {
 
-  const isOpen = nav.classList.toggle('open');
+  menuButton.addEventListener('click', () => {
 
-  $('#menuBtn').setAttribute(
-    'aria-expanded',
-    isOpen
-  );
+    const isOpen = navigation.classList.toggle('open');
 
-});
+    menuButton.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+
+  });
+
+}
 
 document.querySelectorAll('.nav a').forEach(link => {
 
   link.addEventListener('click', () => {
-    $('#nav').classList.remove('open');
-    $('#menuBtn').setAttribute('aria-expanded', 'false');
+
+    navigation?.classList.remove('open');
+
+    menuButton?.setAttribute(
+      'aria-expanded',
+      'false'
+    );
+
   });
 
 });
 
 // Explore refresh
-$('#refreshBtn').addEventListener('click', () => {
+const refreshButton = $('#refreshBtn');
 
-  const grid = $('#exploreGrid');
+if (refreshButton) {
 
-  grid.classList.add('refreshing');
+  refreshButton.addEventListener('click', () => {
 
-  setTimeout(() => {
-    grid.classList.remove('refreshing');
-  }, 500);
+    const grid = $('#exploreGrid');
 
-  showToast('Explore refreshed');
+    grid?.classList.add('refreshing');
 
-});
+    setTimeout(() => {
+      grid?.classList.remove('refreshing');
+    }, 500);
+
+    showToast('Explore refreshed');
+
+  });
+
+}
 
 // Service worker
 if ('serviceWorker' in navigator) {
@@ -334,4 +467,16 @@ async function loadReleaseLinks() {
 
 }
 
-loadReleaseLinks();
+// Initialize
+window.addEventListener('load', async () => {
+
+  addLoginButtons();
+  addAuthSwitch();
+
+  updateAuthLabels();
+
+  await handleAuthCallback();
+
+  loadReleaseLinks();
+
+});

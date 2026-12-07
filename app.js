@@ -1,13 +1,16 @@
 // ==========================================
-// VINGUP CHAT — AUTHENTICATION SYSTEM
+// VINGUP CHAT — AUTHENTICATION
 // Supabase Email + Password + TOTP MFA
 // ==========================================
 
-const SUPABASE_URL = 'https://cazgotgxstywzcieksgi.supabase.co';
+const SUPABASE_URL =
+  'https://cazgotgxstywzcieksgi.supabase.co';
 
-const SUPABASE_KEY = 'sb_publishable_vMFLo80gyjXcAwuTkNMIMw_dBNXJcqu';
+const SUPABASE_KEY =
+  'sb_publishable_vMFLo80gyjXcAwuTkNMIMw_dBNXJcqu';
 
-const REDIRECT_URL = 'https://balakrishnareddy895-hub.github.io/Vingupweb24/';
+const REDIRECT_URL =
+  'https://balakrishnareddy895-hub.github.io/Vingupweb24/';
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -25,7 +28,7 @@ let currentChallengeId = null;
 let securityBusy = false;
 
 // ==========================================
-// MESSAGE
+// NOTIFICATIONS
 // ==========================================
 
 function message(text) {
@@ -37,22 +40,14 @@ function message(text) {
 
     setTimeout(() => {
       toast.classList.remove('show');
-    }, 4500);
+    }, 4000);
   } else {
     alert(text);
   }
 }
 
 // ==========================================
-// BUTTON TEXT
-// ==========================================
-
-function setButtonText(button, text) {
-  if (button) button.textContent = text;
-}
-
-// ==========================================
-// OPEN LOGIN / SIGNUP
+// OPEN LOGIN / SIGNUP POPUP
 // ==========================================
 
 function openModal(type) {
@@ -60,7 +55,7 @@ function openModal(type) {
   authMode = type === 'login' ? 'login' : 'signup';
 
   if (!modal) {
-    alert('Login popup not found.');
+    message('Login window not found.');
     return;
   }
 
@@ -71,31 +66,28 @@ function openModal(type) {
 
   $('#modalText').textContent =
     authMode === 'login'
-      ? 'Enter your email and password.'
+      ? 'Welcome back! Enter your account details.'
       : 'Create your Vingup Chat account.';
 
   $('#authPass').value = '';
 
-  const button = $('#authForm button[type="submit"]');
+  const submitButton =
+    $('#authForm button[type="submit"]');
 
-  setButtonText(
-    button,
-    authMode === 'login' ? 'Log in' : 'Create account'
-  );
+  submitButton.textContent =
+    authMode === 'login'
+      ? 'Log in'
+      : 'Create account';
+
+  submitButton.disabled = false;
 
   const oldStep = $('#mfaStep');
+
   if (oldStep) oldStep.remove();
 
   authForm.style.display = 'block';
 
-  modal.hidden = false;
-  modal.style.display = 'flex';
-  modal.style.visibility = 'visible';
-  modal.style.opacity = '1';
-  modal.style.pointerEvents = 'auto';
-
-  modal.classList.add('open', 'active', 'show');
-  modal.setAttribute('aria-hidden', 'false');
+  // Forgot password button
 
   let forgot = $('#forgotPasswordBtn');
 
@@ -112,10 +104,55 @@ function openModal(type) {
 
     authForm.appendChild(forgot);
 
-    forgot.addEventListener('click', sendPasswordReset);
+    forgot.addEventListener(
+      'click',
+      sendPasswordReset
+    );
   }
 
   forgot.hidden = authMode !== 'login';
+
+  // SIGN IN / CREATE ACCOUNT SWITCH
+
+  let switchBtn = $('#authSwitchBtn');
+
+  if (!switchBtn) {
+
+    switchBtn = document.createElement('button');
+
+    switchBtn.id = 'authSwitchBtn';
+    switchBtn.type = 'button';
+
+    switchBtn.style.cssText =
+      'display:block;margin:15px auto;background:none;border:0;color:#75dfff;cursor:pointer;font-size:14px;';
+
+    authForm.appendChild(switchBtn);
+
+    switchBtn.addEventListener('click', () => {
+
+      openModal(
+        authMode === 'signup'
+          ? 'login'
+          : 'signup'
+      );
+
+    });
+  }
+
+  switchBtn.textContent =
+    authMode === 'signup'
+      ? 'Already have an account? Sign in'
+      : 'New to Vingup Chat? Create account';
+
+  modal.hidden = false;
+  modal.style.display = 'flex';
+  modal.style.visibility = 'visible';
+  modal.style.opacity = '1';
+  modal.style.pointerEvents = 'auto';
+
+  modal.classList.add('open', 'active', 'show');
+
+  modal.setAttribute('aria-hidden', 'false');
 }
 
 // ==========================================
@@ -126,7 +163,11 @@ function closeModal() {
 
   if (!modal) return;
 
-  modal.classList.remove('open', 'active', 'show');
+  modal.classList.remove(
+    'open',
+    'active',
+    'show'
+  );
 
   modal.setAttribute('aria-hidden', 'true');
 
@@ -135,7 +176,7 @@ function closeModal() {
 }
 
 // ==========================================
-// CONNECT ALL LOGIN BUTTONS
+// CONNECT WEBSITE BUTTONS
 // ==========================================
 
 document.addEventListener('click', event => {
@@ -143,8 +184,11 @@ document.addEventListener('click', event => {
   const target = event.target.closest('[data-modal]');
 
   if (target) {
+
     event.preventDefault();
+
     openModal(target.dataset.modal);
+
     return;
   }
 
@@ -154,32 +198,38 @@ document.addEventListener('click', event => {
   ) {
     closeModal();
   }
+
 });
 
 // ==========================================
-// FORGOT PASSWORD
+// FORGOT PASSWORD — GMAIL
 // ==========================================
 
 async function sendPasswordReset() {
 
-  const email = $('#authUser').value.trim();
+  const email = $('#authUser').value
+    .trim()
+    .toLowerCase();
 
   if (!email) {
-    message('Enter your email address first.');
+    message('Enter your Gmail address first.');
     return;
   }
 
-  const { error } = await db.auth.resetPasswordForEmail(
-    email,
-    {
-      redirectTo: REDIRECT_URL
-    }
-  );
+  const { error } =
+    await db.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: REDIRECT_URL
+      }
+    );
 
   if (error) {
     message(error.message);
   } else {
-    message('Password reset link sent. Check your Gmail.');
+    message(
+      'Password reset email sent. Check your Gmail.'
+    );
   }
 }
 
@@ -206,8 +256,6 @@ function showMfaScreen(html) {
   }
 
   step.innerHTML = html;
-
-  step.style.display = 'block';
 }
 
 // ==========================================
@@ -219,7 +267,9 @@ async function verifyCode() {
   const code = $('#mfaCode')?.value.trim();
 
   if (!code || !/^\d{6}$/.test(code)) {
+
     message('Enter the 6-digit authenticator code.');
+
     return;
   }
 
@@ -228,39 +278,43 @@ async function verifyCode() {
   button.disabled = true;
   button.textContent = 'Verifying...';
 
-  const { data, error } = await db.auth.mfa.verify({
+  const { error } = await db.auth.mfa.verify({
 
     factorId: currentFactorId,
+
     challengeId: currentChallengeId,
-    code: code
+
+    code
 
   });
 
-  button.disabled = false;
-  button.textContent = 'Verify code';
-
   if (error) {
-    message('Incorrect code. Please try again.');
+
+    button.disabled = false;
+    button.textContent = 'Verify code';
+
+    message('Incorrect code. Try again.');
+
     return;
   }
 
-  if (data) {
-    showAccount();
-    message('Vingup Chat login successful.');
-  }
+  message('Security verification successful.');
+
+  showAccount();
 }
 
 // ==========================================
-// CHALLENGE EXISTING MFA FACTOR
+// CHALLENGE EXISTING MFA
 // ==========================================
 
 async function challengeFactor(factorId) {
 
   currentFactorId = factorId;
 
-  const { data, error } = await db.auth.mfa.challenge({
-    factorId
-  });
+  const { data, error } =
+    await db.auth.mfa.challenge({
+      factorId
+    });
 
   if (error) {
     message(error.message);
@@ -270,40 +324,53 @@ async function challengeFactor(factorId) {
   currentChallengeId = data.id;
 
   showMfaScreen(`
+
     <h3>Security verification</h3>
-    <p>Open your authenticator app and enter its 6-digit code.</p>
+
+    <p>Open your authenticator app.</p>
+
+    <p>Enter your 6-digit security code.</p>
 
     <input
       id="mfaCode"
       type="text"
       inputmode="numeric"
       maxlength="6"
-      placeholder="000000"
       autocomplete="one-time-code"
+      placeholder="000000"
       style="width:100%;padding:14px;margin:15px 0;text-align:center;font-size:22px;"
     >
 
-    <button class="gradient-btn" id="verifyMfa" type="button">
+    <button
+      class="gradient-btn"
+      id="verifyMfa"
+      type="button"
+    >
       Verify code
     </button>
+
   `);
 
-  $('#verifyMfa').addEventListener('click', verifyCode);
+  $('#verifyMfa').addEventListener(
+    'click',
+    verifyCode
+  );
 }
 
 // ==========================================
-// ENROL NEW AUTHENTICATOR
+// ENROL AUTHENTICATOR
 // ==========================================
 
 async function enrollAuthenticator() {
 
-  const { data, error } = await db.auth.mfa.enroll({
+  const { data, error } =
+    await db.auth.mfa.enroll({
 
-    factorType: 'totp',
+      factorType: 'totp',
 
-    friendlyName: 'Vingup Chat Authenticator'
+      friendlyName: 'Vingup Chat Authenticator'
 
-  });
+    });
 
   if (error) {
     message(error.message);
@@ -312,37 +379,47 @@ async function enrollAuthenticator() {
 
   currentFactorId = data.id;
 
-  const qr = data.totp.qr_code;
-
   showMfaScreen(`
-    <h3>Set up two-step verification</h3>
 
-    <p>Install Google Authenticator or another compatible authenticator app.</p>
+    <h3>Activate account security</h3>
 
-    <div style="background:white;padding:12px;display:inline-block;">
-      ${qr}
-    </div>
+    <p>Install Google Authenticator or a compatible app.</p>
 
-    <p>Scan the QR code with your authenticator app.</p>
+    <img
+      id="totpQr"
+      alt="Authenticator QR code"
+      style="width:200px;height:200px;background:white;padding:10px;"
+    >
+
+    <p>Scan the QR code using your authenticator app.</p>
 
     <input
       id="mfaCode"
       type="text"
       inputmode="numeric"
       maxlength="6"
-      placeholder="Enter 6-digit code"
       autocomplete="one-time-code"
+      placeholder="Enter 6-digit code"
       style="width:100%;padding:14px;margin:15px 0;text-align:center;font-size:22px;"
     >
 
-    <button class="gradient-btn" id="verifyMfa" type="button">
+    <button
+      class="gradient-btn"
+      id="verifyMfa"
+      type="button"
+    >
       Activate security
     </button>
+
   `);
+
+  $('#totpQr').src = data.totp.qr_code;
 
   const { data: challenge, error: challengeError } =
     await db.auth.mfa.challenge({
+
       factorId: currentFactorId
+
     });
 
   if (challengeError) {
@@ -352,11 +429,14 @@ async function enrollAuthenticator() {
 
   currentChallengeId = challenge.id;
 
-  $('#verifyMfa').addEventListener('click', verifyCode);
+  $('#verifyMfa').addEventListener(
+    'click',
+    verifyCode
+  );
 }
 
 // ==========================================
-// REQUIRE MFA AFTER PASSWORD LOGIN
+// REQUIRE MFA
 // ==========================================
 
 async function requireMfa() {
@@ -370,7 +450,9 @@ async function requireMfa() {
   }
 
   if (data.currentLevel === 'aal2') {
+
     showAccount();
+
     return;
   }
 
@@ -383,28 +465,37 @@ async function requireMfa() {
   }
 
   const verifiedFactor =
-    factors.totp?.find(factor => factor.status === 'verified');
+    factors.totp?.find(
+      factor => factor.status === 'verified'
+    );
 
   if (verifiedFactor) {
+
     await challengeFactor(verifiedFactor.id);
+
   } else {
+
     await enrollAuthenticator();
+
   }
 }
 
 // ==========================================
-// REGISTRATION / LOGIN
+// REGISTRATION AND LOGIN
 // ==========================================
 
 authForm.addEventListener('submit', async event => {
 
   event.preventDefault();
 
-  const email = $('#authUser').value.trim().toLowerCase();
+  const email = $('#authUser').value
+    .trim()
+    .toLowerCase();
 
   const password = $('#authPass').value;
 
-  const button = $('#authForm button[type="submit"]');
+  const button =
+    $('#authForm button[type="submit"]');
 
   button.disabled = true;
   button.textContent = 'Please wait...';
@@ -413,40 +504,44 @@ authForm.addEventListener('submit', async event => {
 
     if (authMode === 'signup') {
 
-      const { data, error } = await db.auth.signUp({
+      const { data, error } =
+        await db.auth.signUp({
 
-        email,
-        password,
+          email,
 
-        options: {
-          emailRedirectTo: REDIRECT_URL
-        }
+          password,
 
-      });
+          options: {
+            emailRedirectTo: REDIRECT_URL
+          }
+
+        });
 
       if (error) throw error;
 
       if (!data.session) {
 
-        message('Registration successful. Verify your email using the Gmail link, then log in.');
+        message(
+          'Registration successful! Check your Gmail verification link, then return here and sign in.'
+        );
 
         closeModal();
 
         return;
       }
 
-      message('Registration successful.');
-
       await requireMfa();
 
     } else {
 
-      const { error } = await db.auth.signInWithPassword({
+      const { error } =
+        await db.auth.signInWithPassword({
 
-        email,
-        password
+          email,
 
-      });
+          password
+
+        });
 
       if (error) throw error;
 
@@ -463,7 +558,10 @@ authForm.addEventListener('submit', async event => {
     button.disabled = false;
 
     button.textContent =
-      authMode === 'login' ? 'Log in' : 'Create account';
+      authMode === 'login'
+        ? 'Log in'
+        : 'Create account';
+
   }
 
 });
@@ -494,13 +592,16 @@ function showAccount() {
 
     <div style="max-width:500px;margin:60px auto;">
 
-      <div style="font-size:55px;color:#75dfff;">V</div>
+      <div style="font-size:60px;color:#75dfff;">V</div>
 
       <h1>Welcome to Vingup Chat</h1>
 
-      <p>Your account is securely signed in.</p>
+      <p>Your account is signed in.</p>
 
-      <button class="gradient-btn" id="logoutBtn">
+      <button
+        class="gradient-btn"
+        id="logoutBtn"
+      >
         Log out
       </button>
 
@@ -510,76 +611,64 @@ function showAccount() {
 
   dashboard.style.display = 'block';
 
-  $('#logoutBtn').addEventListener('click', async () => {
+  $('#logoutBtn').addEventListener(
+    'click',
+    async () => {
 
-    await db.auth.signOut();
+      const { error } = await db.auth.signOut();
 
-    dashboard.remove();
+      if (error) {
+        message(error.message);
+        return;
+      }
 
-    message('You have logged out.');
+      dashboard.remove();
 
-  });
-}
+      message('You have logged out.');
 
-// ==========================================
-// CHECK EXISTING LOGIN
-// ==========================================
-
-async function startApp() {
-
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    message(error.message);
-    return;
-  }
-
-  if (data.session && !securityBusy) {
-
-    securityBusy = true;
-
-    try {
-      await requireMfa();
-    } finally {
-      securityBusy = false;
     }
-
-  }
+  );
 }
 
 // ==========================================
 // PASSWORD RECOVERY
 // ==========================================
 
-db.auth.onAuthStateChange((event) => {
+db.auth.onAuthStateChange(event => {
 
   if (event === 'PASSWORD_RECOVERY') {
 
-    const newPassword = prompt('Enter your new password:');
+    const newPassword = prompt(
+      'Enter your new password (minimum 6 characters):'
+    );
 
-    if (newPassword && newPassword.length >= 6) {
+    if (!newPassword || newPassword.length < 6) {
 
-      db.auth.updateUser({
-        password: newPassword
-      }).then(({ error }) => {
-
-        if (error) {
-          message(error.message);
-        } else {
-          message('Password updated successfully.');
-        }
-
-      });
-
-    } else {
       message('Password must contain at least 6 characters.');
+
+      return;
     }
+
+    db.auth.updateUser({
+
+      password: newPassword
+
+    }).then(({ error }) => {
+
+      if (error) {
+        message(error.message);
+      } else {
+        message('Password updated successfully.');
+      }
+
+    });
+
   }
 
 });
 
 // ==========================================
-// MOBILE MENU
+// MOBILE NAVIGATION
 // ==========================================
 
 const menuBtn = $('#menuBtn');
@@ -593,7 +682,9 @@ if (menuBtn && nav) {
 
     menuBtn.setAttribute(
       'aria-expanded',
-      nav.classList.contains('open') ? 'true' : 'false'
+      nav.classList.contains('open')
+        ? 'true'
+        : 'false'
     );
 
   });
@@ -617,9 +708,43 @@ if (refreshBtn) {
 }
 
 // ==========================================
-// START
+// CHECK EXISTING SESSION
+// ==========================================
+
+async function startApp() {
+
+  const { data, error } =
+    await db.auth.getSession();
+
+  if (error) {
+    message(error.message);
+    return;
+  }
+
+  if (data.session && !securityBusy) {
+
+    securityBusy = true;
+
+    try {
+
+      await requireMfa();
+
+    } finally {
+
+      securityBusy = false;
+
+    }
+
+  }
+
+}
+
+// ==========================================
+// START VINGUP CHAT
 // ==========================================
 
 startApp();
 
-console.log('Vingup Chat authentication loaded.');
+console.log(
+  'Vingup Chat authentication loaded successfully.'
+);

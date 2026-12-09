@@ -296,9 +296,31 @@ $('#authForm').addEventListener('submit', async event => {
 
     }
 
-  } catch (error) {
+    } catch (error) {
 
-    message(error.message);
+    console.error('Authentication error:', error);
+
+    const errorText = (error?.message || '').toLowerCase();
+
+    if (errorText.includes('invalid login credentials') ||
+        errorText.includes('invalid_credentials')) {
+
+      message('Incorrect email or password. Please try again.');
+
+    } else if (errorText.includes('email not confirmed')) {
+
+      message('Please verify your email before signing in.');
+
+    } else if (errorText.includes('fetch') ||
+               errorText.includes('network')) {
+
+      message('Connection problem. Please try again.');
+
+    } else {
+
+      message('Unable to sign in. Please check your details and try again.');
+
+    }
 
   } finally {
 

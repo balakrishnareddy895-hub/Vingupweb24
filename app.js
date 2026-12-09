@@ -1066,9 +1066,7 @@ async function loadPermanentPosts() {
 }
   
 function renderFeed() {
-
   const feed = $('#vFeed');
-
   if (!feed) return;
 
   if (!posts || posts.length === 0) {
@@ -1084,7 +1082,6 @@ function renderFeed() {
   }
 
   feed.innerHTML = posts.map((post, index) => {
-
     let mediaHTML = '';
 
     if (post.media_url && post.media_type === 'image') {
@@ -1110,10 +1107,19 @@ function renderFeed() {
       `;
     }
 
+    const commentsHTML = (post.comments || []).map(comment => `
+      <div class="v-comment" style="padding:8px 0;border-top:1px solid #333;">
+        <strong>${escapeHTML(comment.name)}</strong>
+        <p>${escapeHTML(comment.body)}</p>
+      </div>
+    `).join('');
+
+    const deleteButton = post.author_id === currentUser?.id
+      ? `<button data-delete="${index}">🗑 Delete</button>`
+      : '';
+
     return `
-
       <article class="v-post">
-
         <strong>${escapeHTML(post.name)}</strong>
 
         <p class="v-muted">
@@ -1127,31 +1133,33 @@ function renderFeed() {
         ${mediaHTML}
 
         <div class="v-post-actions">
-
           <button data-like="${index}">
-            ♡ ${post.likes || 0} Likes
+            ${post.likedByMe ? '❤️' : '♡'}
+            ${post.likes || 0} Likes
           </button>
 
           <button data-comment="${index}">
-            ◯ Comment
+            ◯ Comment (${(post.comments || []).length})
           </button>
 
           <button data-share="${index}">
-            ↗ Share
+            ↗ Share (${post.shares || 0})
           </button>
 
+          ${deleteButton}
         </div>
 
+        <div class="v-comments">
+          ${commentsHTML}
+        </div>
       </article>
-
     `;
-
   }).join('');
-
 }
 // ==========================================
 // EXPLORE
 // ==========================================
+  
 
 function renderExplore() {
 

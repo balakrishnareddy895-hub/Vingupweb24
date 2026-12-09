@@ -1211,22 +1211,18 @@ function switchTab(tab) {
 // ==========================================
 
 function setupDashboardEvents() {
-
   const app = $('#vingupApp');
-
   if (!app) return;
 
   app.onclick = async event => {
 
     const tab = event.target.closest('[data-tab]');
-
     if (tab) {
       switchTab(tab.dataset.tab);
       return;
     }
 
     const goto = event.target.closest('[data-goto]');
-
     if (goto) {
       switchTab(goto.dataset.goto);
       return;
@@ -1237,8 +1233,8 @@ function setupDashboardEvents() {
       return;
     }
 
+    // LOGOUT
     if (event.target.closest('#vLogout')) {
-
       const { error } = await db.auth.signOut();
 
       if (error) {
@@ -1247,174 +1243,272 @@ function setupDashboardEvents() {
       }
 
       currentUser = null;
-
       app.remove();
-
       openModal('login');
-
       message('You have logged out.');
-
       return;
     }
 
+    // LIKE / UNLIKE
     const like = event.target.closest('[data-like]');
-
     if (like) {
+      const post = posts[Number(like.dataset.like)];
+      if (!post || !currentUser) return;
 
-      const index = Number(like.dataset.like);
+      try {
+        if (post.likedByMe) {
+          const { error } = await db
+            .from('post_likes')
+            .delete()
+            .eq('post_id', post.id)
+            .eq('user_id', currentUser.id);
 
-      posts[index].likes++;
-      renderFeed();
-return;
-}
+          if (error) throw error;
+        } else {
+          const { error } = await db
+            .from('post_likes')
+            .insert({
+              post_id: post.id,
+              user_id: currentUser.id
+            });
 
-const comment = event.target.closest('[data-comment]');
+          if (error) throw error;
+        }
 
-if (comment) {
-  const index = Number(comment.dataset.comment);
-  const text = prompt('Write your comment:');
+        await loadPermanentPosts();
 
-  if (text && text.trim()) {
-    message('Comment preview: ' + text.trim());
-  }
-  return;
-}
-
-const share = event.target.closest('[data-share]');
-
-if (share) {
-  const index = Number(share.dataset.share);
-  const post = posts[index];
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: 'Vingup Chat',
-        text: post.text,
-        url: window.location.href
-      });
-    } catch (error) {
-      if (error.name !== 'AbortError') {
-        message('Unable to share this post.');
+      } catch (error) {
+        console.error('Like error:', error);
+        message('Like failed: ' + error.message);
       }
-    }
-  } else {
-    try {
-      await navigator.clipboard.writeText(
-        post.text + ' ' + window.location.href
-      );
-      message('Post link copied!');
-    } catch {
-      message('Sharing is unavailable on this device.');
-    }
-  }
-  return;
-}
 
-if (event.target.closest('#vPublish')) {
-
-  (async () => {
-
-    const input = $('#vPostInput');
-    const mediaInput = $('#vPostMedia');
-    const visibilityInput = $('#vPostVisibility');
-
-    const text = input.value.trim();
-    const file = mediaInput.files[0];
-    const visibility = visibilityInput.value;
-
-    if (!text && !file) {
-      message('Write something or select a photo/video.');
       return;
     }
 
-    if (text.length > 5000) {
-      message('Your post is too long.');
-      return;
-    }
+    // COMMENT
+    const comment = event.target.closest('[data-comment]');
+    if (comment) {
+      const post = posts[Number(comment.dataset.comment)];
+      if (!post || !currentUser) return;
 
-    if (file && !file.type.startsWith('image/') &&
-        !file.type.startsWith('video/')) {
-      message('Please select an image or video.');
-      return;
-    }
+      const text = prompt('Write your comment:');
 
-    let mediaPath = null;
-    let mediaType = null;
+      if (!text || !text.trim()) return;
 
-    try {
-
-      message('Publishing your post...');
-
-      if (file) {
-
-        mediaType = file.type.startsWith('video/')
-          ? 'video'
-          : 'image';
-
-        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-
-        mediaPath =
-          currentUser.id + '/' +
-          Date.now() + '-' + safeName;
-
-        const { error: uploadError } = await db.storage
-          .from('post-media')
-          .upload(mediaPath, file, {
-            contentType: file.type,
-            upsert: false
+      try {
+        const { error } = await db
+          .from('comments')
+          .insert({
+            post_id: post.id,
+            author_id: currentUser.id,
+            body: text.trim()
           });
 
-        if (uploadError) throw uploadError;
+        if (error) throw error;
+
+        await loadPermanentPosts();
+        message('Comment added successfully!');
+
+      } catch (error) {
+        console.error('Comment error:', error);
+        message('Comment failed: ' + error.message);
       }
 
-      const { error: postError } = await db
-        .from('posts')
-        .insert({
-          author_id: currentUser.id,
-          body: text,
-          media_path: mediaPath,
-          media_type: mediaType,
-          visibility: visibility
-        });
-
-      if (postError) throw postError;
-
-      input.value = '';
-      mediaInput.value = '';
-
-      await loadPermanentPosts();
-
-      switchTab('home');
-
-      message('Your post was published successfully! ❤️');
-
-    } catch (error) {
-
-      console.error('Publish error:', error);
-
-      if (mediaPath) {
-        await db.storage
-          .from('post-media')
-          .remove([mediaPath]);
-      }
-
-      message('Post failed: ' + error.message);
-
+      return;
     }
 
-  })();
+    // SHARE
+    const share = event.target.closest('[data-share]');
+    if (share) {
+      const post = posts[Number(share.dataset.share)];
+      if (!post || !currentUser) return;
 
-  return;
-}
+      try {
+        const { error } = await db
+          .from('post_shares')
+          .upsert(
+            {
+              post_id: post.id,
+              user_id: currentUser.id
+            },
+            {
+              onConflict: 'user_id,post_id',
+              ignoreDuplicates: true
+            }
+          );
 
-};
+        if (error) throw error;
 
+        await loadPermanentPosts();
+
+        const shareData = {
+          title: 'Vingup Chat',
+          text: post.text || 'Check out this post on Vingup Chat!',
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+          } catch (shareError) {
+            if (shareError.name !== 'AbortError') {
+              message('Share count saved, but sharing was cancelled.');
+            }
+          }
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(
+            shareData.text + ' ' + shareData.url
+          );
+          message('Post link copied!');
+        } else {
+          message('Share count saved.');
+        }
+
+      } catch (error) {
+        console.error('Share error:', error);
+        message('Share failed: ' + error.message);
+      }
+
+      return;
+    }
+
+    // DELETE OWN POST
+    const deleteButton = event.target.closest('[data-delete]');
+    if (deleteButton) {
+      const post = posts[Number(deleteButton.dataset.delete)];
+
+      if (!post || post.author_id !== currentUser?.id) {
+        message('You can only delete your own posts.');
+        return;
+      }
+
+      if (!confirm('Are you sure you want to delete this post?')) {
+        return;
+      }
+
+      try {
+        const { error } = await db
+          .from('posts')
+          .delete()
+          .eq('id', post.id)
+          .eq('author_id', currentUser.id);
+
+        if (error) throw error;
+
+        if (post.media_path) {
+          const { error: mediaError } = await db.storage
+            .from('post-media')
+            .remove([post.media_path]);
+
+          if (mediaError) {
+            console.warn('Post deleted, but media cleanup failed:', mediaError);
+          }
+        }
+
+        await loadPermanentPosts();
+        message('Your post has been deleted.');
+
+      } catch (error) {
+        console.error('Delete post error:', error);
+        message('Delete failed: ' + error.message);
+      }
+
+      return;
+    }
+
+    // PUBLISH POST
+    if (event.target.closest('#vPublish')) {
+      const input = $('#vPostInput');
+      const mediaInput = $('#vPostMedia');
+      const visibilityInput = $('#vPostVisibility');
+
+      const text = input.value.trim();
+      const file = mediaInput.files[0];
+      const visibility = visibilityInput.value;
+
+      if (!text && !file) {
+        message('Write something or select a photo/video.');
+        return;
+      }
+
+      if (text.length > 5000) {
+        message('Your post is too long.');
+        return;
+      }
+
+      if (file && !file.type.startsWith('image/') &&
+          !file.type.startsWith('video/')) {
+        message('Please select an image or video.');
+        return;
+      }
+
+      let mediaPath = null;
+      let mediaType = null;
+
+      try {
+        message('Publishing your post...');
+
+        if (file) {
+          mediaType = file.type.startsWith('video/')
+            ? 'video'
+            : 'image';
+
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+          mediaPath = currentUser.id + '/' +
+            Date.now() + '-' + safeName;
+
+          const { error: uploadError } = await db.storage
+            .from('post-media')
+            .upload(mediaPath, file, {
+              contentType: file.type,
+              upsert: false
+            });
+
+          if (uploadError) throw uploadError;
+        }
+
+        const { error: postError } = await db
+          .from('posts')
+          .insert({
+            author_id: currentUser.id,
+            body: text,
+            media_path: mediaPath,
+            media_type: mediaType,
+            visibility: visibility
+          });
+
+        if (postError) throw postError;
+
+        input.value = '';
+        mediaInput.value = '';
+
+        await loadPermanentPosts();
+        switchTab('home');
+
+        message('Your post was published successfully! ❤️');
+
+      } catch (error) {
+        console.error('Publish error:', error);
+
+        if (mediaPath) {
+          await db.storage
+            .from('post-media')
+            .remove([mediaPath]);
+        }
+
+        message('Post failed: ' + error.message);
+      }
+
+      return;
+    }
+  };
 }
 
 // ==========================================
 // AUTH SESSION MANAGEMENT
 // ==========================================
+              
 
 db.auth.onAuthStateChange((event, session) => {
 

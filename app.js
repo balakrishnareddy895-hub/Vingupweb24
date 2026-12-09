@@ -1042,5 +1042,160 @@ function setupDashboardEvents() {
       const index = Number(like.dataset.like);
 
       posts[index].likes++;
+      renderFeed();
+return;
+}
+
+const comment = event.target.closest('[data-comment]');
+
+if (comment) {
+  const index = Number(comment.dataset.comment);
+  const text = prompt('Write your comment:');
+
+  if (text && text.trim()) {
+    message('Comment preview: ' + text.trim());
+  }
+  return;
+}
+
+const share = event.target.closest('[data-share]');
+
+if (share) {
+  const index = Number(share.dataset.share);
+  const post = posts[index];
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Vingup Chat',
+        text: post.text,
+        url: window.location.href
+      });
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        message('Unable to share this post.');
+      }
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(
+        post.text + ' ' + window.location.href
+      );
+      message('Post link copied!');
+    } catch {
+      message('Sharing is unavailable on this device.');
+    }
+  }
+  return;
+}
+
+if (event.target.closest('#vPublish')) {
+  const input = $('#vPostInput');
+  const text = input.value.trim();
+
+  if (!text) {
+    message('Write something before publishing.');
+    return;
+  }
+
+  posts.unshift({
+    name: currentUser.email.split('@')[0],
+    username: '@' + currentUser.email.split('@')[0],
+    text,
+    time: 'Just now',
+    likes: 0
+  });
+
+  input.value = '';
+  renderFeed();
+  switchTab('home');
+  message('Post preview published!');
+  return;
+}
+
+};
+
+}
+
+// ==========================================
+// AUTH SESSION MANAGEMENT
+// ==========================================
+
+db.auth.onAuthStateChange((event, session) => {
+
+if (event === 'PASSWORD_RECOVERY') {
+recoveryMode = true;
+
+setTimeout(() => {
+  showRecoveryScreen();
+}, 100);
+
+return;
+
+}
+
+if (event === 'SIGNED_IN' ||
+event === 'INITIAL_SESSION' ||
+event === 'TOKEN_REFRESHED' ||
+event === 'USER_UPDATED') {
+
+if (session && !recoveryMode) {
+  showAccount(session);
+}
+
+}
+
+if (event === 'SIGNED_OUT') {
+currentUser = null;
+
+const app = $('#vingupApp');
+if (app) app.remove();
+
+}
+
+});
+
+// ==========================================
+// RESTORE EXISTING SESSION
+// ==========================================
+
+async function restoreSession() {
+
+try {
+const { data, error } = await db.auth.getSession();
+
+if (error) throw error;
+
+if (data.session && !recoveryMode) {
+  showAccount(data.session);
+}
+
+} catch (error) {
+console.error('Session restore error:', error);
+}
+
+}
+
+// ==========================================
+// START APP
+// ==========================================
+
+async function startVingup() {
+
+const hash = window.location.hash || '';
+
+if (hash.includes('type=recovery')) {
+recoveryMode = true;
+}
+
+await restoreSession();
+
+}
+
+startVingup();
+
+// ==========================================
+// END VINGUP CHAT
+// ==========================================
 
    

@@ -1229,26 +1229,99 @@ if (share) {
 }
 
 if (event.target.closest('#vPublish')) {
-  const input = $('#vPostInput');
-  const text = input.value.trim();
 
-  if (!text) {
-    message('Write something before publishing.');
-    return;
-  }
+  (async () => {
 
-  posts.unshift({
-    name: currentUser.email.split('@')[0],
-    username: '@' + currentUser.email.split('@')[0],
-    text,
-    time: 'Just now',
-    likes: 0
-  });
+    const input = $('#vPostInput');
+    const mediaInput = $('#vPostMedia');
+    const visibilityInput = $('#vPostVisibility');
 
-  input.value = '';
-  renderFeed();
-  switchTab('home');
-  message('Post preview published!');
+    const text = input.value.trim();
+    const file = mediaInput.files[0];
+    const visibility = visibilityInput.value;
+
+    if (!text && !file) {
+      message('Write something or select a photo/video.');
+      return;
+    }
+
+    if (text.length > 5000) {
+      message('Your post is too long.');
+      return;
+    }
+
+    if (file && !file.type.startsWith('image/') &&
+        !file.type.startsWith('video/')) {
+      message('Please select an image or video.');
+      return;
+    }
+
+    let mediaPath = null;
+    let mediaType = null;
+
+    try {
+
+      message('Publishing your post...');
+
+      if (file) {
+
+        mediaType = file.type.startsWith('video/')
+          ? 'video'
+          : 'image';
+
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+        mediaPath =
+          currentUser.id + '/' +
+          Date.now() + '-' + safeName;
+
+        const { error: uploadError } = await db.storage
+          .from('post-media')
+          .upload(mediaPath, file, {
+            contentType: file.type,
+            upsert: false
+          });
+
+        if (uploadError) throw uploadError;
+      }
+
+      const { error: postError } = await db
+        .from('posts')
+        .insert({
+          author_id: currentUser.id,
+          body: text,
+          media_path: mediaPath,
+          media_type: mediaType,
+          visibility: visibility
+        });
+
+      if (postError) throw postError;
+
+      input.value = '';
+      mediaInput.value = '';
+
+      await loadPermanentPosts();
+
+      switchTab('home');
+
+      message('Your post was published successfully! ❤️');
+
+    } catch (error) {
+
+      console.error('Publish error:', error);
+
+      if (mediaPath) {
+        await db.storage
+          .from('post-media')
+          .remove([mediaPath]);
+      }
+
+      message('Post failed: ' + error.message);
+
+    }
+
+  })();
+
   return;
 }
 

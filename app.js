@@ -261,19 +261,13 @@ $('#authForm').addEventListener('submit', async event => {
       if (error) throw error;
 
       if (data.session) {
-
         message('Account created successfully!');
-
         showAccount(data.session);
-
       } else {
-
         closeModal();
-
         message(
           'Account registered! Please verify your Gmail before signing in.'
         );
-
       }
 
     } else {
@@ -291,41 +285,38 @@ $('#authForm').addEventListener('submit', async event => {
       }
 
       message('Welcome back to Vingup Chat!');
-
       showAccount(data.session);
 
     }
 
-    } catch (error) {
+  } catch (error) {
 
     console.error('Authentication error:', error);
 
     const errorText = (error?.message || '').toLowerCase();
 
-    if (errorText.includes('invalid login credentials') ||
-        errorText.includes('invalid_credentials')) {
-
+    if (
+      errorText.includes('invalid login credentials') ||
+      errorText.includes('invalid_credentials')
+    ) {
       message('Incorrect email or password. Please try again.');
 
     } else if (errorText.includes('email not confirmed')) {
-
       message('Please verify your email before signing in.');
 
-    } else if (errorText.includes('fetch') ||
-               errorText.includes('network')) {
-
+    } else if (
+      errorText.includes('fetch') ||
+      errorText.includes('network')
+    ) {
       message('Connection problem. Please try again.');
 
     } else {
-
       message('Unable to sign in. Please check your details and try again.');
-
     }
 
   } finally {
 
     authBusy = false;
-
     submit.disabled = false;
 
     submit.textContent =
@@ -334,6 +325,7 @@ $('#authForm').addEventListener('submit', async event => {
         : 'Create account';
 
   }
+    
 
 });
 

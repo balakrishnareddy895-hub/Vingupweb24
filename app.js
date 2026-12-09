@@ -843,8 +843,8 @@ function showAccount(session) {
           </button>
 
           <p class="v-muted">
-            Posts are local previews, not yet saved to the database.
-          </p>
+  Share your moments with the Vingup Chat community.
+</p>
 
         </div>
 

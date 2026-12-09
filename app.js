@@ -918,6 +918,7 @@ function showAccount(session) {
   renderExplore();
 
   setupDashboardEvents();
+  loadPermanentPosts();
 
 }
 

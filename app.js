@@ -963,42 +963,84 @@ function renderFeed() {
 
   if (!feed) return;
 
-  feed.innerHTML = posts.map((post, index) => `
-
-    <article class="v-post">
-
-      <strong>${escapeHTML(post.name)}</strong>
-
-      <p class="v-muted">
-        ${escapeHTML(post.username)} · ${escapeHTML(post.time)}
-      </p>
-
-      <div class="v-post-text">
-        ${escapeHTML(post.text)}
+  if (!posts || posts.length === 0) {
+    feed.innerHTML = `
+      <div class="v-post">
+        <h3>Welcome to Vingup Chat! ✨</h3>
+        <p class="v-muted">
+          No posts yet. Be the first to share something!
+        </p>
       </div>
+    `;
+    return;
+  }
 
-      <div class="v-post-actions">
+  feed.innerHTML = posts.map((post, index) => {
 
-        <button data-like="${index}">
-          ♡ ${post.likes} Likes
-        </button>
+    let mediaHTML = '';
 
-        <button data-comment="${index}">
-          ◯ Comment
-        </button>
+    if (post.media_url && post.media_type === 'image') {
+      mediaHTML = `
+        <img
+          src="${escapeHTML(post.media_url)}"
+          alt="Vingup post image"
+          style="width:100%;border-radius:14px;margin-top:12px;"
+          loading="lazy"
+        >
+      `;
+    }
 
-        <button data-share="${index}">
-          ↗ Share
-        </button>
+    if (post.media_url && post.media_type === 'video') {
+      mediaHTML = `
+        <video
+          src="${escapeHTML(post.media_url)}"
+          controls
+          playsinline
+          preload="metadata"
+          style="width:100%;border-radius:14px;margin-top:12px;"
+        ></video>
+      `;
+    }
 
-      </div>
+    return `
 
-    </article>
+      <article class="v-post">
 
-  `).join('');
+        <strong>${escapeHTML(post.name)}</strong>
+
+        <p class="v-muted">
+          ${escapeHTML(post.username)} · ${escapeHTML(post.time)}
+        </p>
+
+        <div class="v-post-text">
+          ${escapeHTML(post.text)}
+        </div>
+
+        ${mediaHTML}
+
+        <div class="v-post-actions">
+
+          <button data-like="${index}">
+            ♡ ${post.likes || 0} Likes
+          </button>
+
+          <button data-comment="${index}">
+            ◯ Comment
+          </button>
+
+          <button data-share="${index}">
+            ↗ Share
+          </button>
+
+        </div>
+
+      </article>
+
+    `;
+
+  }).join('');
 
 }
-
 // ==========================================
 // EXPLORE
 // ==========================================

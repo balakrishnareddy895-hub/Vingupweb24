@@ -805,6 +805,38 @@ function showAccount(session) {
             maxlength="1000"
             placeholder="What's happening?">
           </textarea>
+          <div style="margin:15px 0;">
+
+  <label style="display:block;margin-bottom:8px;">
+    📷 Add photo or video
+  </label>
+
+  <input
+    type="file"
+    id="vPostMedia"
+    accept="image/*,video/*"
+    class="v-input"
+  >
+
+</div>
+
+<div style="margin:15px 0;">
+
+  <label for="vPostVisibility">
+    Post visibility
+  </label>
+
+  <select id="vPostVisibility" class="v-input">
+
+    <option value="public">🌍 Public</option>
+
+    <option value="followers">👥 Followers</option>
+
+    <option value="private">🔒 Only me</option>
+
+  </select>
+
+</div>
 
           <button class="v-gradient" id="vPublish">
             Publish post

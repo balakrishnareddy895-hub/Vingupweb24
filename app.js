@@ -1191,7 +1191,25 @@ recoveryMode = true;
 await restoreSession();
 
 }
+// KEEP DASHBOARD OPEN ON ANDROID BACK BUTTON
 
+window.addEventListener('popstate', async () => {
+
+  const { data, error } = await db.auth.getSession();
+
+  if (!error && data.session) {
+
+    showAccount(data.session);
+
+    history.pushState(
+      { vingupDashboard: true },
+      '',
+      window.location.href
+    );
+
+  }
+
+});
 startVingup();
 
 // ==========================================

@@ -1,6 +1,8 @@
+VINGUP CHAT — COMPLETE AUTHENTICATION AND DASHBOARD
+
 // ==========================================
-// VINGUP CHAT — COMPLETE AUTHENTICATION
-// Supabase Email + Password
+// VINGUP CHAT — COMPLETE APP
+// Supabase Authentication + Dashboard
 // ==========================================
 
 const SUPABASE_URL =
@@ -13,7 +15,7 @@ const REDIRECT_URL =
 'https://balakrishnareddy895-hub.github.io/Vingupweb24/';
 
 if (!window.supabase) {
-  alert('Authentication service could not load. Refresh the page.');
+  alert('Authentication service could not load.');
   throw new Error('Supabase library missing');
 }
 
@@ -32,9 +34,9 @@ const db = window.supabase.createClient(
 const $ = selector => document.querySelector(selector);
 
 let authMode = 'signup';
-let recoveryMode = false;
 let authBusy = false;
 let currentUser = null;
+let recoveryMode = false;
 
 let posts = [
   {
@@ -47,22 +49,25 @@ let posts = [
 ];
 
 // ==========================================
-// NOTIFICATION
+// MESSAGE
 // ==========================================
 
 function message(text) {
   const toast = $('#toast');
 
-  if (toast) {
-    toast.textContent = text;
-    toast.classList.add('show');
-
-    setTimeout(() => {
-      toast.classList.remove('show');
-    }, 3500);
-  } else {
+  if (!toast) {
     alert(text);
+    return;
   }
+
+  toast.textContent = text;
+  toast.classList.add('show');
+
+  clearTimeout(window.vingupToastTimer);
+
+  window.vingupToastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3500);
 }
 
 // ==========================================
@@ -75,95 +80,108 @@ function openModal(type = 'signup') {
   const form = $('#authForm');
 
   if (!modal || !form) {
-    message('Login window could not be found. Please refresh.');
+    message('Login window unavailable.');
     return;
   }
 
-  recoveryMode = false;
   authMode = type === 'login' ? 'login' : 'signup';
+  recoveryMode = false;
 
-  $('#modalTitle').textContent =
+  const title = $('#modalTitle');
+  const description = $('#modalText');
+  const password = $('#authPass');
+
+  title.textContent =
     authMode === 'login'
-      ? 'Log in to Vingup Chat'
-      : 'Join Vingup Chat';
+      ? 'Sign in to Vingup Chat'
+      : 'Create your Vingup Chat account';
 
-  $('#modalText').textContent =
+  description.textContent =
     authMode === 'login'
-      ? 'Welcome back! Sign in to continue.'
-      : 'Create your Vingup Chat account.';
+      ? 'Welcome back! Enter your Gmail and password.'
+      : 'Join Vingup Chat and create your account.';
 
-  $('#authPass').value = '';
+  password.value = '';
+
+  password.autocomplete =
+    authMode === 'login' ? 'current-password' : 'new-password';
 
   const submit = form.querySelector('[type="submit"]');
 
   submit.textContent =
-    authMode === 'login' ? 'Log in' : 'Create account';
+    authMode === 'login' ? 'Sign in' : 'Create account';
 
   submit.disabled = false;
+
   form.style.display = 'block';
 
-  // Forgot password button
+  // FORGOT PASSWORD
+
   let forgot = $('#forgotPasswordBtn');
 
   if (!forgot) {
     forgot = document.createElement('button');
+
     forgot.id = 'forgotPasswordBtn';
     forgot.type = 'button';
-    forgot.textContent = 'Forgot password?';
 
     forgot.style.cssText =
-      'display:block;margin:12px auto;background:none;border:0;color:#75dfff;cursor:pointer;';
+      'display:block;margin:15px auto;background:none;border:0;color:#75dfff;cursor:pointer;font-size:14px;';
 
     form.appendChild(forgot);
+
     forgot.addEventListener('click', sendPasswordReset);
   }
 
+  forgot.textContent = 'Forgot password?';
   forgot.hidden = authMode !== 'login';
 
-  // Switch login/signup
-  let switchBtn = $('#authSwitchBtn');
+  // SWITCH SIGNUP / LOGIN
 
-  if (!switchBtn) {
-    switchBtn = document.createElement('button');
-    switchBtn.id = 'authSwitchBtn';
-    switchBtn.type = 'button';
+  let switchButton = $('#authSwitchBtn');
 
-    switchBtn.style.cssText =
-      'display:block;margin:15px auto;background:none;border:0;color:#75dfff;cursor:pointer;';
+  if (!switchButton) {
 
-    form.appendChild(switchBtn);
+    switchButton = document.createElement('button');
 
-    switchBtn.addEventListener('click', () => {
-      openModal(authMode === 'signup' ? 'login' : 'signup');
+    switchButton.id = 'authSwitchBtn';
+    switchButton.type = 'button';
+
+    switchButton.style.cssText =
+      'display:block;margin:15px auto;background:none;border:0;color:#75dfff;cursor:pointer;font-size:14px;';
+
+    form.appendChild(switchButton);
+
+    switchButton.addEventListener('click', () => {
+      openModal(
+        authMode === 'signup' ? 'login' : 'signup'
+      );
     });
   }
 
-  switchBtn.textContent =
+  switchButton.textContent =
     authMode === 'signup'
       ? 'Already have an account? Sign in'
-      : 'New to Vingup Chat? Create account';
+      : 'New here? Create account';
 
-  // Force modal visible
+  // OPEN MODAL
+
   modal.hidden = false;
-  modal.removeAttribute('hidden');
 
-  modal.style.cssText += `
-    display:flex !important;
-    visibility:visible !important;
-    opacity:1 !important;
-    pointer-events:auto !important;
-    position:fixed !important;
-    inset:0 !important;
-    z-index:99999 !important;
-    align-items:center !important;
-    justify-content:center !important;
-    background:rgba(0,0,0,.85) !important;
-    padding:18px !important;
-  `;
+  modal.classList.add('vingup-visible', 'show');
 
-  modal.classList.add('open', 'active', 'show');
+  modal.style.setProperty('display', 'grid', 'important');
+  modal.style.setProperty('visibility', 'visible', 'important');
+  modal.style.setProperty('opacity', '1', 'important');
+  modal.style.setProperty('pointer-events', 'auto', 'important');
+  modal.style.setProperty('z-index', '999999', 'important');
+
   modal.setAttribute('aria-hidden', 'false');
+
+  document.body.style.overflow = 'hidden';
 }
+
+window.vingupOpenAuth = openModal;
 
 // ==========================================
 // CLOSE MODAL
@@ -175,36 +193,16 @@ function closeModal() {
 
   if (!modal) return;
 
-  modal.classList.remove('open', 'active', 'show');
+  modal.classList.remove('vingup-visible', 'show');
 
   modal.style.setProperty('display', 'none', 'important');
-  modal.style.setProperty('pointer-events', 'none', 'important');
 
   modal.setAttribute('aria-hidden', 'true');
+
+  document.body.style.overflow = '';
 }
 
-// ==========================================
-// BUTTON CLICK HANDLING
-// ==========================================
-
-document.addEventListener('click', event => {
-
-  const button = event.target.closest('[data-modal]');
-
-  if (button) {
-    event.preventDefault();
-    openModal(button.dataset.modal);
-    return;
-  }
-
-  if (
-    event.target.closest('#closeModal') ||
-    event.target === $('#modal')
-  ) {
-    closeModal();
-  }
-
-});
+window.vingupCloseAuth = closeModal;
 
 // ==========================================
 // PASSWORD VALIDATION
@@ -215,92 +213,107 @@ function validPassword(password) {
 }
 
 // ==========================================
-// SIGNUP AND LOGIN
+// AUTHENTICATION FORM
 // ==========================================
 
-const authForm = $('#authForm');
+$('#authForm').addEventListener('submit', async event => {
 
-if (authForm) {
+  event.preventDefault();
 
-  authForm.addEventListener('submit', async event => {
+  if (authBusy) return;
 
-    event.preventDefault();
+  const email =
+    $('#authUser').value.trim().toLowerCase();
 
-    if (authBusy) return;
+  const password =
+    $('#authPass').value;
 
-    const email = $('#authUser').value.trim().toLowerCase();
-    const password = $('#authPass').value;
+  if (!email || !password) {
+    message('Enter Gmail and password.');
+    return;
+  }
 
-    if (!email || !password) {
-      message('Enter your email and password.');
-      return;
-    }
+  if (!validPassword(password)) {
+    message('Password must contain at least 8 characters.');
+    return;
+  }
 
-    if (!validPassword(password)) {
-      message('Password must contain at least 8 characters.');
-      return;
-    }
+  const submit =
+    $('#authForm').querySelector('[type="submit"]');
 
-    const submit = authForm.querySelector('[type="submit"]');
+  authBusy = true;
 
-    authBusy = true;
-    submit.disabled = true;
-    submit.textContent = 'Please wait...';
+  submit.disabled = true;
+  submit.textContent = 'Please wait...';
 
-    try {
+  try {
 
-      if (authMode === 'signup') {
+    if (authMode === 'signup') {
 
-        const { data, error } = await db.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: REDIRECT_URL
-          }
-        });
-
-        if (error) throw error;
-
-        if (data.session) {
-          message('Account created successfully.');
-          showAccount(data.session);
-        } else {
-          message('Registration successful. Check your Gmail to confirm your account.');
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: REDIRECT_URL
         }
+      });
 
-      } else {
+      if (error) throw error;
 
-        const { data, error } =
-          await db.auth.signInWithPassword({
-            email,
-            password
-          });
+      if (data.session) {
 
-        if (error) throw error;
-
-        message('Login successful.');
+        message('Account created successfully!');
 
         showAccount(data.session);
 
+      } else {
+
+        closeModal();
+
+        message(
+          'Account registered! Please verify your Gmail before signing in.'
+        );
+
       }
 
-    } catch (error) {
+    } else {
 
-      message(error.message);
+      const { data, error } =
+        await db.auth.signInWithPassword({
+          email,
+          password
+        });
 
-    } finally {
+      if (error) throw error;
 
-      authBusy = false;
-      submit.disabled = false;
+      if (!data.session) {
+        throw new Error('Login session could not be created.');
+      }
 
-      submit.textContent =
-        authMode === 'login' ? 'Log in' : 'Create account';
+      message('Welcome back to Vingup Chat!');
+
+      showAccount(data.session);
 
     }
 
-  });
+  } catch (error) {
 
-}
+    message(error.message);
+
+  } finally {
+
+    authBusy = false;
+
+    submit.disabled = false;
+
+    submit.textContent =
+      authMode === 'login'
+        ? 'Sign in'
+        : 'Create account';
+
+  }
+
+});
 
 // ==========================================
 // FORGOT PASSWORD
@@ -308,10 +321,12 @@ if (authForm) {
 
 async function sendPasswordReset() {
 
-  const email = $('#authUser').value.trim().toLowerCase();
+  const email =
+    $('#authUser').value.trim().toLowerCase();
 
   if (!email) {
     message('Enter your Gmail address first.');
+    $('#authUser').focus();
     return;
   }
 
@@ -321,16 +336,14 @@ async function sendPasswordReset() {
 
   try {
 
-    const { error } = await db.auth.resetPasswordForEmail(
-      email,
-      {
+    const { error } =
+      await db.auth.resetPasswordForEmail(email, {
         redirectTo: REDIRECT_URL
-      }
-    );
+      });
 
     if (error) throw error;
 
-    message('Recovery email requested. Check your Gmail.');
+    message('Password recovery email sent. Check Gmail.');
 
   } catch (error) {
 
@@ -359,12 +372,13 @@ function showRecoveryScreen() {
   if (!screen) {
 
     screen = document.createElement('section');
+
     screen.id = 'recoveryScreen';
 
     screen.style.cssText = `
       position:fixed;
       inset:0;
-      z-index:100000;
+      z-index:1000000;
       background:#070810;
       color:white;
       display:flex;
@@ -385,25 +399,30 @@ function showRecoveryScreen() {
 
       <h2>Reset your password</h2>
 
-      <p>Enter your new password.</p>
+      <p>Choose a new password for your account.</p>
 
       <form id="newPasswordForm">
 
-        <input id="newPassword"
+        <input
+          id="newPassword"
           type="password"
           minlength="8"
+          autocomplete="new-password"
           placeholder="New password"
           required
           style="width:100%;padding:15px;margin:10px 0">
 
-        <input id="confirmPassword"
+        <input
+          id="confirmPassword"
           type="password"
           minlength="8"
+          autocomplete="new-password"
           placeholder="Confirm password"
           required
           style="width:100%;padding:15px;margin:10px 0">
 
-        <button type="submit"
+        <button
+          type="submit"
           id="saveNewPassword"
           class="gradient-btn">
           Save new password
@@ -422,6 +441,10 @@ function showRecoveryScreen() {
   );
 
 }
+
+// ==========================================
+// SAVE NEW PASSWORD
+// ==========================================
 
 async function saveNewPassword(event) {
 
@@ -447,10 +470,15 @@ async function saveNewPassword(event) {
 
   try {
 
-    const { data } = await db.auth.getSession();
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
 
-    if (!data.session) {
-      throw new Error('Recovery session expired. Request a new email.');
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error(
+        'Recovery session expired. Request a new recovery email.'
+      );
     }
 
     const { error } = await db.auth.updateUser({
@@ -459,15 +487,15 @@ async function saveNewPassword(event) {
 
     if (error) throw error;
 
-    $('#recoveryScreen').remove();
-
     recoveryMode = false;
+
+    $('#recoveryScreen').remove();
 
     await db.auth.signOut();
 
     openModal('login');
 
-    message('Password updated successfully.');
+    message('Password updated successfully. Please sign in.');
 
   } catch (error) {
 
@@ -655,12 +683,6 @@ function addDashboardStyles() {
     display:block;
   }
 
-  @media(min-width:700px) {
-    .v-content {
-      padding-top:28px;
-    }
-  }
-
   `;
 
   document.head.appendChild(style);
@@ -668,7 +690,7 @@ function addDashboardStyles() {
 }
 
 // ==========================================
-// SAFE HTML
+// HTML SECURITY
 // ==========================================
 
 function escapeHTML(value) {
@@ -684,31 +706,33 @@ function escapeHTML(value) {
 }
 
 // ==========================================
-// DASHBOARD
+// SHOW DASHBOARD
 // ==========================================
 
 function showAccount(session) {
 
-  if (recoveryMode) return;
+  if (recoveryMode || !session?.user) return;
 
-  if (session && session.user) {
-    currentUser = session.user;
-  }
-
-  if (!currentUser) return;
+  currentUser = session.user;
 
   closeModal();
+
   addDashboardStyles();
 
   let app = $('#vingupApp');
 
   if (!app) {
+
     app = document.createElement('div');
+
     app.id = 'vingupApp';
+
     document.body.appendChild(app);
+
   }
 
   const email = currentUser.email || 'Vingup member';
+
   const username = email.split('@')[0];
 
   app.innerHTML = `
@@ -735,12 +759,14 @@ function showAccount(session) {
         <div class="v-card">
           <h3>Welcome to Vingup Chat</h3>
           <p class="v-muted">Create, connect and inspire.</p>
+
           <button class="v-gradient" data-goto="create">
             + Create a post
           </button>
         </div>
 
         <h3>Community Feed</h3>
+
         <div id="vFeed"></div>
 
       </section>
@@ -750,9 +776,16 @@ function showAccount(session) {
         <h2 class="v-title">Explore 🌎</h2>
 
         <div class="v-card">
-          <input id="vSearch" class="v-input"
+
+          <input
+            id="vSearch"
+            class="v-input"
             placeholder="Search Vingup Chat">
-          <p class="v-muted">Discover posts and communities.</p>
+
+          <p class="v-muted">
+            Discover posts and communities.
+          </p>
+
         </div>
 
         <div id="vExploreResults"></div>
@@ -765,18 +798,20 @@ function showAccount(session) {
 
         <div class="v-card">
 
-          <textarea id="vPostInput"
+          <textarea
+            id="vPostInput"
             class="v-input"
             rows="5"
             maxlength="1000"
-            placeholder="What's happening?"></textarea>
+            placeholder="What's happening?">
+          </textarea>
 
           <button class="v-gradient" id="vPublish">
             Publish post
           </button>
 
           <p class="v-muted">
-            Posts are currently local previews.
+            Posts are local previews, not yet saved to the database.
           </p>
 
         </div>
@@ -802,10 +837,13 @@ function showAccount(session) {
 
           <div class="v-avatar"
             style="width:75px;height:75px;font-size:28px;margin:auto">
+
             ${escapeHTML(username.charAt(0).toUpperCase())}
+
           </div>
 
           <h2>${escapeHTML(username)}</h2>
+
           <p class="v-muted">${escapeHTML(email)}</p>
 
         </div>
@@ -841,10 +879,12 @@ function showAccount(session) {
       </button>
 
     </nav>
+
   `;
 
   renderFeed();
   renderExplore();
+
   setupDashboardEvents();
 
 }
@@ -920,7 +960,7 @@ function renderExplore() {
 }
 
 // ==========================================
-// DASHBOARD NAVIGATION
+// NAVIGATION
 // ==========================================
 
 function switchTab(tab) {
@@ -931,15 +971,15 @@ function switchTab(tab) {
 
   const section = $('#tab-' + tab);
 
-  if (section) {
-    section.classList.add('active');
-  }
+  if (section) section.classList.add('active');
 
   document.querySelectorAll('.v-nav button').forEach(button => {
+
     button.classList.toggle(
       'active',
       button.dataset.tab === tab
     );
+
   });
 
 }
@@ -954,12 +994,12 @@ function setupDashboardEvents() {
 
   if (!app) return;
 
-  app.addEventListener('click', async event => {
+  app.onclick = async event => {
 
-    const tabButton = event.target.closest('[data-tab]');
+    const tab = event.target.closest('[data-tab]');
 
-    if (tabButton) {
-      switchTab(tabButton.dataset.tab);
+    if (tab) {
+      switchTab(tab.dataset.tab);
       return;
     }
 
@@ -985,9 +1025,11 @@ function setupDashboardEvents() {
       }
 
       currentUser = null;
+
       app.remove();
 
       openModal('login');
+
       message('You have logged out.');
 
       return;
@@ -996,16 +1038,9 @@ function setupDashboardEvents() {
     const like = event.target.closest('[data-like]');
 
     if (like) {
+
       const index = Number(like.dataset.like);
+
       posts[index].likes++;
-      renderFeed();
-      return;
-    }
 
-    if (event.target.closest('[data-comment]')) {
-      message('Comments will be enabled after database setup.');
-      return;
-    }
-
-    if (event.target.closest('[data-share]')) {
-      message('Shari
+   

@@ -892,7 +892,71 @@ function showAccount(session) {
 // ==========================================
 // FEED
 // ==========================================
+// ==========================================
+// VINGUP CHAT — LOAD PERMANENT POSTS
+// ==========================================
 
+async function loadPermanentPosts() {
+  try {
+    const { data: postData, error: postError } = await db
+      .from('posts')
+      .select('id, author_id, body, media_path, media_type, visibility, created_at')
+      .order('created_at', { ascending: false });
+
+    if (postError) throw postError;
+
+    const authorIds = [
+      ...new Set((postData || []).map(post => post.author_id))
+    ];
+
+    let profileMap = {};
+
+    if (authorIds.length > 0) {
+      const { data: profiles, error: profileError } = await db
+        .from('profiles')
+        .select('id, username, display_name, avatar_path')
+        .in('id', authorIds);
+
+      if (profileError) throw profileError;
+
+      (profiles || []).forEach(profile => {
+        profileMap[profile.id] = profile;
+      });
+    }
+
+    posts = (postData || []).map(post => {
+      const profile = profileMap[post.author_id] || {};
+
+      let mediaUrl = null;
+
+      if (post.media_path) {
+        mediaUrl = db.storage
+          .from('post-media')
+          .getPublicUrl(post.media_path).data.publicUrl;
+      }
+
+      return {
+        id: post.id,
+        author_id: post.author_id,
+        name: profile.display_name || profile.username || 'Vingup User',
+        username: '@' + (profile.username || 'user'),
+        text: post.body || '',
+        time: new Date(post.created_at).toLocaleString(),
+        likes: 0,
+        media_path: post.media_path,
+        media_type: post.media_type,
+        media_url: mediaUrl,
+        visibility: post.visibility
+      };
+    });
+
+    renderFeed();
+
+  } catch (error) {
+    console.error('Post loading error:', error);
+    message('Unable to load posts. Please try again.');
+  }
+        }
 function renderFeed() {
 
   const feed = $('#vFeed');

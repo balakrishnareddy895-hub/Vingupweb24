@@ -952,9 +952,41 @@ async function loadPermanentPosts() {
 
     if (postError) throw postError;
 
-    const authorIds = [
-      ...new Set((postData || []).map(post => post.author_id))
-    ];
+    const postIds = (postData || []).map(post => post.id);
+
+    let likesData = [];
+    let commentsData = [];
+    let sharesData = [];
+
+    if (postIds.length > 0) {
+      const results = await Promise.all([
+        db.from('post_likes')
+          .select('post_id, user_id')
+          .in('post_id', postIds),
+
+        db.from('comments')
+          .select('id, post_id, author_id, body, created_at')
+          .in('post_id', postIds)
+          .order('created_at', { ascending: true }),
+
+        db.from('post_shares')
+          .select('post_id, user_id')
+          .in('post_id', postIds)
+      ]);
+
+      if (results[0].error) throw results[0].error;
+      if (results[1].error) throw results[1].error;
+      if (results[2].error) throw results[2].error;
+
+      likesData = results[0].data || [];
+      commentsData = results[1].data || [];
+      sharesData = results[2].data || [];
+    }
+
+    const authorIds = [...new Set([
+      ...(postData || []).map(post => post.author_id),
+      ...commentsData.map(comment => comment.author_id)
+    ])];
 
     let profileMap = {};
 
@@ -974,6 +1006,27 @@ async function loadPermanentPosts() {
     posts = (postData || []).map(post => {
       const profile = profileMap[post.author_id] || {};
 
+      const postLikes = likesData.filter(
+        item => item.post_id === post.id
+      );
+
+      const postComments = commentsData
+        .filter(item => item.post_id === post.id)
+        .map(comment => {
+          const commentProfile = profileMap[comment.author_id] || {};
+
+          return {
+            ...comment,
+            name: commentProfile.display_name ||
+                  commentProfile.username ||
+                  'Vingup User'
+          };
+        });
+
+      const postShares = sharesData.filter(
+        item => item.post_id === post.id
+      );
+
       let mediaUrl = null;
 
       if (post.media_path) {
@@ -985,11 +1038,18 @@ async function loadPermanentPosts() {
       return {
         id: post.id,
         author_id: post.author_id,
-        name: profile.display_name || profile.username || 'Vingup User',
+        name: profile.display_name ||
+              profile.username ||
+              'Vingup User',
         username: '@' + (profile.username || 'user'),
         text: post.body || '',
         time: new Date(post.created_at).toLocaleString(),
-        likes: 0,
+        likes: postLikes.length,
+        likedByMe: postLikes.some(
+          item => item.user_id === currentUser?.id
+        ),
+        comments: postComments,
+        shares: postShares.length,
         media_path: post.media_path,
         media_type: post.media_type,
         media_url: mediaUrl,
@@ -1001,9 +1061,10 @@ async function loadPermanentPosts() {
 
   } catch (error) {
     console.error('Post loading error:', error);
-    message('Unable to load posts. Please try again.');
+    message('Unable to load posts: ' + (error?.message || 'Please try again.'));
   }
-        }
+}
+  
 function renderFeed() {
 
   const feed = $('#vFeed');

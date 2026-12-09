@@ -1126,7 +1126,7 @@ function switchTab(tab) {
 // DASHBOARD EVENTS
 // ==========================================
 
-function setupDashboardEvents();{
+function setupDashboardEvents() {
 
   const app = $('#vingupApp');
 

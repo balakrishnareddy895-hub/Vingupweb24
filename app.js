@@ -1423,7 +1423,6 @@ async function loadReels() {
   }
 }
   
-
 function renderReels() {
   const feed = $('#vReelsFeed');
   if (!feed) return;
@@ -1480,11 +1479,28 @@ function renderReels() {
         </div>
 
         <div class="v-reel-actions">
-          <button type="button" data-reel-like="${index}">♡<small>Like</small></button>
-          <button type="button" data-reel-comment="${index}">💬<small>Comment</small></button>
-          <button type="button" data-reel-share="${index}">↗<small>Share</small></button>
-          <button type="button" data-reel-save="${index}">🔖<small>Save</small></button>
-          <button type="button" data-reel-more="${index}">⋯<small>More</small></button>
+          <button type="button" data-reel-like="${index}">
+            ${reel.is_liked ? '❤️' : '♡'}
+            <small>${reel.like_count || 0} Likes</small>
+          </button>
+
+          <button type="button" data-reel-comment="${index}">
+            💬
+            <small>${reel.comment_count || 0} Comments</small>
+          </button>
+
+          <button type="button" data-reel-share="${index}">
+            ↗<small>Share</small>
+          </button>
+
+          <button type="button" data-reel-save="${index}">
+            ${reel.is_saved ? '✅' : '🔖'}
+            <small>${reel.is_saved ? 'Saved' : 'Save'}</small>
+          </button>
+
+          <button type="button" data-reel-more="${index}">
+            ⋯<small>More</small>
+          </button>
         </div>
 
       </div>
@@ -1531,7 +1547,7 @@ function renderReels() {
   feed.querySelectorAll('.v-reel-item').forEach(item => {
     window.vingupReelObserver.observe(item);
   });
-}
+  }
   
 // ==========================================
 // NAVIGATION

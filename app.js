@@ -698,6 +698,224 @@ function addDashboardStyles() {
     display:block;
   }
 
+  /* ==========================================
+     VINGUP CHAT - FULL SCREEN REELS
+  ========================================== */
+
+  #vingupApp:has(#tab-reels.active) .v-header {
+    display:none;
+  }
+
+  #vingupApp:has(#tab-reels.active) .v-content {
+    max-width:none;
+    padding:0 0 75px;
+    margin:0;
+  }
+
+  #tab-reels.active {
+    width:100%;
+    min-height:100%;
+  }
+
+  #vReelsFeed {
+    width:100%;
+    min-height:100%;
+    background:#05060a;
+  }
+
+  .v-reels-header {
+    position:sticky;
+    top:0;
+    z-index:25;
+    width:100%;
+    padding:12px 16px 9px;
+    background:rgba(8,10,18,.97);
+    border-bottom:1px solid #25283b;
+  }
+
+  .v-reels-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:15px;
+    letter-spacing:1.5px;
+  }
+
+  .v-reels-heading button {
+    width:38px;
+    height:38px;
+    border:0;
+    border-radius:12px;
+    background:linear-gradient(135deg,#54cfff,#806bff);
+    color:#080a12;
+    font-size:25px;
+    cursor:pointer;
+  }
+
+  .v-reels-tabs {
+    display:flex;
+    gap:24px;
+    margin-top:12px;
+  }
+
+  .v-reels-tabs button {
+    border:0;
+    border-bottom:2px solid transparent;
+    padding:7px 2px;
+    background:none;
+    color:#9daac0;
+    font-weight:600;
+    cursor:pointer;
+  }
+
+  .v-reels-tabs button.active {
+    color:#fff;
+    border-bottom-color:#75dfff;
+  }
+
+  .v-reels-stream {
+    width:100%;
+    height:calc(100dvh - 155px);
+    min-height:420px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    scroll-snap-type:y mandatory;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    background:#000;
+  }
+
+  .v-reel-item {
+    position:relative;
+    width:100%;
+    height:calc(100dvh - 155px);
+    min-height:420px;
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    overflow:hidden;
+    background:#000;
+  }
+
+  .v-reel-stage {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+  }
+
+  .v-reel-video {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:#000;
+  }
+
+  .v-reel-actions {
+    position:absolute;
+    z-index:5;
+    right:12px;
+    bottom:95px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:19px;
+  }
+
+  .v-reel-actions button {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    border:0;
+    background:rgba(10,12,20,.35);
+    color:#fff;
+    font-size:25px;
+    cursor:pointer;
+    text-shadow:0 2px 5px #000;
+  }
+
+  .v-reel-actions small {
+    font-size:10px;
+    color:#fff;
+  }
+
+  .v-reel-actions button:disabled {
+    opacity:.5;
+  }
+
+  .v-reel-item button,
+  .v-reel-item video {
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .v-reel-item [data-reel-like] {
+    color:#fff;
+  }
+
+  .v-reel-item .v-reel-info,
+  .v-reel-item .v-reel-overlay {
+    position:absolute;
+    z-index:4;
+    left:14px;
+    right:75px;
+    bottom:24px;
+    color:#fff;
+    text-shadow:0 1px 5px #000;
+  }
+
+  .v-reel-item .v-reel-info {
+    line-height:1.5;
+  }
+
+  .v-reel-item .v-reel-caption {
+    margin-top:8px;
+    font-size:14px;
+    overflow-wrap:anywhere;
+  }
+
+  .v-reel-item .v-reel-audio {
+    margin-top:8px;
+    font-size:12px;
+  }
+
+  .v-reel-item .v-reel-creator {
+    font-weight:700;
+    margin-bottom:5px;
+  }
+
+  .v-reels-stream::-webkit-scrollbar {
+    display:none;
+  }
+
+  .v-reels-stream {
+    scrollbar-width:none;
+  }
+
+  @media (min-width:700px) {
+    #tab-reels.active {
+      max-width:520px;
+      margin:0 auto;
+    }
+
+    .v-reels-stream {
+      height:calc(100dvh - 155px);
+    }
+  }
+
+  @media (max-width:380px) {
+    .v-reel-actions {
+      right:8px;
+      gap:15px;
+    }
+
+    .v-reel-actions button {
+      font-size:22px;
+    }
+  }
+  
   `;
 
   document.head.appendChild(style);

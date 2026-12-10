@@ -1620,6 +1620,81 @@ function switchTab(tab) {
   }
 
 }
+// ==========================================
+// VINGUP REEL COMMENTS
+// ==========================================
+
+let activeCommentReel = null;
+
+async function openReelComments(reel) {
+  activeCommentReel = reel;
+
+  const panel = $('#vReelCommentsPanel');
+  const list = $('#vCommentsList');
+
+  if (!panel || !list) return;
+
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+
+  $('#vCommentsCount').textContent = reel.comment_count || 0;
+  list.innerHTML = '<p class="v-muted">Loading comments...</p>';
+
+  await loadReelComments();
+}
+
+function closeReelComments() {
+  const panel = $('#vReelCommentsPanel');
+  if (!panel) return;
+
+  panel.classList.remove('open');
+  panel.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  activeCommentReel = null;
+}
+
+async function loadReelComments() {
+  const list = $('#vCommentsList');
+
+  if (!list || !activeCommentReel) return;
+
+  try {
+    const { data, error } = await db
+      .from('reel_comments')
+      .select('id,reel_id,user_id,body,created_at')
+      .eq('reel_id', activeCommentReel.id)
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    const comments = data || [];
+
+    $('#vCommentsCount').textContent = comments.length;
+
+    if (!comments.length) {
+      list.innerHTML = '<p class="v-muted">No comments yet. Start the conversation!</p>';
+      return;
+    }
+
+    list.innerHTML = comments.map(comment => `
+      <div class="v-comment-item">
+        <div class="v-comment-avatar">
+          ${escapeHTML(comment.user_id.slice(0, 1).toUpperCase())}
+        </div>
+        <div class="v-comment-content">
+          <strong>${escapeHTML(comment.user_id.slice(0, 8))}</strong>
+          <p>${escapeHTML(comment.body)}</p>
+          <small>${new Date(comment.created_at).toLocaleString()}</small>
+        </div>
+      </div>
+    `).join('');
+
+  } catch (error) {
+    console.error('Reel comments loading error:', error);
+    list.innerHTML = '<p class="v-muted">Could not load comments. Please try again.</p>';
+  }
+}
   
 // ==========================================
 // DASHBOARD EVENTS

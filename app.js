@@ -1594,6 +1594,46 @@ function setupDashboardEvents() {
 
       return;
     }
+    
+    // REEL COMMENT
+    const reelCommentButton = event.target.closest('[data-reel-comment]');
+    if (reelCommentButton) {
+      const reel = reels[Number(reelCommentButton.dataset.reelComment)];
+      if (!reel || !currentUser) return;
+
+      const body = prompt('Write your Reel comment:');
+      if (body === null) return;
+
+      if (!body.trim()) {
+        message('Comment cannot be empty.');
+        return;
+      }
+
+      if (body.trim().length > 2000) {
+        message('Comment is too long.');
+        return;
+      }
+
+      try {
+        const { error } = await db
+          .from('reel_comments')
+          .insert({
+            reel_id: reel.id,
+            user_id: currentUser.id,
+            body: body.trim()
+          });
+
+        if (error) throw error;
+
+        message('Comment posted! 💬');
+
+      } catch (error) {
+        console.error('Reel comment error:', error);
+        message('Comment failed: ' + error.message);
+      }
+
+      return;
+    }
 
     // REEL SHARE
     const reelShareButton = event.target.closest('[data-reel-share]');

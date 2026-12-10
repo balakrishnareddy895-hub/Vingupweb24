@@ -810,8 +810,6 @@ function showAccount(session) {
       <!-- EXISTING EXPLORE SECTION -->
 
       <section id="tab-explore" class="v-section">
-      
-      <section id="tab-explore" class="v-section">
 
         <h2 class="v-title">Explore 🌎</h2>
 

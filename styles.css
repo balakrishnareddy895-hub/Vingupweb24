@@ -303,4 +303,21 @@ footer{grid-template-columns:1fr;text-align:center}
   cursor: pointer;
   backdrop-filter: blur(8px);
 }
+
+/* VINGUP REELS IMMERSIVE MODE */
+.v-content.v-reels-mode {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.v-content.v-reels-mode #tab-reels {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.v-content.v-reels-mode .v-reels-header,
+.v-content.v-reels-mode .v-reels-tabs {
+  display: none !important;
+}
+
                                                                                                                                                                                   

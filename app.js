@@ -954,6 +954,39 @@ function showAccount(session) {
 
     </main>
 
+    <!-- VINGUP REEL COMMENTS PANEL -->
+    <div id="vReelCommentsPanel" class="v-comments-panel" aria-hidden="true">
+
+      <div class="v-comments-backdrop" data-comments-close></div>
+
+      <div class="v-comments-sheet">
+
+        <div class="v-comments-handle"></div>
+
+        <div class="v-comments-header">
+          <h3>Comments <span id="vCommentsCount">0</span></h3>
+          <button type="button" data-comments-close>✕</button>
+        </div>
+
+        <div class="v-comments-tools">
+          <button type="button" class="active" data-comment-sort="top">Top</button>
+          <button type="button" data-comment-sort="latest">Latest</button>
+        </div>
+
+        <div id="vCommentsList" class="v-comments-list">
+          <p class="v-muted">Loading comments...</p>
+        </div>
+
+        <form id="vCommentsForm" class="v-comments-form">
+          <input id="vCommentsInput" class="v-input"
+            type="text" maxlength="2000"
+            placeholder="Add a comment..." required>
+          <button type="submit" class="v-gradient">Send</button>
+        </form>
+
+      </div>
+    </div>
+
     <nav class="v-nav">
 
       <button class="active" data-tab="home">

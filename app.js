@@ -1562,30 +1562,46 @@ function setupDashboardEvents() {
       return;
     }
     
-    // REEL LIKE
+   // REEL LIKE / UNLIKE
     const reelLikeButton = event.target.closest('[data-reel-like]');
     if (reelLikeButton) {
       const reel = reels[Number(reelLikeButton.dataset.reelLike)];
       if (!reel || !currentUser) return;
 
       try {
-        const { error } = await db
+        const { data: existingLike, error: checkError } = await db
           .from('reel_likes')
-          .upsert(
-            {
+          .select('id')
+          .eq('reel_id', reel.id)
+          .eq('user_id', currentUser.id)
+          .maybeSingle();
+
+        if (checkError) throw checkError;
+
+        if (existingLike) {
+          const { error } = await db
+            .from('reel_likes')
+            .delete()
+            .eq('reel_id', reel.id)
+            .eq('user_id', currentUser.id);
+
+          if (error) throw error;
+
+          reelLikeButton.innerHTML = '♡<small>Like</small>';
+          message('Like removed.');
+        } else {
+          const { error } = await db
+            .from('reel_likes')
+            .insert({
               reel_id: reel.id,
               user_id: currentUser.id
-            },
-            {
-              onConflict: 'reel_id,user_id',
-              ignoreDuplicates: true
-            }
-          );
+            });
 
-        if (error) throw error;
+          if (error) throw error;
 
-        reelLikeButton.textContent = '❤️ Like';
-        message('Reel liked! ❤️');
+          reelLikeButton.innerHTML = '❤️<small>Unlike</small>';
+          message('Reel liked! ❤️');
+        }
 
       } catch (error) {
         console.error('Reel like error:', error);
@@ -1594,6 +1610,7 @@ function setupDashboardEvents() {
 
       return;
     }
+    
     
     // REEL COMMENT
     const reelCommentButton = event.target.closest('[data-reel-comment]');

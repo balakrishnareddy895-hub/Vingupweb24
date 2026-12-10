@@ -1397,46 +1397,69 @@ function renderReels() {
 
   if (!feed) return;
 
+  // Keep the upload option visible
+  const uploadButton = `
+    <div class="v-reels-create">
+      <button class="v-gradient" data-reel-upload>
+        ＋ Create Reel
+      </button>
+    </div>
+  `;
+
   if (!reels.length) {
-    feed.innerHTML = `
+    feed.innerHTML = uploadButton + `
       <div class="v-card">
         <h3>Welcome to Vingup Reels 🎬</h3>
-        <p>No Reels yet. Be the first to upload a video!</p>
-        <button class="v-gradient" data-reel-upload>
-          + Upload a Reel
-        </button>
+        <p>No Reels yet. Be the first to upload!</p>
       </div>
     `;
     return;
   }
 
-  feed.innerHTML = reels.map(reel => `
-    <article class="v-post" style="margin-bottom:20px;">
-      <div class="v-media-stage"
-           style="height:75vh;max-height:760px;">
+  feed.innerHTML = uploadButton + reels.map((reel, index) => `
+    <article class="v-post v-reel-item"
+      style="margin-bottom:20px;"
+      data-reel-index="${index}">
+
+      <div class="v-media-stage v-reel-stage">
 
         ${reel.video_url ? `
           <video
+            class="v-reel-video"
             src="${escapeHTML(reel.video_url)}"
-            controls
             playsinline
-            preload="metadata"
-            style="width:100%;height:100%;object-fit:contain;">
-          </video>
+            loop
+            preload="${index < 2 ? 'auto' : 'metadata'}"
+            onclick="this.paused ? this.play() : this.pause()"
+          ></video>
         ` : `
-          <p class="v-muted">Video unavailable</p>
+          <div class="v-card">
+            Video unavailable
+          </div>
         `}
 
+        <div class="v-reel-overlay">
+          <div class="v-reel-caption">
+            ${escapeHTML(reel.caption || '')}
+            <p>Vingup Creator</p>
+          </div>
+        </div>
+
       </div>
 
-      <div class="v-card">
-        <p>${escapeHTML(reel.caption || '')}</p>
-        <p class="v-muted">Vingup Creator</p>
-      </div>
     </article>
   `).join('');
-}
 
+  // Smooth vertical snapping
+  feed.style.overflowY = 'auto';
+  feed.style.scrollSnapType = 'y mandatory';
+  feed.style.scrollBehavior = 'smooth';
+
+  feed.querySelectorAll('.v-reel-item').forEach(item => {
+    item.style.scrollSnapAlign = 'start';
+  });
+}
+  
 
 // ==========================================
 // NAVIGATION

@@ -1697,6 +1697,85 @@ function setupDashboardEvents() {
 
       return;
     }
+    
+    // PUBLISH REEL
+    if (event.target.closest('#vReelPublish')) {
+      const videoInput = $('#vReelVideo');
+      const captionInput = $('#vReelCaption');
+      const visibilityInput = $('#vReelVisibility');
+
+      const file = videoInput?.files?.[0];
+      const caption = captionInput?.value.trim() || '';
+      const visibility = visibilityInput?.value || 'public';
+
+      if (!file) {
+        message('Please select a video first.');
+        return;
+      }
+
+      if (!file.type.startsWith('video/')) {
+        message('Please select a valid video.');
+        return;
+      }
+
+      if (file.size > 100 * 1024 * 1024) {
+        message('Video must be smaller than 100 MB.');
+        return;
+      }
+
+      let videoPath = null;
+
+      try {
+        message('Uploading your Reel...');
+
+        const safeName = file.name.replace(
+          /[^a-zA-Z0-9._-]/g,
+          '_'
+        );
+
+        videoPath = currentUser.id + '/' +
+          Date.now() + '-' + safeName;
+
+        const { error: uploadError } = await db.storage
+          .from('reel-media')
+          .upload(videoPath, file, {
+            contentType: file.type,
+            upsert: false
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { error: reelError } = await db
+          .from('reels')
+          .insert({
+            user_id: currentUser.id,
+            video_path: videoPath,
+            caption: caption,
+            visibility: visibility,
+            shared_to_home: false
+          });
+
+        if (reelError) throw reelError;
+
+        message('Your Reel was published successfully! 🎬');
+
+        await loadReels();
+
+      } catch (error) {
+        console.error('Reel upload error:', error);
+
+        if (videoPath) {
+          await db.storage
+            .from('reel-media')
+            .remove([videoPath]);
+        }
+
+        message('Reel upload failed: ' + error.message);
+      }
+
+      return;
+    }
+    
 
     // PUBLISH POST
     if (event.target.closest('#vPublish')) {

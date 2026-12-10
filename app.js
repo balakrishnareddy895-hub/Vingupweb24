@@ -2264,6 +2264,47 @@ if (reelCommentButton) {
       return;
     }
   };
+      // SEND REEL COMMENT
+  app.addEventListener('submit', async event => {
+    if (event.target.id !== 'vCommentsForm') return;
+
+    event.preventDefault();
+
+    const input = $('#vCommentsInput');
+    const body = input.value.trim();
+
+    if (!activeCommentReel || !body || !currentUser) return;
+
+    const sendButton = event.target.querySelector('button[type="submit"]');
+    sendButton.disabled = true;
+
+    try {
+      const { error } = await db
+        .from('reel_comments')
+        .insert({
+          reel_id: activeCommentReel.id,
+          user_id: currentUser.id,
+          body: body
+        });
+
+      if (error) throw error;
+
+      input.value = '';
+
+      activeCommentReel.comment_count =
+        (activeCommentReel.comment_count || 0) + 1;
+
+      await loadReelComments();
+
+      message('Comment posted! 💬');
+
+    } catch (error) {
+      console.error('Comment submit error:', error);
+      message('Comment failed: ' + error.message);
+    } finally {
+      sendButton.disabled = false;
+    }
+  });
 }
 
 // ==========================================

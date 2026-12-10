@@ -1756,29 +1756,6 @@ async function loadReels(mode = window.vingupReelFeedMode || 'for_you') {
 
   const activeMode = window.vingupReelFeedMode || 'for_you';
 
-  const header = `
-    <div class="v-reels-header">
-      <div class="v-reels-heading">
-        <strong>VINGUP REELS</strong>
-        <button type="button" data-reel-upload aria-label="Create Reel">＋</button>
-      </div>
-
-      <div class="v-reels-tabs">
-        <button type="button"
-          data-reel-feed="for_you"
-          class="${activeMode === 'for_you' ? 'active' : ''}">
-          For You
-        </button>
-
-        <button type="button"
-          data-reel-feed="following"
-          class="${activeMode === 'following' ? 'active' : ''}">
-          Following
-        </button>
-      </div>
-    </div>
-  `;
-
   if (!reels.length) {
     feed.innerHTML = header + `
       <div class="v-reels-empty">

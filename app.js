@@ -1702,108 +1702,128 @@ async function loadReelComments() {
 // ==========================================
 
 function setupDashboardEvents() {
+
   const app = $('#vingupApp');
   if (!app) return;
 
+  // ==========================================
+  // DASHBOARD CLICK EVENTS
+  // ==========================================
+
   app.onclick = async event => {
-    app.onclick = async event => {
 
     // CLOSE REEL COMMENTS
     if (event.target.closest('[data-comments-close]')) {
       closeReelComments();
       return;
     }
-   
-      // SEND REEL COMMENT
-    const commentsForm = event.target.closest('#vCommentsForm');
-    if (commentsForm) {
+
+    // COMMENT FORM SUBMIT IS HANDLED SEPARATELY
+    if (event.target.closest('#vCommentsForm')) {
       return;
     }
 
+    // NAVIGATION
     const tab = event.target.closest('[data-tab]');
 
-    const tab = event.target.closest('[data-tab]');
     if (tab) {
       switchTab(tab.dataset.tab);
       return;
     }
 
     const goto = event.target.closest('[data-goto]');
+
     if (goto) {
       switchTab(goto.dataset.goto);
       return;
     }
-    
-  // REEL LIKE / UNLIKE
-const reelLikeButton = event.target.closest('[data-reel-like]');
-if (reelLikeButton) {
-  const reel = reels[Number(reelLikeButton.dataset.reelLike)];
-  if (!reel || !currentUser) return;
 
-  reelLikeButton.disabled = true;
+    // REEL LIKE / UNLIKE
+    const reelLikeButton = event.target.closest('[data-reel-like]');
 
-  try {
-    if (reel.is_liked) {
-      const { error } = await db
-        .from('reel_likes')
-        .delete()
-        .eq('reel_id', reel.id)
-        .eq('user_id', currentUser.id);
+    if (reelLikeButton) {
 
-      if (error) throw error;
+      const reel = reels[Number(reelLikeButton.dataset.reelLike)];
 
-      reel.is_liked = false;
-      reel.like_count = Math.max(0, (reel.like_count || 0) - 1);
+      if (!reel || !currentUser) return;
 
-      message('Like removed.');
-    } else {
-      const { error } = await db
-        .from('reel_likes')
-        .insert({
-          reel_id: reel.id,
-          user_id: currentUser.id
-        });
+      reelLikeButton.disabled = true;
 
-      if (error) throw error;
+      try {
 
-      reel.is_liked = true;
-      reel.like_count = (reel.like_count || 0) + 1;
+        if (reel.is_liked) {
 
-      message('Reel liked! ❤️');
+          const { error } = await db
+            .from('reel_likes')
+            .delete()
+            .eq('reel_id', reel.id)
+            .eq('user_id', currentUser.id);
+
+          if (error) throw error;
+
+          reel.is_liked = false;
+          reel.like_count = Math.max(0, (reel.like_count || 0) - 1);
+
+          message('Like removed.');
+
+        } else {
+
+          const { error } = await db
+            .from('reel_likes')
+            .insert({
+              reel_id: reel.id,
+              user_id: currentUser.id
+            });
+
+          if (error) throw error;
+
+          reel.is_liked = true;
+          reel.like_count = (reel.like_count || 0) + 1;
+
+          message('Reel liked! ❤️');
+        }
+
+        reelLikeButton.innerHTML = `
+          ${reel.is_liked ? '❤️' : '♡'}
+          <small>${reel.like_count} Likes</small>
+        `;
+
+      } catch (error) {
+
+        console.error('Reel like error:', error);
+        message('Like failed: ' + error.message);
+
+      } finally {
+        reelLikeButton.disabled = false;
+      }
+
+      return;
     }
 
-    reelLikeButton.innerHTML = `
-      ${reel.is_liked ? '❤️' : '♡'}
-      <small>${reel.like_count} Likes</small>
-    `;
+    // REEL COMMENTS
+    const reelCommentButton = event.target.closest('[data-reel-comment]');
 
-  } catch (error) {
-    console.error('Reel like error:', error);
-    message('Like failed: ' + error.message);
-  } finally {
-    reelLikeButton.disabled = false;
-  }
+    if (reelCommentButton) {
 
-  return;
-}
-    
-// REEL COMMENT PANEL
-const reelCommentButton = event.target.closest('[data-reel-comment]');
-if (reelCommentButton) {
-  const reel = reels[Number(reelCommentButton.dataset.reelComment)];
-  if (!reel || !currentUser) return;
+      const reel = reels[Number(reelCommentButton.dataset.reelComment)];
 
-  openReelComments(reel);
-  return;
-}
-    
+      if (!reel || !currentUser) return;
+
+      openReelComments(reel);
+      return;
+    }
+
     // SAVE REEL
     const reelSaveButton = event.target.closest('[data-reel-save]');
+
     if (reelSaveButton) {
+
       const reel = reels[Number(reelSaveButton.dataset.reelSave)];
+
       if (!reel || !currentUser) return;
 
       try {
+
         const { error } = await db
           .from('reel_saves')
           .upsert(
@@ -1820,20 +1840,26 @@ if (reelCommentButton) {
         if (error) throw error;
 
         reelSaveButton.innerHTML = '✅<small>Saved</small>';
+
         message('Reel saved successfully! 🔖');
 
       } catch (error) {
+
         console.error('Reel save error:', error);
         message('Save failed: ' + error.message);
+
       }
 
       return;
     }
-    
-  // REEL SHARE
+
+    // REEL SHARE
     const reelShareButton = event.target.closest('[data-reel-share]');
+
     if (reelShareButton) {
+
       const reel = reels[Number(reelShareButton.dataset.reelShare)];
+
       if (!reel) return;
 
       const shareData = {
@@ -1843,17 +1869,26 @@ if (reelCommentButton) {
       };
 
       try {
+
         if (navigator.share) {
+
           await navigator.share(shareData);
+
         } else if (navigator.clipboard) {
+
           await navigator.clipboard.writeText(
             shareData.text + ' ' + shareData.url
           );
+
           message('Share link copied!');
+
         } else {
+
           message('Sharing is not supported on this device.');
         }
+
       } catch (error) {
+
         if (error.name !== 'AbortError') {
           message('Share failed: ' + error.message);
         }
@@ -1861,13 +1896,17 @@ if (reelCommentButton) {
 
       return;
     }
-    
-   // OPEN REEL UPLOAD
+
+    // OPEN REEL UPLOAD
     if (event.target.closest('[data-reel-upload]')) {
+
       const feed = $('#vReelsFeed');
+
+      if (!feed) return;
 
       feed.innerHTML = `
         <div class="v-card">
+
           <h3>Upload a Vingup Reel 🎬</h3>
 
           <input
@@ -1898,6 +1937,7 @@ if (reelCommentButton) {
           <button class="v-input" data-reel-cancel>
             Cancel
           </button>
+
         </div>
       `;
 
@@ -1909,8 +1949,8 @@ if (reelCommentButton) {
       loadReels();
       return;
     }
-    
 
+    // PROFILE
     if (event.target.closest('#vProfileButton')) {
       switchTab('profile');
       return;
@@ -1918,6 +1958,7 @@ if (reelCommentButton) {
 
     // LOGOUT
     if (event.target.closest('#vLogout')) {
+
       const { error } = await db.auth.signOut();
 
       if (error) {
@@ -1926,20 +1967,29 @@ if (reelCommentButton) {
       }
 
       currentUser = null;
+
       app.remove();
+
       openModal('login');
+
       message('You have logged out.');
+
       return;
     }
 
-    // LIKE / UNLIKE
+    // POST LIKE / UNLIKE
     const like = event.target.closest('[data-like]');
+
     if (like) {
+
       const post = posts[Number(like.dataset.like)];
+
       if (!post || !currentUser) return;
 
       try {
+
         if (post.likedByMe) {
+
           const { error } = await db
             .from('post_likes')
             .delete()
@@ -1947,7 +1997,9 @@ if (reelCommentButton) {
             .eq('user_id', currentUser.id);
 
           if (error) throw error;
+
         } else {
+
           const { error } = await db
             .from('post_likes')
             .insert({
@@ -1961,17 +2013,22 @@ if (reelCommentButton) {
         await loadPermanentPosts();
 
       } catch (error) {
+
         console.error('Like error:', error);
         message('Like failed: ' + error.message);
+
       }
 
       return;
     }
 
-    // COMMENT
+    // POST COMMENT
     const comment = event.target.closest('[data-comment]');
+
     if (comment) {
+
       const post = posts[Number(comment.dataset.comment)];
+
       if (!post || !currentUser) return;
 
       const text = prompt('Write your comment:');
@@ -1979,6 +2036,7 @@ if (reelCommentButton) {
       if (!text || !text.trim()) return;
 
       try {
+
         const { error } = await db
           .from('comments')
           .insert({
@@ -1990,23 +2048,30 @@ if (reelCommentButton) {
         if (error) throw error;
 
         await loadPermanentPosts();
+
         message('Comment added successfully!');
 
       } catch (error) {
+
         console.error('Comment error:', error);
         message('Comment failed: ' + error.message);
+
       }
 
       return;
     }
 
-    // SHARE
+    // POST SHARE
     const share = event.target.closest('[data-share]');
+
     if (share) {
+
       const post = posts[Number(share.dataset.share)];
+
       if (!post || !currentUser) return;
 
       try {
+
         const { error } = await db
           .from('post_shares')
           .upsert(
@@ -2031,25 +2096,34 @@ if (reelCommentButton) {
         };
 
         if (navigator.share) {
+
           try {
             await navigator.share(shareData);
           } catch (shareError) {
+
             if (shareError.name !== 'AbortError') {
               message('Share count saved, but sharing was cancelled.');
             }
           }
+
         } else if (navigator.clipboard) {
+
           await navigator.clipboard.writeText(
             shareData.text + ' ' + shareData.url
           );
+
           message('Post link copied!');
+
         } else {
+
           message('Share count saved.');
         }
 
       } catch (error) {
+
         console.error('Share error:', error);
         message('Share failed: ' + error.message);
+
       }
 
       return;
@@ -2057,7 +2131,9 @@ if (reelCommentButton) {
 
     // DELETE OWN POST
     const deleteButton = event.target.closest('[data-delete]');
+
     if (deleteButton) {
+
       const post = posts[Number(deleteButton.dataset.delete)];
 
       if (!post || post.author_id !== currentUser?.id) {
@@ -2070,6 +2146,7 @@ if (reelCommentButton) {
       }
 
       try {
+
         const { error } = await db
           .from('posts')
           .delete()
@@ -2079,6 +2156,7 @@ if (reelCommentButton) {
         if (error) throw error;
 
         if (post.media_path) {
+
           const { error: mediaError } = await db.storage
             .from('post-media')
             .remove([post.media_path]);
@@ -2089,18 +2167,22 @@ if (reelCommentButton) {
         }
 
         await loadPermanentPosts();
+
         message('Your post has been deleted.');
 
       } catch (error) {
+
         console.error('Delete post error:', error);
         message('Delete failed: ' + error.message);
+
       }
 
       return;
     }
-    
+
     // PUBLISH REEL
     if (event.target.closest('#vReelPublish')) {
+
       const videoInput = $('#vReelVideo');
       const captionInput = $('#vReelCaption');
       const visibilityInput = $('#vReelVisibility');
@@ -2127,6 +2209,7 @@ if (reelCommentButton) {
       let videoPath = null;
 
       try {
+
         message('Uploading your Reel...');
 
         const safeName = file.name.replace(
@@ -2163,6 +2246,7 @@ if (reelCommentButton) {
         await loadReels();
 
       } catch (error) {
+
         console.error('Reel upload error:', error);
 
         if (videoPath) {
@@ -2172,17 +2256,23 @@ if (reelCommentButton) {
         }
 
         message('Reel upload failed: ' + error.message);
+
       }
 
       return;
     }
-    
 
-    // PUBLISH POST
+    // PUBLISH NORMAL POST
     if (event.target.closest('#vPublish')) {
+
       const input = $('#vPostInput');
       const mediaInput = $('#vPostMedia');
       const visibilityInput = $('#vPostVisibility');
+
+      if (!input || !mediaInput || !visibilityInput || !currentUser) {
+        message('Post form is unavailable.');
+        return;
+      }
 
       const text = input.value.trim();
       const file = mediaInput.files[0];
@@ -2198,8 +2288,11 @@ if (reelCommentButton) {
         return;
       }
 
-      if (file && !file.type.startsWith('image/') &&
-          !file.type.startsWith('video/')) {
+      if (
+        file &&
+        !file.type.startsWith('image/') &&
+        !file.type.startsWith('video/')
+      ) {
         message('Please select an image or video.');
         return;
       }
@@ -2208,14 +2301,19 @@ if (reelCommentButton) {
       let mediaType = null;
 
       try {
+
         message('Publishing your post...');
 
         if (file) {
+
           mediaType = file.type.startsWith('video/')
             ? 'video'
             : 'image';
 
-          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const safeName = file.name.replace(
+            /[^a-zA-Z0-9._-]/g,
+            '_'
+          );
 
           mediaPath = currentUser.id + '/' +
             Date.now() + '-' + safeName;
@@ -2246,11 +2344,13 @@ if (reelCommentButton) {
         mediaInput.value = '';
 
         await loadPermanentPosts();
+
         switchTab('home');
 
         message('Your post was published successfully! ❤️');
 
       } catch (error) {
+
         console.error('Publish error:', error);
 
         if (mediaPath) {
@@ -2260,26 +2360,39 @@ if (reelCommentButton) {
         }
 
         message('Post failed: ' + error.message);
+
       }
 
       return;
     }
+
   };
-      // SEND REEL COMMENT
+
+  // ==========================================
+  // REEL COMMENTS FORM
+  // ==========================================
+
   app.addEventListener('submit', async event => {
+
     if (event.target.id !== 'vCommentsForm') return;
 
     event.preventDefault();
 
     const input = $('#vCommentsInput');
+
+    if (!input) return;
+
     const body = input.value.trim();
 
     if (!activeCommentReel || !body || !currentUser) return;
 
-    const sendButton = event.target.querySelector('button[type="submit"]');
+    const sendButton =
+      event.target.querySelector('button[type="submit"]');
+
     sendButton.disabled = true;
 
     try {
+
       const { error } = await db
         .from('reel_comments')
         .insert({
@@ -2300,13 +2413,20 @@ if (reelCommentButton) {
       message('Comment posted! 💬');
 
     } catch (error) {
+
       console.error('Comment submit error:', error);
       message('Comment failed: ' + error.message);
+
     } finally {
+
       sendButton.disabled = false;
+
     }
+
   });
-}
+
+            }
+        
 
 // ==========================================
 // AUTH SESSION MANAGEMENT

@@ -1068,24 +1068,16 @@ function showAccount(session) {
     </button>
   </div>
 
-  <!-- REELS CATEGORIES -->
-  <div class="v-reels-tabs">
-    <button class="active" data-reel-filter="for-you">
-      For You
-    </button>
+ <!-- REELS CATEGORIES -->
+<div class="v-reels-tabs">
+  <button type="button" class="active" data-reel-feed="for_you">
+    For You
+  </button>
 
-    <button data-reel-filter="following">
-      Following
-    </button>
-
-    <button data-reel-filter="friends">
-      Friends
-    </button>
-
-    <button data-reel-filter="trending">
-      Trending
-    </button>
-  </div>
+  <button type="button" data-reel-feed="following">
+    Following
+  </button>
+</div>
 
   <!-- FULL SCREEN REELS FEED -->
   <div id="vReelsFeed" class="v-reels-fullscreen">

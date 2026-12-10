@@ -1458,7 +1458,46 @@ function renderReels() {
   feed.querySelectorAll('.v-reel-item').forEach(item => {
     item.style.scrollSnapAlign = 'start';
   });
+
+  // AUTOMATIC REEL PLAYBACK
+  if (window.vingupReelObserver) {
+    window.vingupReelObserver.disconnect();
+  }
+
+  window.vingupReelObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target.querySelector('video');
+
+      if (!video) return;
+
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+        video.muted = true;
+
+        video.play().catch(() => {
+          console.log('Tap to play this Reel.');
+        });
+
+        const next = entry.target.nextElementSibling;
+        const nextVideo = next?.querySelector('video');
+
+        if (nextVideo) {
+          nextVideo.preload = 'auto';
+          nextVideo.load();
+        }
+
+      } else {
+        video.pause();
+      }
+    });
+  }, {
+    threshold: [0, 0.65, 1]
+  });
+
+  feed.querySelectorAll('.v-reel-item').forEach(item => {
+    window.vingupReelObserver.observe(item);
+  });
 }
+
   
 
 // ==========================================

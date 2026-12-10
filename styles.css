@@ -286,4 +286,21 @@ footer{grid-template-columns:1fr;text-align:center}
   color: #fff;
   max-width: 85%;
 }
+/* REELS SOUND BUTTON */
+
+.v-reel-sound {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
                                                                                                                                                                                   

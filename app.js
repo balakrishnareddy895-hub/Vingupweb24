@@ -767,6 +767,57 @@ function addDashboardStyles() {
     font-weight:600;
     cursor:pointer;
   }
+  /* FIX REELS HEADER AND FEED TABS */
+
+#vReelsFeed .v-reels-header {
+  display:block !important;
+  position:relative !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  z-index:100 !important;
+  width:100%;
+  min-height:90px;
+  background:#080a12 !important;
+}
+
+#vReelsFeed .v-reels-heading {
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  justify-content:space-between;
+  align-items:center;
+}
+
+#vReelsFeed .v-reels-tabs {
+  display:flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  position:relative;
+  z-index:101;
+  justify-content:center;
+  align-items:center;
+  gap:35px;
+  min-height:42px;
+}
+
+#vReelsFeed .v-reels-tabs button {
+  display:inline-flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  color:#ffffff !important;
+  font-size:15px;
+  font-weight:700;
+  padding:10px 8px;
+  border:0;
+  border-bottom:2px solid transparent;
+  background:transparent !important;
+  cursor:pointer;
+}
+
+#vReelsFeed .v-reels-tabs button.active {
+  color:#75dfff !important;
+  border-bottom:2px solid #75dfff !important;
+}
 
   .v-reels-tabs button.active {
     color:#fff;

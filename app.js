@@ -787,27 +787,55 @@ function showAccount(session) {
 
       <!-- ADD REELS SECTION HERE -->
 
-      <section id="tab-reels" class="v-section">
+    <section id="tab-reels" class="v-section">
 
-        <h2 class="v-title">Vingup Reels 🎬</h2>
+  <!-- REELS HEADER -->
+  <div class="v-reels-header">
+    <h2 class="v-title">Vingup Reels 🎬</h2>
 
-        <div id="vReelsFeed">
+    <button class="v-gradient" data-reel-upload>
+      ＋ Create Reel
+    </button>
+  </div>
 
-          <div class="v-card">
-            <h3>Welcome to Vingup Reels</h3>
-            <p class="v-muted">
-              Short videos, creativity and moments from your community.
-            </p>
-            <p class="v-muted">
-              Reels video feed will appear here.
-            </p>
-          </div>
+  <!-- REELS CATEGORIES -->
+  <div class="v-reels-tabs">
+    <button class="active" data-reel-filter="for-you">
+      For You
+    </button>
 
-        </div>
+    <button data-reel-filter="following">
+      Following
+    </button>
 
-      </section>
+    <button data-reel-filter="friends">
+      Friends
+    </button>
 
-      <!-- EXISTING EXPLORE SECTION -->
+    <button data-reel-filter="trending">
+      Trending
+    </button>
+  </div>
+
+  <!-- FULL SCREEN REELS FEED -->
+  <div id="vReelsFeed" class="v-reels-fullscreen">
+
+    <div class="v-card">
+      <h3>Welcome to Vingup Reels ✨</h3>
+      <p class="v-muted">
+        Discover videos, creativity and moments from your community.
+      </p>
+
+      <button class="v-gradient" data-reel-upload>
+        ＋ Upload your first Reel
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+   <!-- EXISTING EXPLORE SECTION -->
 
       <section id="tab-explore" class="v-section">
 

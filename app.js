@@ -1634,8 +1634,41 @@ function setupDashboardEvents() {
 
       return;
     }
+    
+    // SAVE REEL
+    const reelSaveButton = event.target.closest('[data-reel-save]');
+    if (reelSaveButton) {
+      const reel = reels[Number(reelSaveButton.dataset.reelSave)];
+      if (!reel || !currentUser) return;
 
-    // REEL SHARE
+      try {
+        const { error } = await db
+          .from('reel_saves')
+          .upsert(
+            {
+              reel_id: reel.id,
+              user_id: currentUser.id
+            },
+            {
+              onConflict: 'reel_id,user_id',
+              ignoreDuplicates: true
+            }
+          );
+
+        if (error) throw error;
+
+        reelSaveButton.innerHTML = '✅<small>Saved</small>';
+        message('Reel saved successfully! 🔖');
+
+      } catch (error) {
+        console.error('Reel save error:', error);
+        message('Save failed: ' + error.message);
+      }
+
+      return;
+    }
+    
+  // REEL SHARE
     const reelShareButton = event.target.closest('[data-reel-share]');
     if (reelShareButton) {
       const reel = reels[Number(reelShareButton.dataset.reelShare)];

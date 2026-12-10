@@ -390,7 +390,97 @@ footer{grid-template-columns:1fr;text-align:center}
 .v-reel-caption {
   padding-right: 65px;
 }
+/* VINGUP REEL COMMENTS PANEL */
 
+.v-comments-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0,0,0,.72);
+  backdrop-filter: blur(6px);
+}
+
+.v-comments-panel.open {
+  display: flex;
+}
+
+.v-comments-box {
+  width: 100%;
+  max-width: 600px;
+  height: 75dvh;
+  background: #11121d;
+  border: 1px solid rgba(160,100,255,.35);
+  border-radius: 22px 22px 0 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+}
+
+.v-comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #333;
+}
+
+.v-comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px 0;
+}
+
+.v-comment-item {
+  padding: 12px 0;
+  border-bottom: 1px solid #292936;
+}
+
+.v-comment-user {
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.v-comment-body {
+  color: #e5e5ed;
+  overflow-wrap: anywhere;
+}
+
+.v-comments-form {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.v-comments-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 25px;
+  border: 1px solid #555;
+  background: #20212d;
+  color: white;
+  outline: none;
+}
+
+.v-comments-submit {
+  border: 0;
+  border-radius: 25px;
+  padding: 0 18px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(120deg,#713cff,#a12cff);
+}
+
+.v-comments-close {
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+}
 
 
                                                                                                                                                                                   

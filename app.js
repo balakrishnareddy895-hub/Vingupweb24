@@ -1784,6 +1784,14 @@ function setupDashboardEvents() {
   // ==========================================
 
   app.onclick = async event => {
+        // REELS FEED TABS
+    const feedTab = event.target.closest('[data-reel-feed]');
+
+    if (feedTab) {
+      const mode = feedTab.dataset.reelFeed;
+      loadReels(mode);
+      return;
+    }
 
     // CLOSE REEL COMMENTS
     if (event.target.closest('[data-comments-close]')) {

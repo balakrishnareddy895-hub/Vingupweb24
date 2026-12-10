@@ -1346,7 +1346,6 @@ let reels = [];
 
 async function loadReels() {
   const feed = $('#vReelsFeed');
-
   if (!feed || !currentUser) return;
 
   feed.innerHTML = `
@@ -1362,19 +1361,51 @@ async function loadReels() {
 
     if (error) throw error;
 
-    reels = await Promise.all((data || []).map(async reel => {
-      const { data: signed, error: signedError } =
-        await db.storage
-          .from('reel-media')
-          .createSignedUrl(reel.video_path, 3600);
+    const reelList = data || [];
 
-      if (signedError) {
-        console.warn('Reel video unavailable:', signedError);
+    reels = await Promise.all(reelList.map(async reel => {
+      const [signedResult, likesResult, commentsResult, myLikeResult, mySaveResult] =
+        await Promise.all([
+          db.storage.from('reel-media')
+            .createSignedUrl(reel.video_path, 3600),
+
+          db.from('reel_likes')
+            .select('id', { count: 'exact', head: true })
+            .eq('reel_id', reel.id),
+
+          db.from('reel_comments')
+            .select('id', { count: 'exact', head: true })
+            .eq('reel_id', reel.id),
+
+          db.from('reel_likes')
+            .select('id')
+            .eq('reel_id', reel.id)
+            .eq('user_id', currentUser.id)
+            .maybeSingle(),
+
+          db.from('reel_saves')
+            .select('id')
+            .eq('reel_id', reel.id)
+            .eq('user_id', currentUser.id)
+            .maybeSingle()
+        ]);
+
+      if (signedResult.error) {
+        console.warn('Reel video unavailable:', signedResult.error);
       }
+
+      if (likesResult.error) throw likesResult.error;
+      if (commentsResult.error) throw commentsResult.error;
+      if (myLikeResult.error) throw myLikeResult.error;
+      if (mySaveResult.error) throw mySaveResult.error;
 
       return {
         ...reel,
-        video_url: signed?.signedUrl || ''
+        video_url: signedResult.data?.signedUrl || '',
+        like_count: likesResult.count || 0,
+        comment_count: commentsResult.count || 0,
+        is_liked: !!myLikeResult.data,
+        is_saved: !!mySaveResult.data
       };
     }));
 
@@ -1391,6 +1422,7 @@ async function loadReels() {
     `;
   }
 }
+  
 
 function renderReels() {
   const feed = $('#vReelsFeed');

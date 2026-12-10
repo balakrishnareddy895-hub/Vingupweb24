@@ -1562,7 +1562,72 @@ function setupDashboardEvents() {
       return;
     }
     
-    // OPEN REEL UPLOAD
+    // REEL LIKE
+    const reelLikeButton = event.target.closest('[data-reel-like]');
+    if (reelLikeButton) {
+      const reel = reels[Number(reelLikeButton.dataset.reelLike)];
+      if (!reel || !currentUser) return;
+
+      try {
+        const { error } = await db
+          .from('reel_likes')
+          .upsert(
+            {
+              reel_id: reel.id,
+              user_id: currentUser.id
+            },
+            {
+              onConflict: 'reel_id,user_id',
+              ignoreDuplicates: true
+            }
+          );
+
+        if (error) throw error;
+
+        reelLikeButton.textContent = '❤️ Like';
+        message('Reel liked! ❤️');
+
+      } catch (error) {
+        console.error('Reel like error:', error);
+        message('Like failed: ' + error.message);
+      }
+
+      return;
+    }
+
+    // REEL SHARE
+    const reelShareButton = event.target.closest('[data-reel-share]');
+    if (reelShareButton) {
+      const reel = reels[Number(reelShareButton.dataset.reelShare)];
+      if (!reel) return;
+
+      const shareData = {
+        title: 'Vingup Chat Reel',
+        text: reel.caption || 'Watch this Reel on Vingup Chat!',
+        url: window.location.href
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(
+            shareData.text + ' ' + shareData.url
+          );
+          message('Share link copied!');
+        } else {
+          message('Sharing is not supported on this device.');
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          message('Share failed: ' + error.message);
+        }
+      }
+
+      return;
+    }
+    
+   // OPEN REEL UPLOAD
     if (event.target.closest('[data-reel-upload]')) {
       const feed = $('#vReelsFeed');
 

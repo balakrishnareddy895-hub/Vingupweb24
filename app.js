@@ -1394,10 +1394,8 @@ async function loadReels() {
 
 function renderReels() {
   const feed = $('#vReelsFeed');
-
   if (!feed) return;
 
-  // Keep the upload option visible
   const uploadButton = `
     <div class="v-reels-create">
       <button class="v-gradient" data-reel-upload>
@@ -1418,36 +1416,29 @@ function renderReels() {
 
   feed.innerHTML = uploadButton + reels.map((reel, index) => `
     <article class="v-post v-reel-item"
-      style="margin-bottom:20px;"
       data-reel-index="${index}">
 
       <div class="v-media-stage v-reel-stage">
 
         ${reel.video_url ? `
-    <video
-  class="v-reel-video"
-  src="${escapeHTML(reel.video_url)}"
-  playsinline
-  loop
-  muted
-  preload="${index < 2 ? 'auto' : 'metadata'}"
-  onclick="this.paused ? this.play() : this.pause()"
-></video>
+          <video
+            class="v-reel-video"
+            src="${escapeHTML(reel.video_url)}"
+            playsinline
+            loop
+            muted
+            preload="${index < 2 ? 'auto' : 'metadata'}"
+            onclick="this.paused ? this.play() : this.pause()"
+          ></video>
 
-<button
-  class="v-reel-sound"
-  type="button"
-  onclick="
-    const video = this.parentElement.querySelector('video');
-    video.muted = !video.muted;
-    this.textContent = video.muted ? '🔇' : '🔊';
-  "
->🔇</button>
-        ` : `
-          <div class="v-card">
-            Video unavailable
-          </div>
-        `}
+          <button class="v-reel-sound" type="button"
+            onclick="
+              const video = this.parentElement.querySelector('video');
+              video.muted = !video.muted;
+              this.textContent = video.muted ? '🔇' : '🔊';
+            "
+          >🔇</button>
+        ` : `<div class="v-card">Video unavailable</div>`}
 
         <div class="v-reel-overlay">
           <div class="v-reel-caption">
@@ -1456,12 +1447,18 @@ function renderReels() {
           </div>
         </div>
 
-      </div>
+        <div class="v-reel-actions">
+          <button type="button" data-reel-like="${index}">♡<small>Like</small></button>
+          <button type="button" data-reel-comment="${index}">💬<small>Comment</small></button>
+          <button type="button" data-reel-share="${index}">↗<small>Share</small></button>
+          <button type="button" data-reel-save="${index}">🔖<small>Save</small></button>
+          <button type="button" data-reel-more="${index}">⋯<small>More</small></button>
+        </div>
 
+      </div>
     </article>
   `).join('');
 
-  // Smooth vertical snapping
   feed.style.overflowY = 'auto';
   feed.style.scrollSnapType = 'y mandatory';
   feed.style.scrollBehavior = 'smooth';
@@ -1470,7 +1467,6 @@ function renderReels() {
     item.style.scrollSnapAlign = 'start';
   });
 
-  // AUTOMATIC REEL PLAYBACK
   if (window.vingupReelObserver) {
     window.vingupReelObserver.disconnect();
   }
@@ -1478,12 +1474,9 @@ function renderReels() {
   window.vingupReelObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       const video = entry.target.querySelector('video');
-
       if (!video) return;
 
       if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
-        video.muted = true;
-
         video.play().catch(() => {
           console.log('Tap to play this Reel.');
         });
@@ -1495,7 +1488,6 @@ function renderReels() {
           nextVideo.preload = 'auto';
           nextVideo.load();
         }
-
       } else {
         video.pause();
       }
@@ -1508,9 +1500,7 @@ function renderReels() {
     window.vingupReelObserver.observe(item);
   });
 }
-
   
-
 // ==========================================
 // NAVIGATION
 // ==========================================

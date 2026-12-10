@@ -219,6 +219,7 @@ function validPassword(password) {
 $('#authForm').addEventListener('submit', async event => {
 
   event.preventDefault();
+  alert('Vingup login handler is running');
 
   if (authBusy) return;
 

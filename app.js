@@ -1460,6 +1460,55 @@ function setupDashboardEvents() {
       switchTab(goto.dataset.goto);
       return;
     }
+    
+    // OPEN REEL UPLOAD
+    if (event.target.closest('[data-reel-upload]')) {
+      const feed = $('#vReelsFeed');
+
+      feed.innerHTML = `
+        <div class="v-card">
+          <h3>Upload a Vingup Reel 🎬</h3>
+
+          <input
+            type="file"
+            id="vReelVideo"
+            accept="video/mp4,video/webm,video/quicktime,video/x-m4v"
+            class="v-input"
+          >
+
+          <textarea
+            id="vReelCaption"
+            class="v-input"
+            rows="3"
+            maxlength="1000"
+            placeholder="Write a caption for your Reel..."
+          ></textarea>
+
+          <select id="vReelVisibility" class="v-input">
+            <option value="public">🌍 Public</option>
+            <option value="followers">👥 Followers</option>
+            <option value="private">🔒 Only me</option>
+          </select>
+
+          <button class="v-gradient" id="vReelPublish">
+            Publish Reel
+          </button>
+
+          <button class="v-input" data-reel-cancel>
+            Cancel
+          </button>
+        </div>
+      `;
+
+      return;
+    }
+
+    // CANCEL REEL UPLOAD
+    if (event.target.closest('[data-reel-cancel]')) {
+      loadReels();
+      return;
+    }
+    
 
     if (event.target.closest('#vProfileButton')) {
       switchTab('profile');

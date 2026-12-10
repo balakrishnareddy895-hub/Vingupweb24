@@ -784,8 +784,6 @@ function showAccount(session) {
         <div id="vFeed"></div>
 
       </section>
-      
-      </section>
 
       <!-- ADD REELS SECTION HERE -->
 

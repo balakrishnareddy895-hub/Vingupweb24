@@ -1081,84 +1081,184 @@ function renderFeed() {
     return;
   }
 
-  feed.innerHTML = posts.map((post, index) => {
-    let mediaHTML = '';
+  feed.innerHTML = `
+    <style>
+      .v-media-stage {
+        position: relative;
+        width: 100%;
+        height: min(76vh, 760px);
+        min-height: 320px;
+        margin-top: 12px;
+        background: #000;
+        border-radius: 16px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        touch-action: manipulation;
+      }
 
-    if (post.media_url && post.media_type === 'image') {
-      mediaHTML = `
-        <img
-          src="${escapeHTML(post.media_url)}"
-          alt="Vingup post image"
-          style="width:100%;border-radius:14px;margin-top:12px;"
-          loading="lazy"
-        >
+      .v-media-stage img,
+      .v-media-stage video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        background: #000;
+      }
+
+      .v-double-heart {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        font-size: 100px;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .v-double-heart.animate {
+        animation: vHeartPop .8s ease-out;
+      }
+
+      @keyframes vHeartPop {
+        0% { transform: translate(-50%, -50%) scale(.2); opacity: 0; }
+        30% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+        65% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+      }
+
+      .v-post-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .v-post-actions button {
+        cursor: pointer;
+        border-radius: 20px;
+      }
+    </style>
+
+    ${posts.map((post, index) => {
+      let mediaHTML = '';
+
+      if (post.media_url && post.media_type === 'image') {
+        mediaHTML = `
+          <div class="v-media-stage"
+               ondblclick="handlePostDoubleTap(${index})">
+            <img
+              src="${escapeHTML(post.media_url)}"
+              alt="Vingup photo"
+              loading="lazy"
+            >
+            <div class="v-double-heart">❤️</div>
+          </div>
+        `;
+      }
+
+      if (post.media_url && post.media_type === 'video') {
+        mediaHTML = `
+          <div class="v-media-stage"
+               ondblclick="handlePostDoubleTap(${index})">
+            <video
+              src="${escapeHTML(post.media_url)}"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="v-double-heart">❤️</div>
+          </div>
+        `;
+      }
+
+      const commentsHTML = (post.comments || []).map(comment => `
+        <div class="v-comment"
+             style="padding:8px 0;border-top:1px solid #333;">
+          <strong>${escapeHTML(comment.name)}</strong>
+          <p>${escapeHTML(comment.body)}</p>
+        </div>
+      `).join('');
+
+      const deleteButton = post.author_id === currentUser?.id
+        ? `<button data-delete="${index}">🗑 Delete</button>`
+        : '';
+
+      return `
+        <article class="v-post">
+
+          <strong>${escapeHTML(post.name)}</strong>
+
+          <p class="v-muted">
+            ${escapeHTML(post.username)} ·
+            ${escapeHTML(post.time)}
+          </p>
+
+          <div class="v-post-text">
+            ${escapeHTML(post.text)}
+          </div>
+
+          ${mediaHTML}
+
+          <div class="v-post-actions">
+
+            <button data-like="${index}">
+              ${post.likedByMe ? '❤️' : '♡'}
+              ${post.likes || 0} Likes
+            </button>
+
+            <button data-comment="${index}">
+              ◯ Comment (${(post.comments || []).length})
+            </button>
+
+            <button data-share="${index}">
+              ↗ Share (${post.shares || 0})
+            </button>
+
+            <button
+              data-save="${index}"
+              aria-label="Save post">
+              🔖 Save
+            </button>
+
+            ${deleteButton}
+
+          </div>
+
+          <div class="v-comments">
+            ${commentsHTML}
+          </div>
+
+        </article>
       `;
-    }
-
-    if (post.media_url && post.media_type === 'video') {
-      mediaHTML = `
-        <video
-          src="${escapeHTML(post.media_url)}"
-          controls
-          playsinline
-          preload="metadata"
-          style="width:100%;border-radius:14px;margin-top:12px;"
-        ></video>
-      `;
-    }
-
-    const commentsHTML = (post.comments || []).map(comment => `
-      <div class="v-comment" style="padding:8px 0;border-top:1px solid #333;">
-        <strong>${escapeHTML(comment.name)}</strong>
-        <p>${escapeHTML(comment.body)}</p>
-      </div>
-    `).join('');
-
-    const deleteButton = post.author_id === currentUser?.id
-      ? `<button data-delete="${index}">🗑 Delete</button>`
-      : '';
-
-    return `
-      <article class="v-post">
-        <strong>${escapeHTML(post.name)}</strong>
-
-        <p class="v-muted">
-          ${escapeHTML(post.username)} · ${escapeHTML(post.time)}
-        </p>
-
-        <div class="v-post-text">
-          ${escapeHTML(post.text)}
-        </div>
-
-        ${mediaHTML}
-
-        <div class="v-post-actions">
-          <button data-like="${index}">
-            ${post.likedByMe ? '❤️' : '♡'}
-            ${post.likes || 0} Likes
-          </button>
-
-          <button data-comment="${index}">
-            ◯ Comment (${(post.comments || []).length})
-          </button>
-
-          <button data-share="${index}">
-            ↗ Share (${post.shares || 0})
-          </button>
-
-          ${deleteButton}
-        </div>
-
-        <div class="v-comments">
-          ${commentsHTML}
-        </div>
-      </article>
-    `;
-  }).join('');
+    }).join('')}
+  `;
 }
-// ==========================================
-// EXPLORE
-// ==========================================
+
+// Double-tap like animation
+window.handlePostDoubleTap = function(index) {
+  const post = posts[index];
+  if (!post) return;
+
+  const card = document.querySelectorAll('.v-post')[index];
+  if (!card) return;
+
+  const heart = card.querySelector('.v-double-heart');
+  if (heart) {
+    heart.classList.remove('animate');
+    void heart.offsetWidth;
+    heart.classList.add('animate');
+  }
+
+  // Only like if not already liked
+  if (!post.likedByMe) {
+    const likeButton = card.querySelector('[data-like]');
+    if (likeButton) likeButton.click();
+  }
+};
+  
   
 
 function renderExplore() {

@@ -1489,98 +1489,145 @@ async function loadReels(mode = window.vingupReelFeedMode || 'for_you') {
   }
 }
   
-  
-function renderReels() {
+  function renderReels() {
   const feed = $('#vReelsFeed');
   if (!feed) return;
 
-  const uploadButton = `
-    <div class="v-reels-create">
-      <button class="v-gradient" data-reel-upload>
-        ＋ Create Reel
-      </button>
+  const activeMode = window.vingupReelFeedMode || 'for_you';
+
+  const header = `
+    <div class="v-reels-header">
+      <div class="v-reels-heading">
+        <strong>VINGUP REELS</strong>
+        <button type="button" data-reel-upload aria-label="Create Reel">＋</button>
+      </div>
+
+      <div class="v-reels-tabs">
+        <button type="button"
+          data-reel-feed="for_you"
+          class="${activeMode === 'for_you' ? 'active' : ''}">
+          For You
+        </button>
+
+        <button type="button"
+          data-reel-feed="following"
+          class="${activeMode === 'following' ? 'active' : ''}">
+          Following
+        </button>
+      </div>
     </div>
   `;
 
   if (!reels.length) {
-    feed.innerHTML = uploadButton + `
-      <div class="v-card">
-        <h3>Welcome to Vingup Reels 🎬</h3>
-        <p>No Reels yet. Be the first to upload!</p>
+    feed.innerHTML = header + `
+      <div class="v-reels-empty">
+        <div class="v-reels-empty-icon">🎬</div>
+        <h3>${activeMode === 'following'
+          ? 'No Reels from followed creators yet'
+          : 'Welcome to Vingup Reels'}</h3>
+        <p>${activeMode === 'following'
+          ? 'Follow creators to see their Reels here.'
+          : 'Be the first to share a video with your community.'}</p>
+        <button class="v-gradient" type="button" data-reel-upload>
+          ＋ Create Reel
+        </button>
       </div>
     `;
     return;
   }
 
-  feed.innerHTML = uploadButton + reels.map((reel, index) => `
-    <article class="v-post v-reel-item"
-      data-reel-index="${index}">
+  feed.innerHTML = header + `
+    <div class="v-reels-stream">
+      ${reels.map((reel, index) => `
+        <article class="v-reel-item"
+          data-reel-index="${index}">
 
-      <div class="v-media-stage v-reel-stage">
+          <div class="v-reel-stage">
 
-        ${reel.video_url ? `
-          <video
-            class="v-reel-video"
-            src="${escapeHTML(reel.video_url)}"
-            playsinline
-            loop
-            muted
-            preload="${index < 2 ? 'auto' : 'metadata'}"
-            onclick="this.paused ? this.play() : this.pause()"
-          ></video>
+            ${reel.video_url ? `
+              <video
+                class="v-reel-video"
+                src="${escapeHTML(reel.video_url)}"
+                playsinline
+                loop
+                muted
+                preload="${index < 2 ? 'auto' : 'metadata'}"
+                onclick="this.paused ? this.play() : this.pause()">
+              </video>
+            ` : `
+              <div class="v-reel-video-unavailable">
+                Video unavailable
+              </div>
+            `}
 
-          <button class="v-reel-sound" type="button"
-            onclick="
-              const video = this.parentElement.querySelector('video');
-              video.muted = !video.muted;
-              this.textContent = video.muted ? '🔇' : '🔊';
-            "
-          >🔇</button>
-        ` : `<div class="v-card">Video unavailable</div>`}
+            <button class="v-reel-sound"
+              type="button"
+              aria-label="Toggle sound"
+              onclick="
+                const video = this.closest('.v-reel-stage').querySelector('video');
+                if (video) {
+                  video.muted = !video.muted;
+                  this.textContent = video.muted ? '🔇' : '🔊';
+                }
+              ">🔇</button>
 
-        <div class="v-reel-overlay">
-          <div class="v-reel-caption">
-            ${escapeHTML(reel.caption || '')}
-            <p>Vingup Creator</p>
+            <div class="v-reel-top-label">
+              <span>VINGUP</span>
+              <span>${activeMode === 'following' ? 'Following' : 'For You'}</span>
+            </div>
+
+            <div class="v-reel-bottom-info">
+              <div class="v-reel-creator">
+                <strong>Vingup Creator</strong>
+                <small>Creator ID: ${escapeHTML(String(reel.user_id).slice(0, 8))}</small>
+              </div>
+
+              <div class="v-reel-caption">
+                ${escapeHTML(reel.caption || '')}
+              </div>
+
+              <div class="v-reel-music">
+                ♪ Original audio
+              </div>
+            </div>
+
+            <div class="v-reel-actions">
+
+              <button type="button" data-reel-like="${index}">
+                <span>${reel.is_liked ? '❤️' : '♡'}</span>
+                <small>${reel.like_count || 0}</small>
+              </button>
+
+              <button type="button" data-reel-comment="${index}">
+                <span>💬</span>
+                <small>${reel.comment_count || 0}</small>
+              </button>
+
+              <button type="button" data-reel-share="${index}">
+                <span>↗</span>
+                <small>Share</small>
+              </button>
+
+              <button type="button" data-reel-save="${index}">
+                <span>${reel.is_saved ? '🔖' : '♧'}</span>
+                <small>${reel.is_saved ? 'Saved' : 'Save'}</small>
+              </button>
+
+              <button type="button" data-reel-more="${index}">
+                <span>⋯</span>
+                <small>More</small>
+              </button>
+
+            </div>
           </div>
-        </div>
+        </article>
+      `).join('')}
+    </div>
+  `;
 
-        <div class="v-reel-actions">
-          <button type="button" data-reel-like="${index}">
-            ${reel.is_liked ? '❤️' : '♡'}
-            <small>${reel.like_count || 0} Likes</small>
-          </button>
+  const stream = feed.querySelector('.v-reels-stream');
 
-          <button type="button" data-reel-comment="${index}">
-            💬
-            <small>${reel.comment_count || 0} Comments</small>
-          </button>
-
-          <button type="button" data-reel-share="${index}">
-            ↗<small>Share</small>
-          </button>
-
-          <button type="button" data-reel-save="${index}">
-            ${reel.is_saved ? '✅' : '🔖'}
-            <small>${reel.is_saved ? 'Saved' : 'Save'}</small>
-          </button>
-
-          <button type="button" data-reel-more="${index}">
-            ⋯<small>More</small>
-          </button>
-        </div>
-
-      </div>
-    </article>
-  `).join('');
-
-  feed.style.overflowY = 'auto';
-  feed.style.scrollSnapType = 'y mandatory';
-  feed.style.scrollBehavior = 'smooth';
-
-  feed.querySelectorAll('.v-reel-item').forEach(item => {
-    item.style.scrollSnapAlign = 'start';
-  });
+  if (!stream) return;
 
   if (window.vingupReelObserver) {
     window.vingupReelObserver.disconnect();
@@ -1592,34 +1639,27 @@ function renderReels() {
       if (!video) return;
 
       if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
-        video.play().catch(() => {
-          console.log('Tap to play this Reel.');
+        stream.querySelectorAll('video').forEach(otherVideo => {
+          if (otherVideo !== video) otherVideo.pause();
         });
 
-        const next = entry.target.nextElementSibling;
-        const nextVideo = next?.querySelector('video');
-
-        if (nextVideo) {
-          nextVideo.preload = 'auto';
-          nextVideo.load();
-        }
+        video.play().catch(() => {
+          console.log('Tap the video to play.');
+        });
       } else {
         video.pause();
       }
     });
   }, {
+    root: stream,
     threshold: [0, 0.65, 1]
   });
 
-  feed.querySelectorAll('.v-reel-item').forEach(item => {
+  stream.querySelectorAll('.v-reel-item').forEach(item => {
     window.vingupReelObserver.observe(item);
   });
-  }
+}
   
-// ==========================================
-// NAVIGATION
-// ==========================================
-
 function switchTab(tab) {
 
   document.querySelectorAll('.v-section').forEach(section => {

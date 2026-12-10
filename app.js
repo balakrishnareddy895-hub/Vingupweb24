@@ -1311,6 +1311,106 @@ function renderExplore() {
 }
 
 // ==========================================
+// VINGUP CHAT — REELS FEED
+// ==========================================
+
+let reels = [];
+
+async function loadReels() {
+  const feed = $('#vReelsFeed');
+
+  if (!feed || !currentUser) return;
+
+  feed.innerHTML = `
+    <div class="v-card">Loading Vingup Reels...</div>
+  `;
+
+  try {
+    const { data, error } = await db
+      .from('reels')
+      .select('id,user_id,video_path,caption,created_at')
+      .eq('visibility', 'public')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    reels = await Promise.all((data || []).map(async reel => {
+      const { data: signed, error: signedError } =
+        await db.storage
+          .from('reel-media')
+          .createSignedUrl(reel.video_path, 3600);
+
+      if (signedError) {
+        console.warn('Reel video unavailable:', signedError);
+      }
+
+      return {
+        ...reel,
+        video_url: signed?.signedUrl || ''
+      };
+    }));
+
+    renderReels();
+
+  } catch (error) {
+    console.error('Reels loading error:', error);
+
+    feed.innerHTML = `
+      <div class="v-card">
+        Could not load Reels:
+        ${escapeHTML(error.message)}
+      </div>
+    `;
+  }
+}
+
+function renderReels() {
+  const feed = $('#vReelsFeed');
+
+  if (!feed) return;
+
+  if (!reels.length) {
+    feed.innerHTML = `
+      <div class="v-card">
+        <h3>Welcome to Vingup Reels 🎬</h3>
+        <p>No Reels yet. Be the first to upload a video!</p>
+        <button class="v-gradient" data-reel-upload>
+          + Upload a Reel
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  feed.innerHTML = reels.map(reel => `
+    <article class="v-post" style="margin-bottom:20px;">
+      <div class="v-media-stage"
+           style="height:75vh;max-height:760px;">
+
+        ${reel.video_url ? `
+          <video
+            src="${escapeHTML(reel.video_url)}"
+            controls
+            playsinline
+            preload="metadata"
+            style="width:100%;height:100%;object-fit:contain;">
+          </video>
+        ` : `
+          <p class="v-muted">Video unavailable</p>
+        `}
+
+      </div>
+
+      <div class="v-card">
+        <p>${escapeHTML(reel.caption || '')}</p>
+        <p class="v-muted">Vingup Creator</p>
+      </div>
+    </article>
+  `).join('');
+}
+
+
+// ==========================================
 // NAVIGATION
 // ==========================================
 
@@ -1331,7 +1431,11 @@ function switchTab(tab) {
       button.dataset.tab === tab
     );
 
-  });
+    });
+
+  if (tab === 'reels') {
+    loadReels();
+  }
 
 }
 

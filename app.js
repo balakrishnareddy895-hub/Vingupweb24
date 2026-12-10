@@ -1378,51 +1378,83 @@ function renderExplore() {
 
 let reels = [];
 
-async function loadReels() {
+async function loadReels(mode = window.vingupReelFeedMode || 'for_you') {
   const feed = $('#vReelsFeed');
   if (!feed || !currentUser) return;
+
+  window.vingupReelFeedMode = mode;
 
   feed.innerHTML = `
     <div class="v-card">Loading Vingup Reels...</div>
   `;
 
   try {
-    const { data, error } = await db
+    let followedIds = [];
+
+    if (mode === 'following') {
+      const { data: followsData, error: followsError } = await db
+        .from('follows')
+        .select('followed_id')
+        .eq('follower_id', currentUser.id);
+
+      if (followsError) throw followsError;
+
+      followedIds = (followsData || []).map(row => row.followed_id);
+    }
+
+    if (mode === 'following' && followedIds.length === 0) {
+      reels = [];
+      renderReels();
+      return;
+    }
+
+    let query = db
       .from('reels')
       .select('id,user_id,video_path,caption,created_at')
       .eq('visibility', 'public')
       .order('created_at', { ascending: false });
+
+    if (mode === 'following') {
+      query = query.in('user_id', followedIds);
+    }
+
+    const { data, error } = await query;
 
     if (error) throw error;
 
     const reelList = data || [];
 
     reels = await Promise.all(reelList.map(async reel => {
-      const [signedResult, likesResult, commentsResult, myLikeResult, mySaveResult] =
-        await Promise.all([
-          db.storage.from('reel-media')
-            .createSignedUrl(reel.video_path, 3600),
+      const [
+        signedResult,
+        likesResult,
+        commentsResult,
+        myLikeResult,
+        mySaveResult
+      ] = await Promise.all([
+        db.storage.from('reel-media')
+          .createSignedUrl(reel.video_path, 3600),
 
-          db.from('reel_likes')
-            .select('id', { count: 'exact', head: true })
-            .eq('reel_id', reel.id),
+        db.from('reel_likes')
+          .select('id', { count: 'exact', head: true })
+          .eq('reel_id', reel.id),
 
-          db.from('reel_comments')
-            .select('id', { count: 'exact', head: true })
-            .eq('reel_id', reel.id),
+        db.from('reel_comments')
+          .select('id', { count: 'exact', head: true })
+          .eq('reel_id', reel.id),
 
-          db.from('reel_likes')
-            .select('id')
-            .eq('reel_id', reel.id)
-            .eq('user_id', currentUser.id)
-            .maybeSingle(),
+        db.from('reel_likes')
+          .select('id')
+          .eq('reel_id', reel.id)
+          .eq('user_id', currentUser.id)
+          .maybeSingle(),
 
-          db.from('reel_saves')
-            .select('id')
-            .eq('reel_id', reel.id)
-            .eq('user_id', currentUser.id)
-            .maybeSingle()
-        ]);
+        db.from('reel_saves')
+          .select('id')
+          .eq('reel_id', reel.id)
+          .eq('user_id', currentUser.id)
+          .maybeSingle()
+      ]);
 
       if (signedResult.error) {
         console.warn('Reel video unavailable:', signedResult.error);
@@ -1456,6 +1488,7 @@ async function loadReels() {
     `;
   }
 }
+  
   
 function renderReels() {
   const feed = $('#vReelsFeed');

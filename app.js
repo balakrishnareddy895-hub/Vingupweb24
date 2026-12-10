@@ -1424,14 +1424,25 @@ function renderReels() {
       <div class="v-media-stage v-reel-stage">
 
         ${reel.video_url ? `
-          <video
-            class="v-reel-video"
-            src="${escapeHTML(reel.video_url)}"
-            playsinline
-            loop
-            preload="${index < 2 ? 'auto' : 'metadata'}"
-            onclick="this.paused ? this.play() : this.pause()"
-          ></video>
+    <video
+  class="v-reel-video"
+  src="${escapeHTML(reel.video_url)}"
+  playsinline
+  loop
+  muted
+  preload="${index < 2 ? 'auto' : 'metadata'}"
+  onclick="this.paused ? this.play() : this.pause()"
+></video>
+
+<button
+  class="v-reel-sound"
+  type="button"
+  onclick="
+    const video = this.parentElement.querySelector('video');
+    video.muted = !video.muted;
+    this.textContent = video.muted ? '🔇' : '🔊';
+  "
+>🔇</button>
         ` : `
           <div class="v-card">
             Video unavailable

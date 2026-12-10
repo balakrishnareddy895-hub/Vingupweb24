@@ -1705,6 +1705,21 @@ function setupDashboardEvents() {
   if (!app) return;
 
   app.onclick = async event => {
+    app.onclick = async event => {
+
+    // CLOSE REEL COMMENTS
+    if (event.target.closest('[data-comments-close]')) {
+      closeReelComments();
+      return;
+    }
+   
+      // SEND REEL COMMENT
+    const commentsForm = event.target.closest('#vCommentsForm');
+    if (commentsForm) {
+      return;
+    }
+
+    const tab = event.target.closest('[data-tab]');
 
     const tab = event.target.closest('[data-tab]');
     if (tab) {

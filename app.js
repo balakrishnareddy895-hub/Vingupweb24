@@ -1526,20 +1526,30 @@ function switchTab(tab) {
   if (section) section.classList.add('active');
 
   document.querySelectorAll('.v-nav button').forEach(button => {
-
     button.classList.toggle(
       'active',
       button.dataset.tab === tab
     );
+  });
 
-    });
+  const header = document.querySelector('.v-header');
+
+  if (header) {
+    header.style.display = tab === 'reels' ? 'none' : '';
+  }
+
+  const content = document.querySelector('.v-content');
+
+  if (content) {
+    content.classList.toggle('v-reels-mode', tab === 'reels');
+  }
 
   if (tab === 'reels') {
     loadReels();
   }
 
 }
-
+  
 // ==========================================
 // DASHBOARD EVENTS
 // ==========================================

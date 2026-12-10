@@ -936,9 +936,14 @@ function showAccount(session) {
         <span>⌂</span>Home
       </button>
 
-      <button data-tab="explore">
-        <span>⌕</span>Explore
-      </button>
+<button data-tab="explore">
+  <span>⌕</span>Explore
+</button>
+
+<button data-tab="reels">
+  <span>▶</span>Reels
+</button>
+
 
       <button data-tab="create">
         <span>＋</span>Create

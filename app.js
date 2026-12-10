@@ -784,7 +784,35 @@ function showAccount(session) {
         <div id="vFeed"></div>
 
       </section>
+      
+      </section>
 
+      <!-- ADD REELS SECTION HERE -->
+
+      <section id="tab-reels" class="v-section">
+
+        <h2 class="v-title">Vingup Reels 🎬</h2>
+
+        <div id="vReelsFeed">
+
+          <div class="v-card">
+            <h3>Welcome to Vingup Reels</h3>
+            <p class="v-muted">
+              Short videos, creativity and moments from your community.
+            </p>
+            <p class="v-muted">
+              Reels video feed will appear here.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- EXISTING EXPLORE SECTION -->
+
+      <section id="tab-explore" class="v-section">
+      
       <section id="tab-explore" class="v-section">
 
         <h2 class="v-title">Explore 🌎</h2>

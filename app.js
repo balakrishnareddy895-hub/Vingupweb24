@@ -1772,6 +1772,14 @@ if (reelUserIds.length > 0) {
   function renderReels() {
   const feed = $('#vReelsFeed');
   if (!feed) return;
+    const header = `
+  <div class="v-reels-header">
+    <h2 class="v-title">Vingup Reels 🎬</h2>
+    <button class="v-gradient" data-reel-upload>
+      ＋ Create Reel
+    </button>
+  </div>
+`;
 
   const activeMode = window.vingupReelFeedMode || 'for_you';
 

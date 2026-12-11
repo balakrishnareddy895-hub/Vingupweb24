@@ -2151,7 +2151,7 @@ function setupDashboardEvents() {
       return;
     }
 
-    // SAVE REEL
+   // SAVE / UNSAVE REEL
     const reelSaveButton = event.target.closest('[data-reel-save]');
 
     if (reelSaveButton) {
@@ -2160,38 +2160,65 @@ function setupDashboardEvents() {
 
       if (!reel || !currentUser) return;
 
+      reelSaveButton.disabled = true;
+
       try {
 
-        const { error } = await db
-          .from('reel_saves')
-          .upsert(
-            {
-              reel_id: reel.id,
-              user_id: currentUser.id
-            },
-            {
-              onConflict: 'reel_id,user_id',
-              ignoreDuplicates: true
-            }
-          );
+        if (reel.is_saved) {
 
-        if (error) throw error;
+          const { error } = await db
+            .from('reel_saves')
+            .delete()
+            .eq('reel_id', reel.id)
+            .eq('user_id', currentUser.id);
 
-        reelSaveButton.innerHTML = '✅<small>Saved</small>';
+          if (error) throw error;
 
-        message('Reel saved successfully! 🔖');
+          reel.is_saved = false;
+
+          reelSaveButton.innerHTML = '♧<small>Save</small>';
+
+          message('Reel removed from saved items.');
+
+        } else {
+
+          const { error } = await db
+            .from('reel_saves')
+            .upsert(
+              {
+                reel_id: reel.id,
+                user_id: currentUser.id
+              },
+              {
+                onConflict: 'reel_id,user_id',
+                ignoreDuplicates: true
+              }
+            );
+
+          if (error) throw error;
+
+          reel.is_saved = true;
+
+          reelSaveButton.innerHTML = '🔖<small>Saved</small>';
+
+          message('Reel saved successfully! 🔖');
+        }
 
       } catch (error) {
 
         console.error('Reel save error:', error);
         message('Save failed: ' + error.message);
 
+      } finally {
+
+        reelSaveButton.disabled = false;
+
       }
 
       return;
     }
-
-    // REEL SHARE
+    
+   // REEL SHARE
     const reelShareButton = event.target.closest('[data-reel-share]');
 
     if (reelShareButton) {

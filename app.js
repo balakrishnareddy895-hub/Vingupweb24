@@ -1684,6 +1684,24 @@ async function loadReels(mode = window.vingupReelFeedMode || 'for_you') {
     if (error) throw error;
 
     const reelList = data || [];
+    const reelUserIds = [
+  ...new Set(reelList.map(reel => reel.user_id))
+];
+
+let reelProfileMap = {};
+
+if (reelUserIds.length > 0) {
+  const { data: reelProfiles, error: reelProfileError } = await db
+    .from('profiles')
+    .select('id, username, display_name, avatar_path')
+    .in('id', reelUserIds);
+
+  if (reelProfileError) throw reelProfileError;
+
+  (reelProfiles || []).forEach(profile => {
+    reelProfileMap[profile.id] = profile;
+  });
+}
 
     reels = await Promise.all(reelList.map(async reel => {
       const [

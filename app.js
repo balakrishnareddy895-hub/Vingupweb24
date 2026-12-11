@@ -1746,6 +1746,7 @@ if (reelUserIds.length > 0) {
 
       return {
         ...reel,
+        profile: reelProfileMap[reel.user_id] || {},
         video_url: signedResult.data?.signedUrl || '',
         like_count: likesResult.count || 0,
         comment_count: commentsResult.count || 0,

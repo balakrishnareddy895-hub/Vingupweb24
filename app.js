@@ -1833,11 +1833,11 @@ if (reelUserIds.length > 0) {
               <span>${activeMode === 'following' ? 'Following' : 'For You'}</span>
             </div>
 
-            <div class="v-reel-bottom-info">
-              <div class="v-reel-creator">
-                <strong>Vingup Creator</strong>
-                <small>Creator ID: ${escapeHTML(String(reel.user_id).slice(0, 8))}</small>
-              </div>
+        <div class="v-reel-bottom-info">
+  <div class="v-reel-creator">
+    <strong>${escapeHTML(reel.profile.display_name || reel.profile.username || 'Vingup User')}</strong>
+    <small>@${escapeHTML(reel.profile.username || 'vingupuser')}</small>
+  </div>
 
               <div class="v-reel-caption">
                 ${escapeHTML(reel.caption || '')}

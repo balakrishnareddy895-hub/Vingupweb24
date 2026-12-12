@@ -4,7 +4,6 @@
 // VINGUP CHAT — COMPLETE APP
 // Supabase Authentication + Dashboard
 // ==========================================
-alert('Vingup app.js loaded successfully');
 const SUPABASE_URL =
 'https://cazgotgxstywzcieksgi.supabase.co';
 

@@ -2303,15 +2303,14 @@ function setupDashboardEvents() {
             <option value="private">🔒 Only me</option>
           </select>
 
-          <button class="v-gradient" id="vReelPublish">
-            Publish Reel
-          </button>
+     <button type="button" class="v-gradient" id="vReelPublish">
+  Publish Reel
+</button>
+<button type="button" class="v-input" data-reel-cancel>
+  Cancel
+</button>
 
-          <button class="v-input" data-reel-cancel>
-            Cancel
-          </button>
-
-        </div>
+    </div>
       `;
 
       return;

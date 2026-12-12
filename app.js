@@ -1776,7 +1776,13 @@ if (sharedReelId) {
     }
   });
 }
-  
+    
+  } catch (error) {
+    console.error('Reel loading error:', error);
+    message('Unable to load Reels: ' + (error?.message || 'Please try again.'));
+  }
+}
+
   function renderReels() {
   const feed = $('#vReelsFeed');
   if (!feed) return;

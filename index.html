@@ -429,43 +429,6 @@ Password
 (function () {
 
     const modal = document.getElementById('modal');
-    const title = document.getElementById('modalTitle');
-    const description = document.getElementById('modalText');
-    const email = document.getElementById('authUser');
-    const password = document.getElementById('authPass');
-
-    window.vingupOpenAuth = function (type) {
-
-        if (!modal) {
-            alert('Vingup Chat popup could not be found.');
-            return;
-        }
-
-        const login = type === 'login';
-
-        title.textContent = login ? 'Welcome Back' : 'Join Vingup Chat';
-
-        description.textContent = login
-            ? 'Log in to your Vingup Chat account.'
-            : 'Create your Vingup Chat account.';
-
-        password.value = '';
-
-        modal.classList.add('vingup-visible', 'show');
-        modal.setAttribute('aria-hidden', 'false');
-
-        modal.style.setProperty('display', 'grid', 'important');
-        modal.style.setProperty('visibility', 'visible', 'important');
-        modal.style.setProperty('opacity', '1', 'important');
-        modal.style.setProperty('pointer-events', 'auto', 'important');
-        modal.style.setProperty('z-index', '999999', 'important');
-
-        document.body.style.overflow = 'hidden';
-
-        setTimeout(function () {
-            email.focus();
-        }, 100);
-    };
 
     window.vingupCloseAuth = function () {
 
@@ -479,11 +442,13 @@ Password
         document.body.style.overflow = '';
     };
 
-    modal.addEventListener('click', function (event) {
-        if (event.target === modal) {
-            window.vingupCloseAuth();
-        }
-    });
+    if (modal) {
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) {
+                window.vingupCloseAuth();
+            }
+        });
+    }
 
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
@@ -493,6 +458,7 @@ Password
 
 })();
 </script>
+    
 
 <!-- SUPABASE AND APP -->
 

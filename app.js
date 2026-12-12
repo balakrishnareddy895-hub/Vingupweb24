@@ -1755,18 +1755,26 @@ if (reelUserIds.length > 0) {
       };
     }));
 
-    renderReels();
+  renderReels();
 
-  } catch (error) {
-    console.error('Reels loading error:', error);
+const sharedReelId = new URLSearchParams(window.location.search)
+  .get('reel');
 
-    feed.innerHTML = `
-      <div class="v-card">
-        Could not load Reels:
-        ${escapeHTML(error.message)}
-      </div>
-    `;
-  }
+if (sharedReelId) {
+  requestAnimationFrame(() => {
+    const sharedReel = feed.querySelector(
+      `[data-reel-id="${CSS.escape(sharedReelId)}"]`
+    );
+
+    if (sharedReel) {
+      sharedReel.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    } else {
+      message('This shared Reel is not available.');
+    }
+  });
 }
   
   function renderReels() {

@@ -2746,60 +2746,48 @@ function setupDashboardEvents() {
 
   app.onsubmit = async event => {
 
-    if (event.target.id !== 'vCommentsForm') return;
+  if (event.target.id !== 'vCommentsForm') return;
 
-    event.preventDefault();
+  event.preventDefault();
 
-    const input = $('#vCommentsInput');
+  const input = $('#vCommentsInput');
+  if (!input) return;
 
-    if (!input) return;
+  const body = input.value.trim();
 
-    const body = input.value.trim();
+  if (!activeCommentReel || !body || !currentUser) return;
 
-    if (!activeCommentReel || !body || !currentUser) return;
+  const sendButton = event.target.querySelector('button[type="submit"]');
 
-    const sendButton =
-      event.target.querySelector('button[type="submit"]');
+  if (sendButton.disabled) return;
+  sendButton.disabled = true;
 
-    sendButton.disabled = true;
+  try {
+    const { error } = await db
+      .from('reel_comments')
+      .insert({
+        reel_id: activeCommentReel.id,
+        user_id: currentUser.id,
+        body
+      });
 
-    try {
+    if (error) throw error;
 
-      const { error } = await db
-        .from('reel_comments')
-        .insert({
-          reel_id: activeCommentReel.id,
-          user_id: currentUser.id,
-          body: body
-        });
+    input.value = '';
+    await loadReelComments();
 
-      if (error) throw error;
+    message('Comment posted! 💬');
 
-      input.value = '';
+  } catch (error) {
+    console.error('Comment submit error:', error);
+    message('Comment failed: ' + error.message);
 
-      activeCommentReel.comment_count =
-        (activeCommentReel.comment_count || 0) + 1;
-
-      await loadReelComments();
-
-      message('Comment posted! 💬');
-
-    } catch (error) {
-
-      console.error('Comment submit error:', error);
-      message('Comment failed: ' + error.message);
-
-    } finally {
-
-      sendButton.disabled = false;
-
-    }
-
-  };
-
-            }
+  } finally {
+    sendButton.disabled = false;
+  }
+};
+      }
         
-
 // ==========================================
 // AUTH SESSION MANAGEMENT
 // ==========================================

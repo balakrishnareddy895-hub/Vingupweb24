@@ -1804,8 +1804,9 @@ if (reelUserIds.length > 0) {
   feed.innerHTML = header + `
     <div class="v-reels-stream">
       ${reels.map((reel, index) => `
-        <article class="v-reel-item"
-          data-reel-index="${index}">
+      <article class="v-reel-item"
+  data-reel-index="${index}"
+  data-reel-id="${escapeHTML(reel.id)}">
 
           <div class="v-reel-stage">
 

@@ -2235,11 +2235,13 @@ function setupDashboardEvents() {
 
       if (!reel) return;
 
-      const shareData = {
-        title: 'Vingup Chat Reel',
-        text: reel.caption || 'Watch this Reel on Vingup Chat!',
-        url: window.location.href
-      };
+     const shareData = {
+  title: 'Vingup Chat Reel',
+  text: reel.caption || 'Watch this Reel on Vingup Chat!',
+  url: window.location.origin +
+    window.location.pathname +
+    '?reel=' + encodeURIComponent(reel.id)
+};
 
       try {
 

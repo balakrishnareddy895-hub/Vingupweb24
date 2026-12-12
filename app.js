@@ -2744,7 +2744,7 @@ function setupDashboardEvents() {
   // REEL COMMENTS FORM
   // ==========================================
 
-  app.addEventListener('submit', async event => {
+  app.onsubmit = async event => {
 
     if (event.target.id !== 'vCommentsForm') return;
 
@@ -2795,7 +2795,7 @@ function setupDashboardEvents() {
 
     }
 
-  });
+  };
 
             }
         

@@ -458,7 +458,6 @@ function showRecoveryScreen() {
 // ==========================================
 // SAVE NEW PASSWORD
 // ==========================================
-
 async function saveNewPassword(event) {
 
   event.preventDefault();
@@ -538,11 +537,13 @@ function addDashboardStyles() {
   #vingupApp {
     position:fixed;
     inset:0;
+    width:100vw;
+    height:100dvh;
     z-index:9998;
-    background:#080a12;
+    background:#050611;
     color:#fff;
     font-family:Arial,sans-serif;
-    overflow:auto;
+    overflow:hidden;
   }
 
   #vingupApp * {
@@ -553,9 +554,11 @@ function addDashboardStyles() {
     position:sticky;
     top:0;
     z-index:20;
-    background:#080a12;
-    border-bottom:1px solid #202638;
-    padding:14px 18px;
+    width:100%;
+    min-height:58px;
+    background:#050611;
+    border-bottom:1px solid rgba(143,112,255,.18);
+    padding:10px 16px;
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -581,9 +584,14 @@ function addDashboardStyles() {
   }
 
   .v-content {
-    max-width:720px;
-    margin:auto;
-    padding:18px 15px 100px;
+    width:100%;
+    max-width:none;
+    height:calc(100dvh - 122px);
+    margin:0;
+    padding:14px 12px 22px;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
   }
 
   .v-card,
@@ -630,30 +638,140 @@ function addDashboardStyles() {
     left:0;
     right:0;
     z-index:30;
-    background:#101522;
-    border-top:1px solid #283247;
-    display:flex;
-    justify-content:space-around;
-    padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+    width:100%;
+    min-height:64px;
+    background:rgba(5,6,17,.98);
+    border-top:1px solid rgba(143,112,255,.22);
+    display:grid;
+    grid-template-columns:1fr 1fr 1.12fr 1fr 1fr;
+    align-items:center;
+    justify-items:center;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    backdrop-filter:blur(18px);
   }
 
   .v-nav button {
+    position:relative;
+    width:100%;
+    min-height:48px;
     border:0;
     background:none;
-    color:#9daac0;
-    font-size:11px;
+    color:#a9a9c0;
+    font-size:10px;
+    font-weight:600;
     cursor:pointer;
-    padding:5px;
+    padding:4px 2px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
   }
 
   .v-nav button span {
     display:block;
     font-size:21px;
-    margin-bottom:3px;
+    line-height:1;
   }
 
   .v-nav button.active {
-    color:#75dfff;
+    color:#a77aff;
+  }
+
+  .v-nav button.v-nav-create {
+    width:48px;
+    height:48px;
+    min-height:48px;
+    margin-top:-20px;
+    border-radius:50%;
+    border:3px solid #a020ff;
+    background:linear-gradient(145deg,#6d18ff,#a20cff 55%,#641cff);
+    color:#fff;
+    box-shadow:0 0 0 4px rgba(133,35,255,.16),0 0 22px rgba(143,35,255,.58);
+    font-size:0;
+  }
+
+  .v-nav button.v-nav-create span {
+    font-size:27px;
+    font-weight:800;
+  }
+
+  .v-nav button.v-nav-create.active {
+    color:#fff;
+  }
+
+  @media (min-width:700px) {
+    #vingupApp { max-width:480px; left:50%; transform:translateX(-50%); border-left:1px solid #292044; border-right:1px solid #292044; }
+  }
+
+  .v-messages-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:2px 2px 12px;
+  }
+
+  .v-message-tabs {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-bottom:1px solid #29243d;
+    margin-bottom:16px;
+  }
+
+  .v-message-tabs button {
+    background:none;
+    border:0;
+    color:#a8a4bb;
+    padding:12px 4px;
+    font-weight:650;
+    border-bottom:2px solid transparent;
+  }
+
+  .v-message-tabs button.active {
+    color:#fff;
+    border-bottom-color:#a020ff;
+  }
+
+  .v-message-search {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:0 13px;
+    border-radius:13px;
+    background:#111020;
+    border:1px solid #29243d;
+  }
+
+  .v-message-search input {
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:0;
+    outline:0;
+    color:#fff;
+    padding:13px 0;
+  }
+
+  .v-message-empty {
+    min-height:48vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+  }
+
+  .v-message-empty-icon {
+    width:64px;
+    height:64px;
+    display:grid;
+    place-items:center;
+    border-radius:22px;
+    color:#fff;
+    font-size:28px;
+    background:linear-gradient(145deg,#641cff,#b000ff);
+    box-shadow:0 0 28px rgba(143,35,255,.35);
   }
 
   .v-avatar {
@@ -699,7 +817,6 @@ function addDashboardStyles() {
   /* ==========================================
      VINGUP CHAT - FULL SCREEN REELS
   ========================================== */
-
   #vingupApp:has(#tab-reels.active) .v-header {
     display:none;
   }
@@ -1094,8 +1211,7 @@ function showAccount(session) {
   </div>
 
 </section>
-
-   <!-- EXISTING EXPLORE SECTION -->
+<!-- EXISTING EXPLORE SECTION -->
 
       <section id="tab-explore" class="v-section">
 
@@ -1187,6 +1303,32 @@ function showAccount(session) {
 
       </section>
 
+      <section id="tab-messages" class="v-section">
+
+        <div class="v-messages-heading">
+          <h2 class="v-title">Messages</h2>
+          <button class="v-icon" type="button" aria-label="New message">✎</button>
+        </div>
+
+        <div class="v-message-tabs" role="tablist" aria-label="Message types">
+          <button type="button" class="active" data-message-view="chats">Chats</button>
+          <button type="button" data-message-view="groups">Groups</button>
+          <button type="button" data-message-view="channels">Channels</button>
+        </div>
+
+        <div class="v-message-search">
+          <span>⌕</span>
+          <input id="vMessageSearch" type="search" placeholder="Search messages">
+        </div>
+
+        <div class="v-message-empty">
+          <div class="v-message-empty-icon">▣</div>
+          <h3>Your conversations</h3>
+          <p class="v-muted">Your chats, groups and subscribed channels will appear here.</p>
+        </div>
+
+      </section>
+
       <section id="tab-profile" class="v-section">
 
         <h2 class="v-title">Your Profile</h2>
@@ -1247,31 +1389,26 @@ function showAccount(session) {
       </div>
     </div>
 
-    <nav class="v-nav">
+    <nav class="v-nav" aria-label="Main navigation">
 
-      <button class="active" data-tab="home">
+      <button class="active" type="button" data-tab="home" aria-label="Home">
         <span>⌂</span>Home
       </button>
 
-<button data-tab="explore">
-  <span>⌕</span>Explore
-</button>
-
-<button data-tab="reels">
-  <span>▶</span>Reels
-</button>
-
-
-      <button data-tab="create">
-        <span>＋</span>Create
+      <button type="button" data-tab="explore" aria-label="Explore">
+        <span>⌕</span>Explore
       </button>
 
-      <button data-tab="notifications">
-        <span>♡</span>Alerts
+      <button class="v-nav-create" type="button" data-tab="create" aria-label="Create">
+        <span>V</span>
       </button>
 
-      <button data-tab="profile">
-        <span>◉</span>Profile
+      <button type="button" data-tab="messages" aria-label="Messages">
+        <span>▣</span>Messages
+      </button>
+
+      <button type="button" data-tab="profile" aria-label="Profile">
+        <span>♙</span>Profile
       </button>
 
     </nav>
@@ -1413,8 +1550,7 @@ async function loadPermanentPosts() {
     console.error('Post loading error:', error);
     message('Unable to load posts: ' + (error?.message || 'Please try again.'));
   }
-}
-  
+        }
 function renderFeed() {
   const feed = $('#vFeed');
   if (!feed) return;
@@ -1634,7 +1770,6 @@ function renderExplore() {
 // ==========================================
 // VINGUP CHAT — REELS FEED
 // ==========================================
-
 let reels = [];
 
 async function loadReels(mode = window.vingupReelFeedMode || 'for_you') {
@@ -1902,8 +2037,7 @@ if (sharedReelId) {
       `).join('')}
     </div>
   `;
-
-  const stream = feed.querySelector('.v-reels-stream');
+    const stream = feed.querySelector('.v-reels-stream');
 
   if (!stream) return;
 
@@ -2171,8 +2305,7 @@ function setupDashboardEvents() {
       openReelComments(reel);
       return;
     }
-
-   // SAVE / UNSAVE REEL
+    // SAVE / UNSAVE REEL
     const reelSaveButton = event.target.closest('[data-reel-save]');
 
     if (reelSaveButton) {
@@ -2447,7 +2580,6 @@ function setupDashboardEvents() {
 
       return;
     }
-
     // POST SHARE
     const share = event.target.closest('[data-share]');
 
@@ -2647,8 +2779,7 @@ function setupDashboardEvents() {
       }
 
       return;
-    }
-
+      }
     // PUBLISH NORMAL POST
     if (event.target.closest('#vPublish')) {
 
@@ -2902,5 +3033,3 @@ startVingup();
 // ==========================================
 // END VINGUP CHAT
 // ==========================================
-
-   

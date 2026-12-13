@@ -1,4 +1,3 @@
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#05060b;color:#f7f7fb;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
@@ -165,7 +164,6 @@ footer{grid-template-columns:1fr;text-align:center}
 /* =================================
    VINGUP CHAT — REELS DESIGN
 ================================= */
-
 .v-reels-header {
   display: flex;
   align-items: center;
@@ -546,6 +544,170 @@ footer{grid-template-columns:1fr;text-align:center}
   visibility: visible !important;
   opacity: 1 !important;
   pointer-events: auto !important;
-}
+  }
+/* VINGUP CHAT — REFERENCE-MATCHED DASHBOARD AND INTERACTIONS */
+#vingupApp{min-height:100dvh;background:#070711;color:#fff;padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+#vingupApp .v-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:rgba(7,7,17,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08);}
+.v-brand-lockup{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:18px;}
+.v-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a61cff,#6045ff 55%,#00d9ef);font-weight:900;font-size:23px;box-shadow:0 0 22px #792dff66;}
+.v-header-actions{display:flex;gap:12px;align-items:center;}
+.v-header-actions .v-icon{width:40px;height:40px;border-radius:50%;background:#171426;border:1px solid #ffffff20;color:#fff;display:grid;place-items:center;}
+.v-header-actions svg,.v-action-button svg,.v-icon-drawing svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.v-content{padding:14px 0 20px;}
+.v-section{display:none;padding:0 16px;min-height:calc(100dvh - 145px);}
+.v-section.active{display:block;animation:vScreenIn .22s ease-out;}
+@keyframes vScreenIn{from{opacity:.65;transform:translateX(8px)}to{opacity:1;transform:none}}
+.v-home-heading{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px;}
+.v-home-heading .v-title{margin:0;}
+.v-story-camera{width:42px;height:42px;border:0;border-radius:50%;font-size:28px;color:#fff;background:linear-gradient(135deg,#8b1cff,#00cde5);box-shadow:0 0 20px #8b1cff66;}
+.v-stories{display:flex;gap:15px;overflow-x:auto;padding:4px 0 15px;scrollbar-width:none;}
+.v-stories::-webkit-scrollbar{display:none;}
+.v-story-item{flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#fff;font-size:11px;}
+.v-story-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#24183b,#101522);border:2px solid #a34bff;outline:2px solid #5e2bbd;outline-offset:2px;font-size:20px;font-weight:700;}
+.v-story-add{background:#211331;color:#d8a7ff;font-size:30px;}
+.v-feed-label{margin:8px 0 14px;font-size:17px;}
+.v-post{background:#11101b;border:1px solid #ffffff12;border-radius:18px;padding:13px;margin:0 0 16px;}
+.v-post-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff12;}
+.v-action-button{display:flex;align-items:center;gap:6px;border:0;background:none;color:#fff;padding:5px 3px;font-size:13px;}
+.v-action-button svg{width:24px;height:24px;}
+.v-action-button.is-liked{color:#ff4f85;}
+.v-action-button.is-liked svg{fill:#ff4f85;}
+.v-nav{position:fixed;z-index:100;left:0;right:0;bottom:0;height:calc(68px + env(safe-area-inset-bottom));padding:7px 8px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:rgba(8,7,18,.96);border-top:1px solid #ffffff18;backdrop-filter:blur(18px);}
+.v-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#a9a3b8;font-size:10px;min-width:0;}
+.v-nav button span{font-size:22px;line-height:1.1;}
+.v-nav button.active{color:#c18aff;}
+.v-nav button.v-nav-create span{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9b20ff,#6045ff 60%,#00cde5);box-shadow:0 0 25px #792dff99;color:#fff;font-size:25px;font-weight:900;}
+.v-content.v-reels-mode{padding:0!important;}
+.v-content.v-reels-mode #tab-reels{padding:0!important;}
+#tab-reels.v-section.active{height:calc(100dvh - 68px - env(safe-area-inset-bottom));min-height:0;}
+#vReelsFeed.v-reels-fullscreen{height:100%;width:100%;padding:0;margin:0;overflow:hidden;}
+.v-reels-header{display:none!important;}
+.v-reels-stream{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;}
+.v-reel-item{height:100%;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;}
+.v-reel-stage{height:100%;border-radius:0;}
+.v-reel-video{width:100%;height:100%;object-fit:cover;}
+.v-icon-drawing svg{width:29px;height:29px;stroke-width:2;}
+.v-icon-drawing.is-liked{color:#ff4f85;}
+.v-reel-actions button{background:transparent!important;}
+.v-reel-actions button small{color:#fff;}
+.v-camera-modes{display:flex;gap:7px;overflow-x:auto;padding:12px 0;}
+.v-camera-modes button{flex:0 0 auto;padding:10px 13px;border:1px solid #ffffff20;border-radius:22px;background:#171426;color:#fff;font-weight:700;}
+.v-camera-modes button.active{background:linear-gradient(110deg,#8127ff,#bd42ff);}
+.v-media-stage video{cursor:pointer;}
+@media(max-width:600px){#vingupApp .v-content{padding-top:10px}.v-section{padding-left:13px;padding-right:13px}.v-post{border-radius:14px}.v-reel-actions{right:10px;bottom:105px;gap:17px}}
 
-                                                                                                                                                                                  
+/* VINGUP CHAT — EXPLORE AND PROFILE LAYOUT */
+.v-create-chooser[hidden],.v-create-editor[hidden]{display:none!important;}
+.v-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:14px;}
+.v-explore-result{min-width:0;border:0;padding:0;background:#11101b;color:#fff;text-align:left;overflow:hidden;}
+.v-explore-tile{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(145deg,#211735,#101523);overflow:hidden;font-size:13px;}
+.v-explore-tile img,.v-profile-tile img{width:100%;height:100%;object-fit:cover;display:block;}
+.v-explore-video{background:linear-gradient(145deg,#37204c,#101523);font-size:28px;}
+.v-explore-text{padding:10px;align-content:center;overflow-wrap:anywhere;}
+.v-explore-result>span{display:block;padding:5px 6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.v-explore-empty{padding:24px 12px;text-align:center;background:#11101b;border:1px solid #ffffff12;border-radius:15px;margin-top:14px;}
+.v-profile-heading{display:flex;align-items:center;justify-content:space-between;}
+.v-profile-overview{background:#11101b;border:1px solid #ffffff12;border-radius:18px;padding:16px;margin:12px 0;}
+.v-profile-top{display:flex;align-items:center;gap:14px;}
+.v-profile-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;background:linear-gradient(135deg,#8b1cff,#00cde5);flex:0 0 auto;}
+.v-profile-identity{min-width:0;}
+.v-profile-identity h2{margin:0 0 4px;font-size:19px;overflow-wrap:anywhere;}
+.v-profile-identity p{margin:0;overflow-wrap:anywhere;font-size:12px;}
+.v-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:20px 0 14px;}
+.v-profile-stats div{display:flex;flex-direction:column;gap:3px;}
+.v-profile-stats strong{font-size:18px;}
+.v-profile-stats span{font-size:11px;color:#aaa3ba;}
+.v-profile-bio{font-size:13px;margin:0 0 15px;}
+.v-profile-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff18;margin:10px -16px 0;}
+.v-profile-tabs button{padding:12px 4px;border:0;background:none;color:#aaa3ba;font-weight:700;}
+.v-profile-tabs button.active{color:#d5a3ff;border-bottom:2px solid #a34bff;}
+.v-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:3px -16px -16px;}
+.v-profile-tile{aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#211735;font-size:24px;}
+.v-profile-text{padding:8px;font-size:11px;overflow-wrap:anywhere;}
+.v-profile-video{background:linear-gradient(145deg,#37204c,#101523);}
+@media(max-width:420px){.v-profile-overview{padding:12px}.v-profile-tabs{margin-left:-12px;margin-right:-12px}.v-profile-grid{margin-left:-12px;margin-right:-12px;margin-bottom:-12px}}
+
+/* Vingup Chat — Story and Instant local media preview */
+.v-camera-preview{margin:14px 0;max-height:48vh;overflow:hidden;border:1px solid #ffffff22;border-radius:18px;background:#080711;display:grid;place-items:center}
+.v-camera-preview[hidden]{display:none}
+.v-camera-preview img,.v-camera-preview video{display:block;width:100%;max-height:48vh;object-fit:contain}
+.v-camera-status{font-size:12px;line-height:1.5;margin:8px 0 12px}
+.v-create-mode-info [data-open-post-editor]{min-width:140px}
+
+
+/* Messages view polish — Vingup dark violet system */
+.v-message-empty{gap:10px;min-height:42vh;}
+.v-message-empty h3{margin:8px 0 0;font-size:19px;}
+.v-message-empty p{max-width:290px;line-height:1.55;margin:0 auto 8px;font-size:13px;}
+.v-message-cta{border:1px solid #a34bff88;border-radius:24px;padding:11px 20px;background:linear-gradient(110deg,#6720d8,#9d2cff);color:#fff;font-weight:750;box-shadow:0 7px 24px #7d24ff30;}
+.v-message-tabs button:focus-visible,.v-message-cta:focus-visible,.v-profile-tabs button:focus-visible{outline:2px solid #d2a0ff;outline-offset:3px;}
+/* Vingup camera placement and creator identity */
+.v-home-heading{display:flex;align-items:center;justify-content:flex-start}
+.v-reels-camera{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(151,116,255,.65);border-radius:13px;background:linear-gradient(135deg,#242044,#111827);color:#fff;cursor:pointer}
+.v-reels-camera svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v-reels-heading{display:flex;align-items:center;justify-content:space-between}
+.v-reel-creator{display:flex;align-items:center;gap:9px;min-height:38px}
+.v-reel-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#22d3ee);color:#fff;font-weight:800;border:2px solid #fff}
+.v-reel-creator-name{display:flex;flex-direction:column;gap:1px}
+.v-reel-creator-name small{font-size:11px;opacity:.8}
+.v-reel-follow{margin-left:5px;padding:6px 12px;border:1px solid rgba(255,255,255,.75);border-radius:8px;background:rgba(12,12,20,.35);color:#fff;font-weight:700;font-size:12px}
+
+/* v7: honest story empty state and follow button states */
+.v-story-empty{align-self:center;flex:0 0 auto;max-width:190px;color:#aaa4bd;font-size:11px;line-height:1.35;padding:0 8px;}
+.v-reel-follow.is-following{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;}
+.v-reel-follow:disabled{opacity:.65;pointer-events:none;}
+
+.v-reel-avatar{overflow:hidden;display:grid;place-items:center;}
+.v-reel-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+
+/* Vingup Channels discovery layout */
+.v-channel-discover{width:100%;display:flex;flex-direction:column;gap:14px;text-align:left;padding:4px 0 18px}
+.v-channel-intro{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid rgba(169,113,255,.24);border-radius:18px;background:linear-gradient(135deg,rgba(113,54,190,.18),rgba(22,19,39,.72))}
+.v-channel-intro h3{margin:0 0 5px;font-size:17px}.v-channel-intro p{margin:0;font-size:13px;line-height:1.45}
+.v-channel-intro-icon,.v-channel-empty-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(135deg,#9a55f5,#5425a8);box-shadow:0 0 20px rgba(153,85,245,.28)}
+.v-channel-search-label{font-size:12px;font-weight:650;color:rgba(255,255,255,.76);margin-bottom:-8px}
+.v-channel-list{min-height:180px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025);padding:18px}
+.v-channel-empty{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;max-width:300px;margin:auto}
+.v-channel-empty-avatar{width:56px;height:56px;flex-basis:56px;margin-bottom:4px}.v-channel-empty strong{font-size:15px}.v-channel-empty p{font-size:12px;line-height:1.5;margin:0}
+
+
+/* Vingup v10 — settings, privacy, profile editor and help desk */
+.v-profile-tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.v-profile-tools button{border-radius:22px;padding:10px 14px;font-weight:700}.v-outline,.v-back{border:1px solid #ffffff30;background:#171426;color:#fff;padding:10px 14px;border-radius:22px}.v-settings-heading{display:flex;align-items:center;gap:12px;margin:5px 0 14px}.v-settings-heading .v-title{font-size:21px;margin:0}.v-settings-card{display:flex;flex-direction:column;gap:10px;padding:15px;margin:0 0 13px;border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(145deg,#171326,#0f101b)}.v-settings-card h3{margin:0 0 4px;font-size:16px}.v-settings-card>button{width:100%;text-align:left;border:1px solid #ffffff12;border-radius:12px;background:#ffffff08;color:#fff;padding:13px;font-weight:650}.v-settings-card label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#ddd5eb}.v-setting-toggle{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff12}.v-setting-toggle input{width:20px;height:20px;accent-color:#a34bff}.v-settings-card .v-muted{font-size:11px;line-height:1.5}.v-owner-card{border-color:#d6a64b66;background:linear-gradient(145deg,#2b2114,#14101c)}.v-owner-card[hidden]{display:none!important}.v-edit-preview{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#251a39}.v-edit-preview img{width:100%;height:100%;object-fit:cover}.v-edit-cover-preview{width:100%;height:100px;border-radius:13px;overflow:hidden;background:#211735}.v-edit-cover-preview img{width:100%;height:100%;object-fit:cover}.v-help-modes{display:flex;gap:8px}.v-help-modes button{flex:1;padding:10px;border-radius:22px;border:1px solid #a34bff66;background:#211735;color:#fff}.v-help-conversation{min-height:110px;max-height:260px;overflow:auto;padding:12px;border-radius:12px;background:#090812;border:1px solid #ffffff12;font-size:13px;line-height:1.5}.v-media-edit-tools{margin:16px 0;padding:14px;border:1px solid #ffffff18;border-radius:15px;background:#151222}.v-media-edit-tools h3{margin:0 0 12px}.v-edit-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v-edit-tool-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#d6cce5}.v-edit-tool-grid .v-input{min-width:0;width:100%}.v-media-edit-tools>p{font-size:11px;line-height:1.5}@media(max-width:420px){.v-edit-tool-grid{grid-template-columns:1fr}}
+/* Vingup v12 — expanded privacy preferences and owner governance centre */
+.v-owner-card>h3:not(:first-child){padding-top:13px;margin-top:7px;border-top:1px solid rgba(255,255,255,.13)}
+.v-owner-card>button[data-settings-action^="owner-"]{position:relative;padding-right:38px}
+.v-owner-card>button[data-settings-action^="owner-"]::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:#c7a3ff}
+.v-settings-card .v-setting-toggle{gap:14px;min-height:42px}
+.v-settings-card .v-setting-toggle span{line-height:1.4}
+
+/* v13 — owner-only AdMob planning and extensible owner menu */
+.v-owner-custom-options{display:flex;flex-direction:column;gap:8px}
+.v-owner-custom-option{width:100%;text-align:left;border:1px solid #ffffff18;border-radius:12px;background:#ffffff08;color:#fff;padding:12px;font-weight:650}
+
+/* VINGUP CHAT v18 — edge-to-edge purple mobile app shell */
+:root{--v-bg:#05040d;--v-panel:#0b0918;--v-panel2:#111027;--v-purple:#8d16ff;--v-purple2:#bd35ff;--v-text:#fff;--v-muted:#a9a4bd;}
+html,body{margin:0;min-height:100%;background:var(--v-bg);color:var(--v-text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overscroll-behavior-y:contain}
+body{padding:0!important}.vingup-welcome{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px 25px calc(25px + env(safe-area-inset-bottom));box-sizing:border-box;background:radial-gradient(ellipse at 85% 20%,#391078 0,transparent 43%),radial-gradient(ellipse at 8% 75%,#241052 0,transparent 44%),linear-gradient(155deg,#080616,#03030a 72%)}
+.welcome-brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;z-index:2}.welcome-v,.vmark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#c34aff,#6411f5);font-size:25px;font-weight:950;color:white;box-shadow:0 0 25px #8e21ff70}.welcome-copy{position:relative;z-index:2;max-width:440px;margin:auto 0}.welcome-kicker{font-size:11px;letter-spacing:2.5px;color:#c58aff;font-weight:800}.welcome-copy h1{font-size:clamp(48px,13vw,72px);line-height:.98;letter-spacing:-3px;margin:18px 0}.welcome-copy h1 em{font-style:normal;background:linear-gradient(90deg,#d58aff,#8c36ff);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome-copy p{color:#b8b2ca;line-height:1.6;max-width:300px;margin:22px 0 30px}.welcome-primary,.welcome-secondary{width:100%;min-height:54px;border-radius:17px;font-size:16px;font-weight:800}.welcome-primary{border:0;color:white;background:linear-gradient(100deg,#6d18f5,#bd20ff);box-shadow:0 10px 35px #8d16ff45}.welcome-primary span{float:right;font-size:22px}.welcome-secondary{margin-top:12px;color:#fff;background:#ffffff0b;border:1px solid #ffffff24}.welcome-footer{z-index:2;color:#827b9b;font-size:10px;letter-spacing:2px;text-align:center;margin-top:34px}.welcome-orbit{position:absolute;border:1px solid #a64bff24;border-radius:50%;pointer-events:none}.orbit-one{width:310px;height:310px;right:-170px;top:22%}.orbit-two{width:440px;height:440px;right:-235px;top:16%}
+#vingupApp{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;left:0!important;transform:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;background:#05040d!important;color:white!important;overflow:hidden!important;z-index:50!important;padding-top:env(safe-area-inset-top)!important;box-sizing:border-box!important}
+#vingupApp .v-header{height:58px!important;min-height:58px!important;padding:0 15px!important;background:#080715f5!important;border-bottom:1px solid #ffffff12!important;backdrop-filter:blur(18px);display:flex!important;align-items:center!important}
+#vingupApp .v-brand-lockup{font-size:17px!important;font-weight:850!important}#vingupApp .v-logo{background:linear-gradient(145deg,#d34aff,#6d16f4)!important;box-shadow:0 0 18px #9b25ff55!important}
+#vingupApp .v-content{position:absolute!important;top:calc(58px + env(safe-area-inset-top))!important;bottom:calc(66px + env(safe-area-inset-bottom))!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:12px 14px 24px!important;box-sizing:border-box!important;background:#05040d!important}
+#vingupApp .v-section{width:100%!important;max-width:760px!important;margin:0 auto!important;box-sizing:border-box!important;padding:5px 0 24px!important}
+#vingupApp .v-title{font-size:23px!important;letter-spacing:-.5px!important;margin:8px 0 16px!important}
+#vingupApp .v-card,#vingupApp .v-post,#vingupApp .v-settings-card{background:linear-gradient(145deg,#111027,#090817)!important;border:1px solid #30204d!important;border-radius:17px!important;box-shadow:0 8px 25px #0005!important}
+#vingupApp .v-nav{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;padding:5px 5px env(safe-area-inset-bottom)!important;display:grid!important;grid-template-columns:repeat(5,1fr)!important;background:#080715f7!important;border-top:1px solid #ffffff18!important;backdrop-filter:blur(18px)!important;z-index:100!important;box-sizing:border-box!important}
+#vingupApp .v-nav button{min-width:0!important;border:0!important;background:transparent!important;color:#a7a0bd!important;font-size:10px!important;font-weight:650!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:3px 0!important}
+#vingupApp .v-nav button span{font-size:20px!important;line-height:1.1!important}#vingupApp .v-nav button.active{color:#c58aff!important}
+#vingupApp .v-nav button.v-nav-create{align-self:center!important;justify-self:center!important;width:48px!important;height:48px!important;border-radius:50%!important;background:linear-gradient(145deg,#d34aff,#7310f4)!important;color:white!important;box-shadow:0 0 22px #9d20ff80!important;margin-top:-13px!important}
+#vingupApp .v-stories{display:flex!important;gap:12px!important;overflow-x:auto!important;padding:5px 0 15px!important;white-space:nowrap!important}.v-story-ring{border:2px solid #a31cff!important;box-shadow:0 0 0 2px #5e21a0!important}
+#vingupApp .v-input{background:#100e20!important;border:1px solid #38245a!important;color:white!important;border-radius:12px!important;max-width:100%!important;box-sizing:border-box!important}
+#vingupApp button{cursor:pointer}#vingupApp .v-gradient,#vingupApp .v-message-cta{background:linear-gradient(100deg,#7417f5,#b51cff)!important;color:#fff!important;border:0!important;border-radius:13px!important;font-weight:750!important}
+#vingupApp .v-muted{color:#a9a4bd!important}#vingupApp .v-profile-grid,#vingupApp .v-explore-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+#vingupApp .v-profile-grid>* ,#vingupApp .v-explore-grid>*{min-width:0!important}#vingupApp .v-reels-fullscreen{min-height:70vh!important}
+#vingupApp .v-comments-sheet{background:#100d20!important;border:1px solid #35204f!important}
+.modal{display:none;position:fixed;inset:0;z-index:9999;background:#000c;place-items:center;padding:18px;box-sizing:border-box}.modal.show,.modal.vingup-visible{display:grid!important}.modal-card{width:min(100%,420px);box-sizing:border-box;padding:26px 22px;border-radius:23px;background:#100d20;border:1px solid #5b2c8d;box-shadow:0 20px 80px #000b}.modal-card h2{margin:17px 0 8px}.modal-card p,.modal-card small{color:#aaa4bd}.modal-card label{display:block;margin:14px 0;color:#e7e2f1;font-size:13px}.modal-card input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:14px;border-radius:12px;background:#080715;border:1px solid #40305c;color:white}.modal-card .gradient-btn{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(100deg,#7417f5,#b51cff);color:white;font-weight:800}.modal-card .close{float:right;background:none;border:0;color:white;font-size:27px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:10000}
+@media(min-width:800px){#vingupApp .v-content{padding-left:24px!important;padding-right:24px!important}#vingupApp .v-header{padding-left:max(18px,calc((100vw - 760px)/2))!important;padding-right:max(18px,calc((100vw - 760px)/2))!important}}
+
+                     

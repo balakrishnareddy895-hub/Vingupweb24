@@ -134,8 +134,7 @@ function openModal(type = 'signup') {
 
   forgot.textContent = 'Forgot password?';
   forgot.hidden = authMode !== 'login';
-
-  // SWITCH SIGNUP / LOGIN
+ // SWITCH SIGNUP / LOGIN
 
   let switchButton = $('#authSwitchBtn');
 
@@ -373,7 +372,6 @@ async function sendPasswordReset() {
 // ==========================================
 // PASSWORD RECOVERY SCREEN
 // ==========================================
-
 function showRecoveryScreen() {
 
   recoveryMode = true;
@@ -549,6 +547,13 @@ function addDashboardStyles() {
   #vingupApp * {
     box-sizing:border-box;
   }
+
+  #vingupApp[data-appearance="dim"] { background:#101321; }
+  #vingupApp[data-appearance="dim"] .v-header,
+  #vingupApp[data-appearance="dim"] .v-nav { background:#101321; }
+  #vingupApp[data-appearance="dim"] .v-card,
+  #vingupApp[data-appearance="dim"] .v-post,
+  #vingupApp[data-appearance="dim"] .v-settings-card { background:#1a2031; }
 
   .v-header {
     position:sticky;
@@ -741,7 +746,6 @@ function addDashboardStyles() {
     background:#111020;
     border:1px solid #29243d;
   }
-
   .v-message-search input {
     flex:1;
     min-width:0;
@@ -1091,7 +1095,6 @@ function addDashboardStyles() {
 // ==========================================
 // HTML SECURITY
 // ==========================================
-
 function escapeHTML(value) {
 
   return String(value).replace(/[&<>"']/g, char => ({
@@ -1137,34 +1140,29 @@ function showAccount(session) {
   app.innerHTML = `
 
     <header class="v-header">
-
-      <div>
-        <div class="v-logo">V</div>
-        <small>VINGUP CHAT</small>
+      <a class="v-brand-lockup" href="#" data-tab="home" aria-label="Vingup Chat Home">
+        <span class="v-logo">V</span><strong>Vingup Chat</strong>
+      </a>
+      <div class="v-header-actions">
+        <button class="v-icon" type="button" data-tab="explore" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <button class="v-icon" type="button" data-tab="notifications" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
       </div>
-
-      <button class="v-icon" id="vProfileButton">
-        👤 Profile
-      </button>
-
     </header>
 
     <main class="v-content">
 
       <section id="tab-home" class="v-section active">
 
-        <h2 class="v-title">Your Home ✨</h2>
-
-        <div class="v-card">
-          <h3>Welcome to Vingup Chat</h3>
-          <p class="v-muted">Create, connect and inspire.</p>
-
-          <button class="v-gradient" data-goto="create">
-            + Create a post
-          </button>
+        <div class="v-home-heading"><h2 class="v-title">Home</h2></div>
+        <div class="v-stories" aria-label="Stories">
+          <button class="v-story-item" type="button" data-open-camera><span class="v-story-ring v-story-add">＋</span><small>Your Story</small></button>
+          <div class="v-story-empty" role="status">Stories from people you follow will appear here.</div>
         </div>
-
-        <h3>Community Feed</h3>
+        <h3 class="v-feed-label">Community Feed</h3>
 
         <div id="vFeed"></div>
 
@@ -1178,8 +1176,8 @@ function showAccount(session) {
   <div class="v-reels-header">
     <h2 class="v-title">Vingup Reels 🎬</h2>
 
-    <button class="v-gradient" data-reel-upload>
-      ＋ Create Reel
+    <button class="v-reels-camera" type="button" data-open-camera data-camera-default="reels" aria-label="Open creation camera">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>
     </button>
   </div>
 
@@ -1236,6 +1234,27 @@ function showAccount(session) {
 
       <section id="tab-create" class="v-section">
 
+        <div class="v-create-chooser" id="vCreateChooser" hidden>
+          <h2 class="v-title">Create something ✨</h2>
+          <p class="v-muted">Choose what you want to share.</p>
+          <div class="v-camera-modes" role="group" aria-label="Create type">
+            <button type="button" data-camera-mode="post" class="active">Post</button>
+            <button type="button" data-camera-mode="story">Story</button>
+            <button type="button" data-camera-mode="instants">Instants</button>
+            <button type="button" data-camera-mode="reels">Reels</button>
+            <button type="button" data-camera-mode="live">Live</button>
+          </div>
+          <div class="v-card v-create-mode-info">
+            <h3 id="vCameraModeTitle">Create a Post</h3>
+            <p id="vCameraModeDescription" class="v-muted">Share a photo, video or update with your community.</p>
+            <input id="vCameraMedia" class="v-input" type="file" accept="image/*,video/*" capture="environment" hidden>
+            <div id="vCameraPreview" class="v-camera-preview" hidden></div>
+            <p id="vCameraStatus" class="v-muted v-camera-status" aria-live="polite"></p>
+            <button class="v-gradient" type="button" data-open-post-editor>Continue</button>
+          </div>
+        </div>
+
+        <div class="v-create-editor" id="vCreateEditor">
         <h2 class="v-title">Create Post ✨</h2>
 
         <div class="v-card">
@@ -1280,6 +1299,17 @@ function showAccount(session) {
 
 </div>
 
+          <div class="v-media-edit-tools" aria-label="Media editing tools">
+            <h3>Photo &amp; Video Studio</h3>
+            <div class="v-edit-tool-grid">
+              <label>Caption <input id="vMediaCaption" class="v-input" maxlength="220" placeholder="Add a caption"></label>
+              <label>Music / song <input id="vMediaMusic" class="v-input" maxlength="100" placeholder="Song name (when licensed audio is connected)"></label>
+              <label>Crop <select id="vMediaCrop" class="v-input"><option value="original">Original</option><option value="square">Square 1:1</option><option value="portrait">Portrait 4:5</option><option value="story">Story 9:16</option></select></label>
+              <label>Video start (seconds) <input id="vTrimStart" class="v-input" type="number" min="0" step="0.1" value="0"></label>
+              <label>Video end (seconds) <input id="vTrimEnd" class="v-input" type="number" min="0" step="0.1" placeholder="End time"></label>
+            </div>
+            <p class="v-muted">Editing controls are a preparation interface. Actual export, licensed music and video trimming require a media-processing workflow.</p>
+          </div>
           <button class="v-gradient" id="vPublish">
             Publish post
           </button>
@@ -1288,6 +1318,7 @@ function showAccount(session) {
   Share your moments with the Vingup Chat community.
 </p>
 
+        </div>
         </div>
 
       </section>
@@ -1307,7 +1338,7 @@ function showAccount(session) {
 
         <div class="v-messages-heading">
           <h2 class="v-title">Messages</h2>
-          <button class="v-icon" type="button" aria-label="New message">✎</button>
+          <button class="v-icon" type="button" aria-label="Find people to message" data-message-action="people">✎</button>
         </div>
 
         <div class="v-message-tabs" role="tablist" aria-label="Message types">
@@ -1321,40 +1352,128 @@ function showAccount(session) {
           <input id="vMessageSearch" type="search" placeholder="Search messages">
         </div>
 
-        <div class="v-message-empty">
+        <div class="v-message-empty" id="vMessageContent" data-message-content="chats" aria-live="polite">
           <div class="v-message-empty-icon">▣</div>
-          <h3>Your conversations</h3>
-          <p class="v-muted">Your chats, groups and subscribed channels will appear here.</p>
+          <h3>Your chats</h3>
+          <p class="v-muted">Your conversations will appear here when messaging is connected.</p>
+          <button type="button" class="v-message-cta" data-message-action="people">Find people</button>
         </div>
 
       </section>
 
       <section id="tab-profile" class="v-section">
 
-        <h2 class="v-title">Your Profile</h2>
-
-        <div class="v-card" style="text-align:center">
-
-          <div class="v-avatar"
-            style="width:75px;height:75px;font-size:28px;margin:auto">
-
-            ${escapeHTML(username.charAt(0).toUpperCase())}
-
+        <div class="v-profile-heading"><h2 class="v-title">Profile</h2><button class="v-icon" type="button" aria-label="Settings and privacy" data-tab="settings">⚙</button></div>
+        <div id="vProfileOverview" class="v-profile-overview">
+          <div class="v-profile-top">
+            <div class="v-avatar v-profile-avatar">${escapeHTML(username.charAt(0).toUpperCase())}</div>
+            <div class="v-profile-identity"><h2>${escapeHTML(username)}</h2><p class="v-muted">${escapeHTML(email)}</p></div>
           </div>
-
-          <h2>${escapeHTML(username)}</h2>
-
-          <p class="v-muted">${escapeHTML(email)}</p>
-
+          <div class="v-profile-stats"><div><strong id="vProfilePostCount">0</strong><span>Posts</span></div><div><strong>—</strong><span>Followers</span></div><div><strong>—</strong><span>Following</span></div></div>
+          <p class="v-muted v-profile-bio">Create · Connect · Inspire</p>
+          <div class="v-profile-tools"><button type="button" class="v-gradient" data-settings-action="edit-profile">Edit profile</button><button type="button" class="v-outline" data-tab="settings">Settings &amp; Privacy</button></div>
+          <div class="v-profile-tabs"><button type="button" class="active" data-profile-view="posts">Posts</button><button type="button" data-profile-view="reels">Reels</button><button type="button" data-profile-view="saved">Saved</button></div>
+          <div id="vProfileGrid" class="v-profile-grid"><p class="v-muted">Your posts will appear here.</p></div>
         </div>
-
-        <button class="v-gradient" id="vLogout">
-          Log out
-        </button>
+        <button class="v-gradient" id="vLogout">Log out</button>
 
       </section>
 
     </main>
+
+      <section id="tab-settings" class="v-section">
+        <div class="v-settings-heading"><button class="v-back" type="button" data-tab="profile">‹ Profile</button><h2 class="v-title">Settings &amp; Privacy</h2></div>
+        <div class="v-settings-card">
+          <h3>Profile &amp; Account</h3>
+          <button type="button" data-settings-action="edit-profile">Edit profile · Photo · Background · Bio</button>
+          <button type="button" data-settings-action="email">Gmail &amp; email address</button>
+          <button type="button" data-settings-action="password">Password &amp; security</button>
+        </div>
+        <div class="v-settings-card">
+          <h3>Privacy &amp; Restrictions</h3>
+          <label class="v-setting-toggle"><span>Private account</span><input type="checkbox" id="vPrivateAccount"></label>
+          <label class="v-setting-toggle"><span>Allow message requests</span><input type="checkbox" id="vMessageRequests" checked></label>
+          <label class="v-setting-toggle"><span>Allow tags and mentions</span><input type="checkbox" id="vAllowTags" checked></label>
+          <label class="v-setting-toggle"><span>Show activity status</span><input type="checkbox" id="vActivityStatus" checked></label>
+          <label class="v-setting-toggle"><span>Allow others to share my posts</span><input type="checkbox" id="vAllowReshare" checked></label>
+          <label class="v-setting-toggle"><span>Allow downloads of my videos</span><input type="checkbox" id="vAllowDownloads"></label>
+          <label class="v-setting-toggle"><span>Filter offensive comments</span><input type="checkbox" id="vCommentFilter" checked></label>
+          <label class="v-setting-toggle"><span>Hide message previews in notifications</span><input type="checkbox" id="vHideMessagePreviews"></label>
+          <button type="button" data-settings-action="blocked">Blocked &amp; restricted accounts</button>
+          <button type="button" data-settings-action="report">Report a problem / safety centre</button>
+          <p class="v-muted">These controls are currently interface preferences. Enforcement across all devices requires secure database policies and server-side moderation rules.</p>
+        </div>
+        <div class="v-settings-card">
+          <h3>Help Desk</h3>
+          <button type="button" data-settings-action="ai-help">✦ AI Help Desk</button>
+          <button type="button" data-settings-action="manual-help">Contact human support</button>
+          <button type="button" data-settings-action="faq">Help articles &amp; FAQs</button>
+        </div>
+        <div class="v-settings-card">
+          <h3>App Preferences</h3>
+          <button type="button" data-settings-action="notifications">Notifications</button>
+          <button type="button" data-settings-action="appearance">Appearance &amp; language</button>
+          <button type="button" data-settings-action="data">Data usage &amp; downloads</button>
+          <button type="button" data-settings-action="about">About Vingup Chat · Version · Legal</button>
+        </div>
+        <div class="v-settings-card v-owner-card" id="vOwnerSettings" hidden>
+          <h3>♛ Owner Control Centre</h3>
+          <p class="v-muted">Visible only when the secure owner verification succeeds.</p>
+          <button type="button" data-settings-action="owner-users">User restrictions &amp; moderation</button>
+          <button type="button" data-settings-action="owner-badges">Official / owner badge settings</button>
+          <button type="button" data-settings-action="owner-app">App controls &amp; feature switches</button>
+          <button type="button" data-settings-action="owner-audit">Security &amp; audit log</button>
+          <h3>Platform Safety &amp; Operations</h3>
+          <button type="button" data-settings-action="owner-reports">Reports, appeals &amp; moderation queue</button>
+          <button type="button" data-settings-action="owner-verification">Creator / business verification review</button>
+          <button type="button" data-settings-action="owner-restrictions">Global user restriction policies</button>
+          <button type="button" data-settings-action="owner-maintenance">Maintenance mode &amp; service status</button>
+          <button type="button" data-settings-action="owner-notices">In-app announcements &amp; push notices</button>
+          <h3>Product &amp; Governance</h3>
+          <button type="button" data-settings-action="owner-features">Feature rollout &amp; beta access</button>
+          <button type="button" data-settings-action="owner-data">Data requests, exports &amp; retention</button>
+          <button type="button" data-settings-action="owner-legal">Policies, safety rules &amp; compliance</button>
+          <button type="button" data-settings-action="owner-branding">Branding, app icon &amp; owner notice badge</button>
+          <h3>Business &amp; Creator Partnerships</h3>
+          <button type="button" data-settings-action="owner-b2b-music">♫ B2B Music Library · Licensing partnerships · Coming soon</button>
+          <p class="v-muted">Plan music-provider and label partnerships, commercial-use licences, territory rules, royalty reporting, takedown handling and approved song catalogue management. No copyrighted music will be enabled without the required licences.</p>
+          <h3>Advertising &amp; Revenue (Owner only)</h3>
+          <button type="button" data-settings-action="owner-admob">Google AdMob · Ad units, placements &amp; revenue · Coming soon</button>
+          <p class="v-muted">Owner-only planning controls for banner, interstitial, rewarded and native ad placements; test mode; app IDs; ad-unit IDs; consent and age-appropriate ad settings; revenue reports. No ads are served until the Android/iOS SDKs, consent flow and platform policies are configured.</p>
+          <h3>Promotions, Gifts &amp; Monetisation</h3>
+          <button type="button" data-settings-action="owner-promotions">Promotions &amp; sponsored campaigns · Coming soon</button>
+          <button type="button" data-settings-action="owner-gifts">Virtual gifts &amp; creator rewards · Coming soon</button>
+          <button type="button"
+          data-settings-action="owner-monetisation">Creator earnings, fees &amp; payout controls · Coming soon</button>
+          <button type="button" data-settings-action="owner-partners">Business accounts &amp; brand partnerships · Coming soon</button>
+          <button type="button" data-settings-action="owner-analytics">Platform analytics &amp; campaign reports · Coming soon</button>
+          <h3>Extend Owner Centre</h3>
+          <button type="button" data-settings-action="owner-add-option">＋ Add a new owner option</button>
+          <div id="vOwnerCustomOptions" class="v-owner-custom-options" aria-live="polite"></div>
+          <p class="v-muted">Custom options added here are a local preview only. Before they become shared platform controls, they must be saved through a protected owner-only backend with audit logging and server-side authorization.</p>
+          <p class="v-muted">Future owner tools will require protected server-side permissions, owner re-authentication, audit logs, fraud checks, clear user disclosures and applicable payment/tax compliance. These are planning controls only; they do not activate billing, gifts, music licences or payouts.</p>
+        </div>
+      </section>
+
+      <section id="tab-profile-editor" class="v-section">
+        <div class="v-settings-heading"><button class="v-back" type="button" data-tab="profile">‹ Profile</button><h2 class="v-title">Edit Profile</h2></div>
+        <div class="v-settings-card">
+          <label>Profile photo<input class="v-input" type="file" id="vEditAvatar" accept="image/*"></label>
+          <div id="vEditAvatarPreview" class="v-edit-preview"></div>
+          <label>Profile background photo<input class="v-input" type="file" id="vEditCover" accept="image/*"></label>
+          <div id="vEditCoverPreview" class="v-edit-cover-preview"></div>
+          <label>Display name<input class="v-input" id="vEditDisplayName" maxlength="60" placeholder="Your name"></label>
+          <label>Username<input class="v-input" id="vEditUsername" maxlength="30" placeholder="username"></label>
+          <label>Description / Bio<textarea class="v-input" id="vEditBio" maxlength="300" rows="3" placeholder="Tell people about yourself"></textarea></label>
+          <button type="button" class="v-gradient" data-settings-action="save-profile">Save profile details</button>
+          <p class="v-muted">Photo and background uploads need a configured private/public storage bucket before they can be saved online.</p>
+        </div>
+      </section>
+
+      <section id="tab-helpdesk" class="v-section">
+        <div class="v-settings-heading"><button class="v-back" type="button" data-tab="settings">‹ Settings</button><h2 class="v-title">Vingup Help Desk</h2></div>
+        <div class="v-settings-card"><h3 id="vHelpTitle">How can we help?</h3><p id="vHelpIntro" class="v-muted">Choose AI guidance or contact the human support team.</p><div class="v-help-modes"><button type="button" data-help-mode="ai">AI Help Desk</button><button type="button" data-help-mode="manual">Manual Help Desk</button></div><div id="vHelpConversation" class="v-help-conversation">Welcome to Vingup Support. Describe your issue below.</div><form id="vHelpForm"><textarea id="vHelpInput" class="v-input" rows="3" maxlength="1500" placeholder="Describe your issue..." required></textarea><button class="v-gradient" type="submit">Send request</button></form><p class="v-muted">AI replies require a configured secure AI service. Manual tickets require a support inbox or ticket backend. This screen does not send messages yet.</p></div>
+      </section>
 
     <!-- VINGUP REEL COMMENTS PANEL -->
     <div id="vReelCommentsPanel" class="v-comments-panel" aria-hidden="true">
@@ -1399,7 +1518,7 @@ function showAccount(session) {
         <span>⌕</span>Explore
       </button>
 
-      <button class="v-nav-create" type="button" data-tab="create" aria-label="Create">
+      <button class="v-nav-create" type="button" data-tab="reels" aria-label="Reels">
         <span>V</span>
       </button>
 
@@ -1419,8 +1538,70 @@ function showAccount(session) {
   renderExplore();
 
   setupDashboardEvents();
+  setupVingupGestures();
   loadPermanentPosts();
+  loadProfileOverview();
+  verifyVingupOwnerAccess();
 
+}
+
+// Settings screens: owner access fails closed unless the protected RPC confirms it.
+async function verifyVingupOwnerAccess() {
+  const panel = $('#vOwnerSettings');
+  if (!panel) return false;
+  // Fail closed: hide the complete owner area before every verification.
+  panel.hidden = true;
+  panel.setAttribute('aria-hidden', 'true');
+  if (!currentUser || !db) return false;
+  try {
+    const { data, error } = await db.rpc('vingupchat_is_owner');
+    const isOwner = !error && data === true;
+    panel.hidden = !isOwner;
+    panel.setAttribute('aria-hidden', String(!isOwner));
+    return isOwner;
+  } catch (_) {
+    panel.hidden = true;
+    panel.setAttribute('aria-hidden', 'true');
+    return false;
+  }
+}
+function openHelpDesk(mode='ai') {
+  switchTab('helpdesk');
+  const title = $('#vHelpTitle');
+  const intro = $('#vHelpIntro');
+  if (title) title.textContent = mode === 'manual' ? 'Contact human support' : 'AI Help Desk';
+  if (intro) intro.textContent = mode === 'manual' ? 'Describe your issue for the support team.' : 'Ask a question about using Vingup Chat.';
+}
+
+// ==========================================
+// PROFILE OVERVIEW — EXISTING PROFILE/FOLLOW DATA
+// ==========================================
+async function loadProfileOverview() {
+  if (!currentUser) return;
+  try {
+    const [profileResult, postCountResult, followerResult, followingResult] = await Promise.all([
+      db.from('profiles').select('username, display_name, avatar_path').eq('id', currentUser.id).maybeSingle(),
+      db.from('posts').select('id', { count: 'exact', head: true }).eq('author_id', currentUser.id),
+      db.from('follows').select('follower_id', { count: 'exact', head: true }).eq('followed_id', currentUser.id),
+      db.from('follows').select('followed_id', { count: 'exact', head: true }).eq('follower_id', currentUser.id)
+    ]);
+    if (profileResult.error) throw profileResult.error;
+    const profile = profileResult.data || {};
+    const displayName = profile.display_name || profile.username || currentUser.email?.split('@')[0] || 'Vingup User';
+    const username = profile.username ? '@' + profile.username : currentUser.email || '';
+    const identity = $('#vProfileOverview .v-profile-identity');
+    if (identity) identity.innerHTML = `<h2>${escapeHTML(displayName)}</h2><p class="v-muted">${escapeHTML(username)}</p>`;
+    const editName = $('#vEditDisplayName');
+    const editUsername = $('#vEditUsername');
+    if (editName && !editName.value) editName.value = profile.display_name || '';
+    if (editUsername && !editUsername.value) editUsername.value = profile.username || '';
+    const counts = [postCountResult, followerResult, followingResult];
+    const statValues = counts.map(result => result.error ? '—' : String(result.count ?? 0));
+    const statNodes = $('#vProfileOverview')?.querySelectorAll('.v-profile-stats strong');
+    statNodes?.forEach((node, index) => { node.textContent = statValues[index] ?? '—'; });
+  } catch (error) {
+    console.warn('Profile overview could not be refreshed:', error);
+  }
 }
 
 // ==========================================
@@ -1429,7 +1610,6 @@ function showAccount(session) {
 // ==========================================
 // VINGUP CHAT — LOAD PERMANENT POSTS
 // ==========================================
-
 async function loadPermanentPosts() {
   try {
     const { data: postData, error: postError } = await db
@@ -1545,12 +1725,16 @@ async function loadPermanentPosts() {
     });
 
     renderFeed();
+    renderExplore($('#vSearch')?.value || '');
+    const profilePostCount = $('#vProfilePostCount');
+    if (profilePostCount) profilePostCount.textContent = String(posts.filter(post => post.author_id === currentUser?.id).length);
+    renderProfileGrid('posts');
 
   } catch (error) {
     console.error('Post loading error:', error);
     message('Unable to load posts: ' + (error?.message || 'Please try again.'));
   }
-        }
+}
 function renderFeed() {
   const feed = $('#vFeed');
   if (!feed) return;
@@ -1633,8 +1817,7 @@ function renderFeed() {
 
       if (post.media_url && post.media_type === 'image') {
         mediaHTML = `
-          <div class="v-media-stage"
-               ondblclick="handlePostDoubleTap(${index})">
+          <div class="v-media-stage" data-post-media="${index}">
             <img
               src="${escapeHTML(post.media_url)}"
               alt="Vingup photo"
@@ -1647,8 +1830,7 @@ function renderFeed() {
 
       if (post.media_url && post.media_type === 'video') {
         mediaHTML = `
-          <div class="v-media-stage"
-               ondblclick="handlePostDoubleTap(${index})">
+          <div class="v-media-stage" data-post-media="${index}">
             <video
               src="${escapeHTML(post.media_url)}"
               controls
@@ -1673,7 +1855,7 @@ function renderFeed() {
         : '';
 
       return `
-        <article class="v-post">
+        <article class="v-post" data-post-index="${index}">
 
           <strong>${escapeHTML(post.name)}</strong>
 
@@ -1690,23 +1872,17 @@ function renderFeed() {
 
           <div class="v-post-actions">
 
-            <button data-like="${index}">
-              ${post.likedByMe ? '❤️' : '♡'}
-              ${post.likes || 0} Likes
+            <button data-like="${index}" aria-label="Like post" class="v-action-button ${post.likedByMe ? 'is-liked' : ''}">
+              <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg><span>${post.likes || 0}</span>
             </button>
-
-            <button data-comment="${index}">
-              ◯ Comment (${(post.comments || []).length})
+            <button data-comment="${index}" aria-label="Comment" class="v-action-button">
+              <svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.5-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/></svg><span>${(post.comments || []).length}</span>
             </button>
-
-            <button data-share="${index}">
-              ↗ Share (${post.shares || 0})
+            <button data-share="${index}" aria-label="Share" class="v-action-button">
+              <svg viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3.5-7L3 11Z M10.5 14 21 3"/></svg><span>${post.shares || 0}</span>
             </button>
-
-            <button
-              data-save="${index}"
-              aria-label="Save post">
-              🔖 Save
+            <button data-save="${index}" aria-label="Save post" class="v-action-button">
+              <svg viewBox="0 0 24 24"><path d="M5 3.5h14v18l-7-5-7 5v-18Z"/></svg>
             </button>
 
             ${deleteButton}
@@ -1745,26 +1921,46 @@ window.handlePostDoubleTap = function(index) {
   }
 };
   
-  
+function renderProfileGrid(view = 'posts') {
+  const grid = $('#vProfileGrid');
+  if (!grid) return;
+  const ownPosts = (posts || []).filter(post => post.author_id === currentUser?.id);
+  if (view !== 'posts') {
+    grid.innerHTML = `<div class="v-explore-empty"><p class="v-muted">${view === 'reels' ? 'Your Reels will appear here.' : 'Your saved posts will appear here.'}</p></div>`;
+    return;
+  }
+  if (!ownPosts.length) {
+    grid.innerHTML = '<div class="v-explore-empty"><p class="v-muted">You have not shared a post yet.</p></div>';
+    return;
+  }
+  grid.innerHTML = ownPosts.map(post => post.media_url
+    ? (post.media_type === 'video'
+      ? '<div class="v-profile-tile v-profile-video">▶</div>'
+      : `<div class="v-profile-tile"><img src="${escapeHTML(post.media_url)}" alt="Your post" loading="lazy"></div>`)
+    : `<div class="v-profile-tile v-profile-text">${escapeHTML((post.text || '').slice(0,65))}</div>`
+  ).join('');
+}
 
-function renderExplore() {
-
+function renderExplore(query = '') {
   const results = $('#vExploreResults');
-
   if (!results) return;
-
-  results.innerHTML = `
-    <div class="v-card">
-      <h3>✨ Trending</h3>
-      <p class="v-muted">Discover what's happening.</p>
-    </div>
-
-    <div class="v-card">
-      <h3>🌍 Communities</h3>
-      <p class="v-muted">Community discovery coming soon.</p>
-    </div>
-  `;
-
+  const term = String(query || '').trim().toLowerCase();
+  const matches = (posts || []).filter(post => {
+    const haystack = `${post.name || ''} ${post.username || ''} ${post.text || ''}`.toLowerCase();
+    return !term || haystack.includes(term);
+  });
+  if (!matches.length) {
+    results.innerHTML = `<div class="v-explore-empty"><strong>${term ? 'No matching posts' : 'Explore is ready'}</strong><p class="v-muted">${term ? 'Try another name or keyword.' : 'Posts from your community will appear here as they load.'}</p></div>`;
+    return;
+  }
+  results.innerHTML = `<div class="v-explore-grid">${matches.map(post => {
+    const index = posts.indexOf(post);
+    const media = post.media_url ? (post.media_type === 'video'
+      ? `<div class="v-explore-tile v-explore-video"><span>▶</span></div>`
+      : `<div class="v-explore-tile"><img src="${escapeHTML(post.media_url)}" alt="Post by ${escapeHTML(post.name || 'Vingup user')}" loading="lazy"></div>`)
+      : `<div class="v-explore-tile v-explore-text">${escapeHTML((post.text || 'Vingup Chat').slice(0,90))}</div>`;
+    return `<button class="v-explore-result" type="button" data-explore-open="${index}" aria-label="Open post by ${escapeHTML(post.name || 'Vingup user')}">${media}<span>${escapeHTML(post.name || 'Vingup User')}</span></button>`;
+  }).join('')}</div>`;
 }
 
 // ==========================================
@@ -1836,6 +2032,15 @@ if (reelUserIds.length > 0) {
   });
 }
 
+    const creatorIds = [...new Set(reelList.map(item => item.user_id).filter(Boolean))];
+    let followedCreatorIds = new Set();
+    if (creatorIds.length) {
+      const { data: myFollows, error: myFollowsError } = await db.from('follows')
+        .select('followed_id').eq('follower_id', currentUser.id).in('followed_id', creatorIds);
+      if (myFollowsError) throw myFollowsError;
+      followedCreatorIds = new Set((myFollows || []).map(row => row.followed_id));
+    }
+
     reels = await Promise.all(reelList.map(async reel => {
       const [
         signedResult,
@@ -1880,6 +2085,7 @@ if (reelUserIds.length > 0) {
       return {
         ...reel,
         profile: reelProfileMap[reel.user_id] || {},
+        is_followed: followedCreatorIds.has(reel.user_id),
         video_url: signedResult.data?.signedUrl || '',
         like_count: likesResult.count || 0,
         comment_count: commentsResult.count || 0,
@@ -1916,14 +2122,33 @@ if (sharedReelId) {
   }
 }
 
-  function renderReels() {
+  function openReelUploadForm() {
+    const feed = $('#vReelsFeed');
+    if (!feed) return;
+    window.vingupReelUploadOpen = true;
+    feed.innerHTML = `
+      <div class="v-card v-reel-upload-card">
+        <h3>Upload a Vingup Reel 🎬</h3>
+        <input type="file" id="vReelVideo" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" class="v-input">
+        <textarea id="vReelCaption" class="v-input" rows="3" maxlength="1000" placeholder="Write a caption for your Reel..."></textarea>
+        <select id="vReelVisibility" class="v-input">
+          <option value="public">🌍 Public</option>
+          <option value="followers">👥 Followers</option>
+          <option value="private">🔒 Only me</option>
+        </select>
+        <button type="button" class="v-gradient" id="vReelPublish">Publish Reel</button>
+        <button type="button" class="v-input" data-reel-cancel>Cancel</button>
+      </div>`;
+    }
+function renderReels() {
+  if (window.vingupReelUploadOpen) return;
   const feed = $('#vReelsFeed');
   if (!feed) return;
     const header = `
   <div class="v-reels-header">
     <h2 class="v-title">Vingup Reels 🎬</h2>
-    <button class="v-gradient" data-reel-upload>
-      ＋ Create Reel
+    <button class="v-reels-camera" type="button" data-open-camera data-camera-default="reels" aria-label="Open creation camera">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="4"/></svg>
     </button>
   </div>
 `;
@@ -1965,7 +2190,7 @@ if (sharedReelId) {
                 loop
                 muted
                 preload="${index < 2 ? 'auto' : 'metadata'}"
-                onclick="this.paused ? this.play() : this.pause()">
+                data-reel-doubletap="${index}">
               </video>
             ` : `
               <div class="v-reel-video-unavailable">
@@ -1991,8 +2216,9 @@ if (sharedReelId) {
 
         <div class="v-reel-bottom-info">
   <div class="v-reel-creator">
-    <strong>${escapeHTML(reel.profile.display_name || reel.profile.username || 'Vingup User')}</strong>
-    <small>@${escapeHTML(reel.profile.username || 'vingupuser')}</small>
+    <span class="v-reel-avatar">${reel.profile.avatar_path && /^https?:\/\//i.test(reel.profile.avatar_path) ? `<img src="${escapeHTML(reel.profile.avatar_path)}" alt="${escapeHTML(reel.profile.display_name || reel.profile.username || 'Creator')}" loading="lazy">` : escapeHTML((reel.profile.display_name || reel.profile.username || 'V').slice(0,1).toUpperCase())}</span>
+    <span class="v-reel-creator-name"><strong>${escapeHTML(reel.profile.display_name || reel.profile.username || 'Vingup User')}</strong><small>@${escapeHTML(reel.profile.username || 'vingupuser')}</small></span>
+    <button type="button" class="v-reel-follow ${reel.is_followed ? 'is-following' : ''}" data-reel-follow="${index}">${reel.is_followed ? 'Following' : 'Follow'}</button>
   </div>
 
               <div class="v-reel-caption">
@@ -2007,22 +2233,22 @@ if (sharedReelId) {
             <div class="v-reel-actions">
 
               <button type="button" data-reel-like="${index}">
-                <span>${reel.is_liked ? '❤️' : '♡'}</span>
+                <span class="v-icon-drawing ${reel.is_liked ? 'is-liked' : ''}"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></span>
                 <small>${reel.like_count || 0}</small>
               </button>
 
               <button type="button" data-reel-comment="${index}">
-                <span>💬</span>
+                <span class="v-icon-drawing"><svg viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.5-4.3A8.5 8.5 0 1 1 20.5 11.5Z"/></svg></span>
                 <small>${reel.comment_count || 0}</small>
               </button>
 
               <button type="button" data-reel-share="${index}">
-                <span>↗</span>
+                <span class="v-icon-drawing"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-7 18-3.5-7L3 11Z M10.5 14 21 3"/></svg></span>
                 <small>Share</small>
               </button>
 
               <button type="button" data-reel-save="${index}">
-                <span>${reel.is_saved ? '🔖' : '♧'}</span>
+                <span class="v-icon-drawing"><svg viewBox="0 0 24 24"><path d="M5 3.5h14v18l-7-5-7 5v-18Z"/></svg></span>
                 <small>${reel.is_saved ? 'Saved' : 'Save'}</small>
               </button>
 
@@ -2071,7 +2297,6 @@ if (sharedReelId) {
     window.vingupReelObserver.observe(item);
   });
 }
-  
 function switchTab(tab) {
 
   document.querySelectorAll('.v-section').forEach(section => {
@@ -2081,6 +2306,7 @@ function switchTab(tab) {
   const section = $('#tab-' + tab);
 
   if (section) section.classList.add('active');
+  if (tab === 'settings') verifyVingupOwnerAccess();
 
   document.querySelectorAll('.v-nav button').forEach(button => {
     button.classList.toggle(
@@ -2182,10 +2408,93 @@ async function loadReelComments() {
   }
 }
   
+// Messages / Groups / Channels are intentionally honest empty states until
+// their secure Supabase conversation schema and policies are connected.
+function renderMessageView(view = 'chats') {
+  const content = $('#vMessageContent');
+  if (!content) return;
+  const states = {
+    chats: {
+      icon: '▣', title: 'Your chats',
+      body: 'Your private conversations will appear here when messaging is connected.',
+      action: 'Find people', actionKey: 'people'
+    },
+    groups: {
+      icon: '♧', title: 'Your groups',
+      body: 'Create spaces for friends, family, college or work. Group messaging setup is still pending.',
+      action: 'Group setup', actionKey: 'groups'
+    },
+    channels: {
+      icon: '◉', title: 'Discover Channels',
+      body: 'Follow creators, news, communities and updates in one place.',
+      action: 'Explore people', actionKey: 'people'
+    }
+  };
+  const state = states[view] || states.chats;
+  content.dataset.messageContent = view;
+  if (view === 'channels') {
+    content.innerHTML = `
+      <div class="v-channel-discover">
+        <div class="v-channel-intro">
+          <div class="v-channel-intro-icon" aria-hidden="true">◉</div>
+          <div><h3>Discover Channels</h3><p class="v-muted">Follow creators, news, communities and updates in one place.</p></div>
+        </div>
+        <label class="v-channel-search-label" for="vChannelSearch">Find a channel</label>
+        <input id="vChannelSearch" class="v-input" type="search" placeholder="Search channel names" autocomplete="off">
+        <div class="v-channel-list" id="vChannelList" aria-live="polite">
+          <div class="v-channel-empty"><div class="v-channel-empty-avatar" aria-hidden="true">◉</div><strong>Channels are coming soon</strong><p class="v-muted">Channel profiles will show a photo, name, description and Subscribe button when channel services are connected.</p></div>
+        </div>
+      </div>`;
+    return;
+  }
+  content.innerHTML = `<div class="v-message-empty-icon" aria-hidden="true">${state.icon}</div><h3>${state.title}</h3><p class="v-muted">${state.body}</p><button type="button" class="v-message-cta" data-message-action="${state.actionKey}">${state.action}</button>`;
+}
+
+// Keep the shared creation camera controls in sync whenever a mode opens or changes.
+function updateVingupCameraMode(mode) {
+  const app = $('#vingupApp');
+  if (!app) return;
+  const labels = {
+    post: ['Create a Post', 'Share a photo, video or update with your community.', 'Continue'],
+    story: ['Create a Story', 'Choose a photo or video for a 24-hour story. You can preview it before publishing.', 'Choose media'],
+    instants: ['Share an Instant', 'Choose a photo or video for a quick moment.', 'Choose media'],
+    reels: ['Create a Reel', 'Choose a vertical video to create a Reel.', 'Create Reel'],
+    live: ['Go Live', 'Live streaming needs a streaming provider and secure server setup before broadcasting.', 'Live setup']
+  };
+  const config = labels[mode] || labels.story;
+  const title = $('#vCameraModeTitle');
+  const description = $('#vCameraModeDescription');
+  const continueButton = app.querySelector('[data-open-post-editor]');
+  const cameraInput = $('#vCameraMedia');
+  const preview = $('#vCameraPreview');
+  const status = $('#vCameraStatus');
+  if (title) title.textContent = config[0];
+  if (description) description.textContent = config[1];
+  if (continueButton) continueButton.textContent = config[2];
+  if (cameraInput) {
+    cameraInput.accept = mode === 'reels' ? 'video/*' : 'image/*,video/*';
+    if (mode === 'live') {
+      cameraInput.disabled = true;
+      cameraInput.removeAttribute('capture');
+    } else {
+      cameraInput.disabled = false;
+      cameraInput.setAttribute('capture', 'environment');
+    }
+    cameraInput.value = '';
+  }
+  if (preview) {
+    const oldUrl = preview.dataset.objectUrl;
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    delete preview.dataset.objectUrl;
+    preview.replaceChildren();
+    preview.hidden = true;
+  }
+  if (status) status.textContent = '';
+}
+
 // ==========================================
 // DASHBOARD EVENTS
 // ==========================================
-
 function setupDashboardEvents() {
 
   const app = $('#vingupApp');
@@ -2195,8 +2504,245 @@ function setupDashboardEvents() {
   // DASHBOARD CLICK EVENTS
   // ==========================================
 
+  try {
+    const savedAppearance = localStorage.getItem('vingupchat_appearance');
+    if (savedAppearance === 'dim') app.dataset.appearance = 'dim';
+  } catch (_) {}
+
+  try {
+    const savedPrivacy = JSON.parse(localStorage.getItem('vingupchat_privacy_preferences') || '{}');
+    Object.entries(savedPrivacy).forEach(([id, value]) => { const control = document.getElementById(id); if (control && typeof value === 'boolean') control.checked = value; });
+  } catch (_) {}
+
+  app.oninput = event => {
+    if (event.target.matches('#vSearch')) renderExplore(event.target.value);
+    if (event.target.matches('#vMessageSearch')) {
+      const query = event.target.value.trim().toLowerCase();
+      app.querySelectorAll('[data-message-searchable]').forEach(item => {
+        item.hidden = query && !item.textContent.toLowerCase().includes(query);
+      });
+    }
+  };
+
+  app.onchange = event => {
+    const privacyIds = ['vPrivateAccount','vMessageRequests','vAllowTags','vActivityStatus','vAllowReshare','vAllowDownloads','vCommentFilter','vHideMessagePreviews'];
+    if (privacyIds.includes(event.target.id)) {
+      const preferences = {};
+      privacyIds.forEach(id => { const control = document.getElementById(id); if (control) preferences[id] = !!control.checked; });
+      try { localStorage.setItem('vingupchat_privacy_preferences', JSON.stringify(preferences)); } catch (_) {}
+      message('Preference saved on this device. Account-wide enforcement still requires secure server policies.');
+      return;
+    }
+    const previewTargets = { vEditAvatar: '#vEditAvatarPreview', vEditCover: '#vEditCoverPreview' };
+    if (previewTargets[event.target.id]) {
+      const file = event.target.files?.[0]; const host = $(previewTargets[event.target.id]);
+      if (file && host && file.type.startsWith('image/')) { const url = URL.createObjectURL(file); host.replaceChildren(); const img = document.createElement('img'); img.src = url; img.alt = 'Selected profile image preview'; host.appendChild(img); host.dataset.objectUrl = url; }
+      return;
+    }
+    if (!event.target.matches('#vCameraMedia')) return;
+    const file = event.target.files && event.target.files[0];
+    const preview = $('#vCameraPreview');
+    const status = $('#vCameraStatus');
+    if (!file || !preview) return;
+    if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) {
+      if (status) status.textContent = 'Please choose an image or video file.';
+      event.target.value = '';
+      return;
+    }
+    const oldUrl = preview.dataset.objectUrl;
+    if (oldUrl) URL.revokeObjectURL(oldUrl);
+    const url = URL.createObjectURL(file);
+    preview.dataset.objectUrl = url;
+    preview.replaceChildren();
+    let media;
+    if (file.type.startsWith('video/')) {
+      media = document.createElement('video');
+      media.controls = true;
+      media.playsInline = true;
+      media.muted = true;
+    } else {
+      media = document.createElement('img');
+      media.alt = 'Selected media preview';
+    }
+    media.src = url;
+    preview.appendChild(media);
+    preview.hidden = false;
+    const selectedMode = app.querySelector('[data-camera-mode].active')?.dataset.cameraMode || 'story';
+    const previewLabels = {story:'Story', instants:'Instant', reels:'Reel', post:'Post'};
+    if (status) status.textContent = `${file.name} selected for ${previewLabels[selectedMode] || 'creation'}. Preview ready.`;
+    const continueButton = app.querySelector('[data-open-post-editor]');
+    if (continueButton) continueButton.textContent = selectedMode === 'story' ? 'Continue with Story' : selectedMode === 'instants' ? 'Continue with Instant' : selectedMode === 'reels' ? 'Continue with Reel' : 'Continue with Post';
+  };
+
   app.onclick = async event => {
-        // REELS FEED TABS
+    const settingsAction = event.target.closest('[data-settings-action]');
+    if (settingsAction) {
+      const action = settingsAction.dataset.settingsAction;
+      if (action === 'edit-profile') { switchTab('profile-editor'); return; }
+      if (action === 'ai-help') { openHelpDesk('ai'); return; }
+      if (action === 'manual-help') { openHelpDesk('manual'); return; }
+      if (action === 'email') { const nextEmail = prompt('Enter the new email address:'); if (nextEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextEmail)) { const { error } = await db.auth.updateUser({ email: nextEmail }); message(error ? 'Email update failed: ' + error.message : 'Check your new inbox to confirm the email change.'); } return; }
+      if (action === 'password') { const nextPassword = prompt('Enter a new password (at least 8 characters):'); if (nextPassword && nextPassword.length >= 8) { const { error } = await db.auth.updateUser({ password: nextPassword }); message(error ? 'Password update failed: ' + error.message : 'Password updated.'); } return; }
+      if (action === 'save-profile') { const username = ($('#vEditUsername')?.value || '').trim().replace(/^@/, ''); const display_name = ($('#vEditDisplayName')?.value || '').trim(); if (!username || !/^[a-zA-Z0-9_.]{3,30}$/.test(username)) { message('Username must be 3–30 letters, numbers, dots or underscores.'); return; } const { error } = await db.from('profiles').upsert({ id: currentUser.id, username, display_name }, { onConflict: 'id' }); if (error) message('Profile update failed: ' + error.message); else { message('Profile details saved.'); loadProfileOverview(); switchTab('profile'); } return; }
+      if (action === 'blocked') { message('Blocked-account management needs a secure moderation table and policies.'); return; }
+      if (action === 'report') { message('Safety reports need a protected report-submission service.'); return; }
+      if (action === 'faq') {
+        openHelpDesk('manual');
+        const title = $('#vHelpTitle'); const intro = $('#vHelpIntro'); const conversation = $('#vHelpConversation');
+        if (title) title.textContent = 'Help articles & FAQs';
+        if (intro) intro.textContent = 'Quick answers for common Vingup Chat questions.';
+        if (conversation) conversation.innerHTML = '<strong>Account & sign-in</strong><p>Use your verified email and password. Use Forgot password on the sign-in screen to request a reset link.</p><strong>Privacy</strong><p>Privacy switches currently save on this device. Server-side enforcement is still being connected.</p><strong>Posts & Reels</strong><p>Posts and Reels use the connected account services. Stories, Instants, Live and some creator tools are not yet enabled for publishing.</p><strong>Messages & Channels</strong><p>Chat, groups and channel subscriptions will appear when their protected services are connected.</p>';
+        return;
+      }
+      if (action === 'notifications') {
+        if (!('Notification' in window)) { message('This browser does not support web notifications.'); return; }
+        if (Notification.permission === 'granted') { message('Browser notifications are already allowed. App notification delivery still needs a push service.'); return; }
+        const permission = await Notification.requestPermission();
+        message(permission === 'granted' ? 'Browser notification permission granted. Push delivery still needs server configuration.' : 'Notification permission was not granted. You can change it in browser settings.');
+        return;
+      }
+      if (action === 'appearance') {
+        const current = localStorage.getItem('vingupchat_appearance') || 'dark';
+        const next = current === 'dark' ? 'dim' : 'dark';
+        localStorage.setItem('vingupchat_appearance', next);
+        const root = $('#vingupApp');
+        if (root) root.dataset.appearance = next;
+        message(next === 'dim' ? 'Dim appearance selected on this device.' : 'Dark appearance selected on this device.');
+        return;
+      }
+      if (action === 'data') {
+        const mediaCount = (posts || []).filter(post => !!post.media_url).length;
+        message(`This session has loaded ${(posts || []).length} posts, including ${mediaCount} media posts. Data saver and download controls will be added with media delivery settings.`);
+        return;
+      }
+      if (action === 'about') { message('Vingup Chat · Create · Connect · Inspire. Developed in India. You are using the current web build.'); return; }
+      if (action.startsWith('owner-')) {
+        // Do not trust the hidden UI state: re-check the protected owner RPC for each action.
+        const ownerVerified = await verifyVingupOwnerAccess();
+        if (!ownerVerified) { message('Owner access is not verified.'); return; }
+        const planned = ['owner-b2b-music','owner-promotions','owner-gifts','owner-monetisation','owner-partners','owner-analytics'];
+        const labels = {
+          'owner-reports':'Moderation queue, reports and appeals', 'owner-verification':'Creator and business verification review',
+          'owner-restrictions':'Global user restriction policies', 'owner-maintenance':'Maintenance mode and service status',
+          'owner-notices':'In-app announcements and push notices', 'owner-features':'Feature rollout and beta access',
+          'owner-data':'Data requests, exports and retention', 'owner-legal':'Policies, safety rules and compliance',
+          'owner-branding':'Branding, app icon and owner notice badge'
+        };
+        if (action === 'owner-add-option') {
+          const name = (prompt('Name this new owner-only option:') || '').trim();
+          if (!name) return;
+          const host = $('#vOwnerCustomOptions');
+          if (!host) return;
+          const item = document.createElement('button');
+          item.type = 'button'; item.className = 'v-owner-custom-option'; item.textContent = name + ' · Planned';
+          item.addEventListener('click', () => message('“' + name + '” is a local owner-menu preview. Backend setup and audit logging are required before activation.'));
+          host.appendChild(item);
+          message('Owner-only option added to this session preview. It is not yet saved to the server.');
+          return;
+        }
+        if (action === 'owner-admob') { message('Google AdMob is reserved for the verified owner. Integration is coming later and requires official ad SDK setup, app/ad unit IDs, consent management, test ads and policy checks. No ads are active.'); return; }
+        if (planned.includes(action)) { message('Coming soon: this business feature is planned and not active. It requires licensed providers, secure backend controls and compliance checks.'); return; }
+        message((labels[action] || 'Owner control') + ' is a protected control area. Before activation it needs server-side authorization, fresh owner re-authentication, audit logging and role-tested policies. No live setting was changed.'); return;
+      }
+      message('This setting will be connected when its secure service is configured.'); return;
+    }
+    const helpMode = event.target.closest('[data-help-mode]');
+    if (helpMode) { openHelpDesk(helpMode.dataset.helpMode); return; }
+    if (event.target.closest('[data-open-camera]')) {
+      const trigger = event.target.closest('[data-open-camera]');
+      const chooser = $('#vCreateChooser');
+      const editor = $('#vCreateEditor');
+      if (chooser) chooser.hidden = false;
+      if (editor) editor.hidden = true;
+      const preferredMode = trigger.dataset.cameraDefault || 'story';
+      app.querySelectorAll('[data-camera-mode]').forEach(button => {
+        button.classList.toggle('active', button.dataset.cameraMode === preferredMode);
+      });
+      updateVingupCameraMode(preferredMode);
+      switchTab('create'); return;
+    }
+    const cameraMode = event.target.closest('[data-camera-mode]');
+    if (cameraMode) {
+      app.querySelectorAll('[data-camera-mode]').forEach(b => b.classList.toggle('active', b === cameraMode));
+      const mode = cameraMode.dataset.cameraMode;
+      updateVingupCameraMode(mode);
+      return;
+    }
+    if (event.target.closest('[data-open-post-editor]')) {
+      const chooser = $('#vCreateChooser');
+      const editor = $('#vCreateEditor');
+      const selectedMode = app.querySelector('[data-camera-mode].active')?.dataset.cameraMode || 'post';
+      const cameraInput = $('#vCameraMedia');
+      const selectedFile = cameraInput?.files?.[0] || null;
+      if (selectedMode === 'reels') {
+        if (chooser) chooser.hidden = true;
+        switchTab('reels');
+        openReelUploadForm();
+        if (selectedFile) {
+          const reelInput = $('#vReelVideo');
+          if (reelInput) {
+            try {
+              const transfer = new DataTransfer();
+              transfer.items.add(selectedFile);
+              reelInput.files = transfer.files;
+            } catch (_) {
+              message('Your video is previewed in the camera. Please select it once more in the Reel upload form.');
+            }
+          }
+        }
+        return;
+      }
+      if (selectedMode === 'story' || selectedMode === 'instants') {
+        if (!selectedFile) {
+          if (cameraInput) cameraInput.click();
+          return;
+        }
+        message(`${selectedMode === 'story' ? 'Story' : 'Instant'} preview is ready. Publishing is not connected yet because the secure stories/instants upload tables and storage policies are not configured. Your selected media has not been uploaded.`);
+        return;
+      }
+      if (selectedMode === 'live') {
+        message('Live streaming is not enabled yet. A streaming service and secure backend setup are required.');
+        return;
+      }
+      if (selectedMode !== 'post') {
+        message('Choose Post, Story, Instants, Reels or Live to continue.');
+        return;
+      }
+      if (chooser) chooser.hidden = true;
+      if (editor) editor.hidden = false;
+      if (selectedFile) {
+        const postInput = $('#vPostMedia');
+        if (postInput) {
+          try {
+            const transfer = new DataTransfer();
+            transfer.items.add(selectedFile);
+            postInput.files = transfer.files;
+          } catch (_) {
+            message('Your media is previewed in the camera. Please choose it again in the Post editor.');
+          }
+        }
+      }
+      return;
+    }
+    const messageView = event.target.closest('[data-message-view]');
+    if (messageView) {
+      const view = messageView.dataset.messageView;
+      app.querySelectorAll('[data-message-view]').forEach(button => { const active = button === messageView; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); });
+      const content = $('#vMessageContent');
+      if (content) renderMessageView(view);
+      return;
+    }
+    const messageAction = event.target.closest('[data-message-action]');
+    if (messageAction) {
+      const action = messageAction.dataset.messageAction;
+      if (action === 'people' || action === 'channels') {
+        switchTab('explore');
+      } else {
+        message('Group creation and direct messaging need their database tables and secure message policies connected first. Your existing account data has not been changed.');
+      }
+      return;
+        }
+    // REELS FEED TABS
     const feedTab = event.target.closest('[data-reel-feed]');
 
     if (feedTab) {
@@ -2216,6 +2762,16 @@ function setupDashboardEvents() {
       return;
     }
 
+    const exploreOpen = event.target.closest('[data-explore-open]');
+    if (exploreOpen) { const index = Number(exploreOpen.dataset.exploreOpen); switchTab('home'); requestAnimationFrame(() => document.querySelector(`.v-post[data-post-index="${index}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})); return; }
+
+    const profileView = event.target.closest('[data-profile-view]');
+    if (profileView) {
+      app.querySelectorAll('[data-profile-view]').forEach(button => { const active = button === profileView; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); });
+      renderProfileGrid(profileView.dataset.profileView);
+      return;
+    }
+
     // NAVIGATION
     const tab = event.target.closest('[data-tab]');
 
@@ -2228,6 +2784,40 @@ function setupDashboardEvents() {
 
     if (goto) {
       switchTab(goto.dataset.goto);
+      return;
+    }
+
+    // FOLLOW / UNFOLLOW THE CREATOR OF A REEL USING THE EXISTING follows TABLE
+    const reelFollowButton = event.target.closest('[data-reel-follow]');
+    if (reelFollowButton) {
+      const reel = reels[Number(reelFollowButton.dataset.reelFollow)];
+      if (!reel || !currentUser) return;
+      if (reel.user_id === currentUser.id) {
+        message('You cannot follow your own account.');
+        return;
+      }
+      reelFollowButton.disabled = true;
+      try {
+        if (reel.is_followed) {
+          const { error } = await db.from('follows').delete()
+            .eq('follower_id', currentUser.id).eq('followed_id', reel.user_id);
+          if (error) throw error;
+          reel.is_followed = false;
+        } else {
+          const { error } = await db.from('follows').insert({
+            follower_id: currentUser.id, followed_id: reel.user_id
+          });
+          if (error) throw error;
+          reel.is_followed = true;
+        }
+        reelFollowButton.textContent = reel.is_followed ? 'Following' : 'Follow';
+        reelFollowButton.classList.toggle('is-following', reel.is_followed);
+      } catch (error) {
+        console.error('Reel follow error:', error);
+        message('Could not update Follow. Please check your connection or account permissions.');
+      } finally {
+        reelFollowButton.disabled = false;
+      }
       return;
     }
 
@@ -2420,52 +3010,13 @@ function setupDashboardEvents() {
 
     // OPEN REEL UPLOAD
     if (event.target.closest('[data-reel-upload]')) {
-
-      const feed = $('#vReelsFeed');
-
-      if (!feed) return;
-
-      feed.innerHTML = `
-        <div class="v-card">
-
-          <h3>Upload a Vingup Reel 🎬</h3>
-
-          <input
-            type="file"
-            id="vReelVideo"
-            accept="video/mp4,video/webm,video/quicktime,video/x-m4v"
-            class="v-input"
-          >
-
-          <textarea
-            id="vReelCaption"
-            class="v-input"
-            rows="3"
-            maxlength="1000"
-            placeholder="Write a caption for your Reel..."
-          ></textarea>
-
-          <select id="vReelVisibility" class="v-input">
-            <option value="public">🌍 Public</option>
-            <option value="followers">👥 Followers</option>
-            <option value="private">🔒 Only me</option>
-          </select>
-
-     <button type="button" class="v-gradient" id="vReelPublish">
-  Publish Reel
-</button>
-<button type="button" class="v-input" data-reel-cancel>
-  Cancel
-</button>
-
-    </div>
-      `;
-
+      openReelUploadForm();
       return;
     }
 
     // CANCEL REEL UPLOAD
     if (event.target.closest('[data-reel-cancel]')) {
+      window.vingupReelUploadOpen = false;
       loadReels();
       return;
     }
@@ -2646,8 +3197,7 @@ function setupDashboardEvents() {
       }
 
       return;
-    }
-
+  }
     // DELETE OWN POST
     const deleteButton = event.target.closest('[data-delete]');
 
@@ -2762,6 +3312,7 @@ function setupDashboardEvents() {
 
         message('Your Reel was published successfully! 🎬');
 
+        window.vingupReelUploadOpen = false;
         await loadReels();
 
       } catch (error) {
@@ -2889,8 +3440,17 @@ function setupDashboardEvents() {
   // ==========================================
   // REEL COMMENTS FORM
   // ==========================================
-
   app.onsubmit = async event => {
+
+  if (event.target.id === 'vHelpForm') {
+    event.preventDefault();
+    const input = $('#vHelpInput'); const conversation = $('#vHelpConversation');
+    if (!input?.value.trim()) return;
+    const line = document.createElement('p'); line.textContent = 'You: ' + input.value.trim();
+    conversation?.appendChild(line); input.value = '';
+    message('Help Desk is a preview. Connect the support/AI service to send this request.');
+    return;
+  }
 
   if (event.target.id !== 'vCommentsForm') return;
 
@@ -3033,3 +3593,57 @@ startVingup();
 // ==========================================
 // END VINGUP CHAT
 // ==========================================
+
+
+// VINGUP CHAT — SCREEN SWIPES, DOUBLE-TAP LIKES AND MEDIA CONTROLS
+function setupVingupGestures() {
+  const app = document.getElementById('vingupApp'); if (!app || app.dataset.gesturesReady) return; app.dataset.gesturesReady='1';
+  const tabs=['home','explore','reels','messages','profile']; let sx=0,sy=0,st=0;
+  app.addEventListener('touchstart',e=>{const t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
+  app.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy; if(Math.abs(dx)<85||Math.abs(dx)<Math.abs(dy)*1.35||Date.now()-st>800)return;
+    if(e.target.closest('input,textarea,select,video,.v-comments-sheet,.v-reels-stream,.v-stories')) return;
+    const active=app.querySelector('.v-nav button.active')?.dataset.tab||'home'; const i=tabs.indexOf(active); if(i<0)return; const next=dx<0?Math.min(tabs.length-1,i+1):Math.max(0,i-1); if(next!==i)switchTab(tabs[next]);
+  },{passive:true});
+  // Single tap toggles playback only after the double-tap window closes.
+  // Double tap cancels playback toggling and likes without undoing an existing like.
+  let lastMediaTap = { time: 0, x: 0, y: 0, target: null };
+  let pendingMediaTap = null;
+  const likeMedia = target => {
+    const postStage = target.closest('[data-post-media]');
+    if (postStage) {
+      const index = Number(postStage.dataset.postMedia);
+      if (Number.isInteger(index)) window.handlePostDoubleTap(index);
+      return;
+    }
+    const reelVideo = target.closest('[data-reel-doubletap]');
+    if (reelVideo) {
+      const like = reelVideo.closest('.v-reel-stage')?.querySelector('[data-reel-like]');
+      if (like && !like.disabled) {
+        const index = Number(like.dataset.reelLike);
+        if (!reels[index]?.is_liked) like.click();
+      }
+    }
+  };
+  app.addEventListener('pointerdown', event => {
+    if (event.target.closest('button,a,input,textarea,select,.v-comments-sheet')) return;
+    const media = event.target.closest('[data-post-media],[data-reel-doubletap]');
+    if (!media) return;
+    const now = Date.now();
+    const closeEnough = Math.hypot(event.clientX-lastMediaTap.x,event.clientY-lastMediaTap.y) < 48;
+    if (lastMediaTap.target === media && now-lastMediaTap.time < 330 && closeEnough) {
+      if (pendingMediaTap) clearTimeout(pendingMediaTap);
+      pendingMediaTap = null;
+      likeMedia(media);
+      lastMediaTap = {time:0,x:0,y:0,target:null};
+    } else {
+      if (pendingMediaTap) clearTimeout(pendingMediaTap);
+      lastMediaTap = {time:now,x:event.clientX,y:event.clientY,target:media};
+      pendingMediaTap = setTimeout(() => {
+        const video = media.matches('[data-reel-doubletap]') ? media : media.querySelector('video');
+        if (video) { if (video.paused) video.play().catch(() => {}); else video.pause(); }
+        pendingMediaTap = null;
+      }, 340);
+    }
+  }, {passive:true});
+}
+

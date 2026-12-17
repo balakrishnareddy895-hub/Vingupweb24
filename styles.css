@@ -1,0 +1,1349 @@
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#05060b;color:#f7f7fb;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 70% 10%,rgba(122,32,255,.12),transparent 28%),radial-gradient(circle at 15% 60%,rgba(0,213,255,.07),transparent 25%);pointer-events:none}
+.ambient{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(90px);opacity:.18;pointer-events:none}
+.ambient-a{background:#7c25ff;right:-100px;top:20%}
+.ambient-b{background:#00d7ff;left:-160px;bottom:5%}
+.skip{position:fixed;left:10px;top:-60px;padding:12px;background:#fff;color:#000;z-index:100}
+.skip:focus{top:10px}
+.site-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:20;background:rgba(5,6,11,.82);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:23px;font-weight:800}
+.vmark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:25px;font-weight:900;background:linear-gradient(135deg,#a61cff,#6045ff 55%,#00d9ef);box-shadow:0 0 28px rgba(128,38,255,.5)}
+.mini{width:30px;height:30px;border-radius:9px;font-size:18px}
+.nav{display:flex;gap:25px}
+.nav a,.footer-links a{color:#aaaabd;text-decoration:none;font-size:14px}
+.nav a:hover,.footer-links a:hover{color:#fff}
+.header-actions{display:flex;gap:10px;align-items:center}
+.ghost,.outline-btn,.refresh{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);color:#eee;border-radius:12px;padding:12px 18px;cursor:pointer;text-decoration:none}
+.gradient-btn{border:0;color:white;font-weight:800;padding:14px 22px;border-radius:14px;background:linear-gradient(100deg,#8b1cff,#713cff 48%,#00cde5);box-shadow:0 0 25px rgba(120,39,255,.32);cursor:pointer}
+.gradient-btn.small{padding:10px 15px;font-size:13px}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:25px}
+.section{padding:100px 7%;position:relative}
+.hero{min-height:calc(100vh - 76px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+.eyebrow{color:#05d8ec;font-size:12px;font-weight:900;letter-spacing:2px;margin-bottom:15px}
+.hero h1{font-size:clamp(54px,8vw,105px);line-height:.94;margin:0 0 25px;letter-spacing:-5px}
+.hero h1 span{background:linear-gradient(90deg,#b03cff,#6e55ff,#00d9ed);-webkit-background-clip:text;color:transparent}
+.hero p{font-size:18px;line-height:1.7;color:#a8a8b8;max-width:620px}
+.hero-actions{display:flex;gap:12px;margin:30px 0}
+.trust-row{display:flex;gap:18px;flex-wrap:wrap;color:#7f8294;font-size:12px}
+.phone-stage{display:flex;justify-content:center}
+.phone{width:300px;height:610px;border:7px solid #1c1d26;border-radius:40px;background:#080910;box-shadow:0 0 0 1px #555,0 0 70px rgba(122,33,255,.35);padding:18px;overflow:hidden}
+.phone-top,.phone-brand,.post-head,.phone-nav{display:flex;align-items:center;justify-content:space-between}
+.phone-top{font-size:9px;color:#aaa}
+.phone-brand{font-size:20px;margin:18px 0}
+.cyan{color:#00d9ef}
+.story-row{display:flex;gap:8px;margin-bottom:18px}
+.story{width:43px;height:43px;border-radius:50%;border:2px solid #7e2cff;background:linear-gradient(135deg,#25233b,#0c2632)}
+.story.add{display:grid;place-items:center;color:#00d8ef;font-size:25px}
+.post{background:#11121b;border-radius:18px;padding:12px}
+.post-head{font-size:11px;gap:8px}
+.post-head div{flex:1}
+.post-head small{display:block;color:#777}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8d1fff,#00d7e9)}
+.post-image,.media{background:linear-gradient(135deg,#21104a,#063f57 45%,#151a28);min-height:250px;border-radius:13px;margin:12px 0;position:relative;overflow:hidden}
+.post-image:after,.mountain:after,.city:after,.ocean:after,.neon:after{content:"";position:absolute;inset:20% -10% -20%;background:radial-gradient(ellipse at 50% 70%,rgba(0,225,255,.55),transparent 30%),linear-gradient(145deg,transparent 42%,rgba(157,62,255,.6) 43%,transparent 50%);filter:blur(3px)}
+.post-actions{color:#c4b4ff;margin:8px 0}
+.post p{color:#8f8da0;font-size:12px}
+.phone-nav{margin-top:14px;padding:10px;border-radius:20px;background:rgba(120,120,140,.2);color:#aaa}
+.center-v{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#9a1dff,#00d9ee);box-shadow:0 0 25px #7c2cff;color:white;font-weight:900}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}
+.section h2{font-size:clamp(35px,5vw,58px);margin:0;letter-spacing:-2px}
+.tag-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tag-row button{padding:9px 14px;border-radius:30px;background:#10131d;color:#6de8f5;border:1px solid rgba(0,214,238,.15);cursor:pointer}
+.content-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;transition:opacity .2s}
+.content-grid.refreshing{opacity:.35}
+.media-card{background:#0e0f17;border:1px solid rgba(255,255,255,.06);border-radius:22px;padding:13px}
+.media-card .media{min-height:260px}
+.media-card b,.media-card small{display:block}
+.media-card small{color:#77798b;margin-top:7px}
+.dark-panel{background:linear-gradient(180deg,#080912,#0a0b13);border-top:1px solid #171827;border-bottom:1px solid #171827}
+.reels-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reel-card{height:550px;border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(150deg,#7a16ff,#091b34 45%,#00bdd4)}
+.r2{background:linear-gradient(150deg,#06131c,#6022bd 50%,#02cde3)}
+.r3{background:linear-gradient(150deg,#141023,#9d1fff 45%,#00d9b8)}
+.reel-overlay{position:absolute;left:20px;right:20px;bottom:20px;padding:18px;border-radius:18px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;flex-direction:column;gap:5px}
+.reel-overlay span{font-size:25px}
+.reel-overlay small{color:#bbb}
+.premium-section{background:radial-gradient(circle at 50% 20%,rgba(116,28,255,.15),transparent 35%)}
+.premium-hero{text-align:center;max-width:850px;margin:auto}
+.premium-orb{width:80px;height:80px;margin:0 auto 20px;display:grid;place-items:center;border-radius:50%;font-size:38px;font-weight:900;background:linear-gradient(135deg,#9b20ff,#00d8ee);box-shadow:0 0 55px rgba(123,40,255,.7)}
+.premium-hero p,.creator-banner p,.support-grid p{color:#9d9dac;line-height:1.7;font-size:17px}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:55px}
+.feature{background:linear-gradient(145deg,rgba(22,22,34,.95),rgba(9,10,17,.95));border:1px solid rgba(137,54,255,.18);border-radius:20px;padding:24px;min-height:190px}
+.feature i{font-style:normal;font-size:27px;color:#b13fff}
+.feature h3{font-size:17px}
+.feature p{color:#7e7f91;font-size:13px;line-height:1.6}
+.creator-banner{display:grid;grid-template-columns:1fr 330px;gap:50px;align-items:center;background:#0b0c14;border:1px solid rgba(255,255,255,.07);padding:55px;border-radius:30px}
+.creator-profile{background:#12131d;border-radius:25px;padding:25px;text-align:center}
+.hex-avatar{margin:auto auto 15px;width:95px;height:95px;display:grid;place-items:center;background:linear-gradient(135deg,#b62cff,#00d6ed);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);font-size:35px;font-weight:900}
+.creator-profile small{display:block;color:#777}
+.creator-stats{display:flex;justify-content:space-between;margin:25px 0;color:#888;font-size:11px}
+.creator-stats b{display:block;color:#fff;font-size:15px}
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.support-cards{display:grid;gap:12px}
+.support-cards a{padding:22px;border-radius:17px;background:#10111a;border:1px solid rgba(255,255,255,.07);color:white;text-align:left;font-size:16px;display:flex;justify-content:space-between;text-decoration:none}
+.support-cards a:hover{border-color:#7f35ff}
+footer{padding:45px 7%;border-top:1px solid #151622;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:center;color:#777}
+.footer-links{display:flex;gap:20px;justify-content:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);display:none;place-items:center;z-index:50}
+.modal.show{display:grid}
+.modal-card{width:min(420px,90vw);padding:35px;border-radius:25px;background:#10111b;border:1px solid #5730a3;box-shadow:0 0 80px rgba(116,32,255,.3);position:relative}
+.modal-card h2{margin-bottom:8px}
+.modal-card p{color:#999}
+.modal-card label{display:block;color:#a8a8b8;font-size:12px;margin-top:10px}
+.modal-card input{width:100%;padding:15px;margin-top:6px;border-radius:12px;border:1px solid #35364a;background:#080910;color:white}
+.modal-card .gradient-btn{width:100%;margin-top:16px}
+.modal-card small{display:block;color:#686979;margin-top:15px;line-height:1.5}
+.close{position:absolute;right:15px;top:10px;background:none;border:0;color:#aaa;font-size:28px;cursor:pointer}
+
+/* Vingup Chat: improved mobile-friendly toast notifications */
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:max(30px,env(safe-area-inset-bottom));
+  transform:translate(-50%,20px);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  background:#252039;
+  color:#fff;
+  border:1px solid #a855f7;
+  padding:15px 20px;
+  border-radius:14px;
+  z-index:2000000;
+  transition:.25s;
+  width:max-content;
+  max-width:90%;
+  text-align:center;
+  font-size:14px;
+}
+.toast.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+@media(max-width:900px){
+.nav{display:none}
+.nav.open{display:flex;position:absolute;top:76px;left:0;right:0;padding:20px;flex-direction:column;background:#090a12;border-bottom:1px solid #222}
+.menu-btn{display:block}
+.header-actions .ghost{display:none}
+.hero{grid-template-columns:1fr;text-align:center}
+.hero p{margin:auto}
+.hero-actions,.stats{justify-content:center}
+.content-grid{grid-template-columns:repeat(2,1fr)}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+.reels-row{grid-template-columns:1fr}
+.reel-card{height:500px}
+.creator-banner,.support-grid{grid-template-columns:1fr}
+.site-header{padding:0 4%}
+footer{grid-template-columns:1fr;text-align:center}
+.footer-links{justify-content:center}
+}
+@media(max-width:560px){
+.section{padding:75px 5%}
+.hero h1{font-size:55px}
+.phone{width:280px}
+.content-grid,.feature-grid{grid-template-columns:1fr}
+.section-heading{align-items:start;gap:15px;flex-direction:column}
+.creator-banner{padding:28px}
+.trust-row{justify-content:center}
+}
+
+.update-section{padding-top:20px}
+.update-panel{display:grid;grid-template-columns:1.5fr .8fr;gap:24px;padding:28px;border:1px solid rgba(139,53,255,.35);border-radius:28px;background:linear-gradient(135deg,rgba(69,18,167,.22),rgba(0,175,200,.10));box-shadow:0 0 50px rgba(139,53,255,.12)}
+.update-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.update-card{display:flex;flex-direction:column;gap:10px;justify-content:center;padding:20px;border-radius:22px;background:rgba(10,11,18,.7);border:1px solid rgba(34,211,238,.2)}
+.update-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#8b35ff,#22d3ee);color:white}
+.update-card span{color:#9da0b4;font-size:12px;line-height:1.55}
+@media(max-width:760px){
+.update-panel{grid-template-columns:1fr}
+           }
+
+/* =================================
+   VINGUP CHAT — REELS DESIGN
+================================= */
+
+.v-reels-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.v-reels-header .v-title {
+  margin: 0;
+}
+
+.v-reels-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 2px 14px;
+  scrollbar-width: none;
+}
+
+.v-reels-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.v-reels-tabs button {
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 24px;
+  padding: 10px 17px;
+  background: #171522;
+  color: white;
+  font-weight: 600;
+}
+
+.v-reels-tabs button.active {
+  background: linear-gradient(120deg,#702cff,#bd42ff);
+  border-color: transparent;
+}
+
+.v-reels-fullscreen {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-snap-type: y mandatory;
+}
+
+.v-reels-fullscreen .v-post {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.v-reels-fullscreen video {
+  width: 100%;
+  height: min(75vh,760px);
+  object-fit: cover;
+  background: #000;
+}
+
+@media (max-width:600px) {
+  .v-reels-fullscreen video {
+    height: 72vh;
+  }
+}
+/* VINGUP REELS MOBILE FULL-SCREEN */
+
+.v-reels-fullscreen {
+  height: 72vh;
+  min-height: 480px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.v-reels-fullscreen::-webkit-scrollbar {
+  display: none;
+}
+
+.v-reel-item {
+  height: 72vh;
+  min-height: 480px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.v-reel-stage {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  border-radius: 18px;
+}
+
+.v-reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.v-reel-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  pointer-events: none;
+  background: linear-gradient(
+    transparent 55%,
+    rgba(0,0,0,.75)
+  );
+}
+
+.v-reel-caption {
+  color: #fff;
+  max-width: 85%;
+}
+/* REELS SOUND BUTTON */
+
+.v-reel-sound {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+/* VINGUP REELS IMMERSIVE MODE */
+.v-content.v-reels-mode {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.v-content.v-reels-mode #tab-reels {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.v-content.v-reels-mode .v-reels-header,
+.v-content.v-reels-mode .v-reels-tabs {
+  display: none !important;
+}
+
+/* FULL-SCREEN REEL VIEW */
+#tab-reels.v-section.active {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#vReelsFeed.v-reels-fullscreen {
+  height: calc(100dvh - 70px);
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  padding: 0;
+  margin: 0;
+  scroll-snap-type: y mandatory;
+}
+
+.v-reel-item {
+  height: calc(100dvh - 70px);
+  min-height: 0;
+  margin: 0 !important;
+  padding: 0;
+  scroll-snap-align: start;
+}
+
+.v-reel-stage {
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+}
+
+.v-reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* VINGUP REELS ACTION RAIL */
+.v-reel-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 105px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.v-reel-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 29px;
+  cursor: pointer;
+  text-shadow: 0 2px 8px #000;
+}
+
+.v-reel-actions small {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.v-reel-caption {
+  padding-right: 65px;
+}
+/* VINGUP REEL COMMENTS PANEL */
+
+.v-comments-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.v-comments-panel.open {
+  display: block;
+}
+
+.v-comments-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.65);
+}
+
+.v-comments-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 75dvh;
+  background: #11101c;
+  border-radius: 22px 22px 0 0;
+  padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  color: #fff;
+  animation: vCommentsSlide .25s ease-out;
+}
+
+@keyframes vCommentsSlide {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.v-comments-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 10px;
+  background: #777;
+  margin: 0 auto 14px;
+}
+
+.v-comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.v-comments-header h3 {
+  margin: 0;
+}
+
+.v-comments-header button,
+.v-comments-tools button {
+  background: transparent;
+  border: 0;
+  color: white;
+  padding: 9px;
+  font-size: 16px;
+}
+
+.v-comments-tools {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid #292638;
+  margin-top: 12px;
+}
+
+.v-comments-tools button.active {
+  color: #c18aff;
+  border-bottom: 2px solid #a855f7;
+}
+
+.v-comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 0;
+}
+
+.v-comments-form {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #292638;
+}
+
+.v-comments-form input {
+  flex: 1;
+  min-width: 0;
+}
+/* VINGUP COMMENT ITEMS */
+
+.v-comment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px 0;
+}
+
+.v-comment-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#8b5cf6,#ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+}
+
+.v-comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.v-comment-content strong {
+  font-size: 13px;
+  color: #fff;
+}
+
+.v-comment-content p {
+  margin: 5px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.v-comment-content small {
+  color: #aaa;
+  font-size: 11px;
+}
+
+/* VINGUP CHAT AUTH MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+  z-index: 999999;
+}
+
+.modal.vingup-visible,
+.modal.show {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+                                                                                                                                                                                  
+
+
+/* VINGUP CHAT — REFERENCE-MATCHED DASHBOARD AND INTERACTIONS */
+#vingupApp{min-height:100dvh;background:#070711;color:#fff;padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+#vingupApp .v-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:rgba(7,7,17,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08);}
+.v-brand-lockup{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:18px;}
+.v-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#a61cff,#6045ff 55%,#00d9ef);font-weight:900;font-size:23px;box-shadow:0 0 22px #792dff66;}
+.v-header-actions{display:flex;gap:12px;align-items:center;}
+.v-header-actions .v-icon{width:40px;height:40px;border-radius:50%;background:#171426;border:1px solid #ffffff20;color:#fff;display:grid;place-items:center;}
+.v-header-actions svg,.v-action-button svg,.v-icon-drawing svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.v-content{padding:14px 0 20px;}
+.v-section{display:none;padding:0 16px;min-height:calc(100dvh - 145px);}
+.v-section.active{display:block;animation:vScreenIn .22s ease-out;}
+@keyframes vScreenIn{from{opacity:.65;transform:translateX(8px)}to{opacity:1;transform:none}}
+.v-home-heading{display:flex;align-items:center;justify-content:space-between;margin:4px 0 14px;}
+.v-home-heading .v-title{margin:0;}
+.v-story-camera{width:42px;height:42px;border:0;border-radius:50%;font-size:28px;color:#fff;background:linear-gradient(135deg,#8b1cff,#00cde5);box-shadow:0 0 20px #8b1cff66;}
+.v-stories{display:flex;gap:15px;overflow-x:auto;padding:4px 0 15px;scrollbar-width:none;}
+.v-stories::-webkit-scrollbar{display:none;}
+.v-story-item{flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#fff;font-size:11px;}
+.v-story-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#24183b,#101522);border:2px solid #a34bff;outline:2px solid #5e2bbd;outline-offset:2px;font-size:20px;font-weight:700;}
+.v-story-add{background:#211331;color:#d8a7ff;font-size:30px;}
+.v-feed-label{margin:8px 0 14px;font-size:17px;}
+.v-post{background:#11101b;border:1px solid #ffffff12;border-radius:18px;padding:13px;margin:0 0 16px;}
+.v-post-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #ffffff12;}
+.v-action-button{display:flex;align-items:center;gap:6px;border:0;background:none;color:#fff;padding:5px 3px;font-size:13px;}
+.v-action-button svg{width:24px;height:24px;}
+.v-action-button.is-liked{color:#ff4f85;}
+.v-action-button.is-liked svg{fill:#ff4f85;}
+.v-nav{position:fixed;z-index:100;left:0;right:0;bottom:0;height:calc(68px + env(safe-area-inset-bottom));padding:7px 8px env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;background:rgba(8,7,18,.96);border-top:1px solid #ffffff18;backdrop-filter:blur(18px);}
+.v-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:#a9a3b8;font-size:10px;min-width:0;}
+.v-nav button span{font-size:22px;line-height:1.1;}
+.v-nav button.active{color:#c18aff;}
+.v-nav button.v-nav-create span{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9b20ff,#6045ff 60%,#00cde5);box-shadow:0 0 25px #792dff99;color:#fff;font-size:25px;font-weight:900;}
+.v-content.v-reels-mode{padding:0!important;}
+.v-content.v-reels-mode #tab-reels{padding:0!important;}
+#tab-reels.v-section.active{height:calc(100dvh - 68px - env(safe-area-inset-bottom));min-height:0;}
+#vReelsFeed.v-reels-fullscreen{height:100%;width:100%;padding:0;margin:0;overflow:hidden;}
+.v-reels-header{display:none!important;}
+.v-reels-stream{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;}
+.v-reel-item{height:100%;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;}
+.v-reel-stage{height:100%;border-radius:0;}
+.v-reel-video{width:100%;height:100%;object-fit:cover;}
+.v-icon-drawing svg{width:29px;height:29px;stroke-width:2;}
+.v-icon-drawing.is-liked{color:#ff4f85;}
+.v-reel-actions button{background:transparent!important;}
+.v-reel-actions button small{color:#fff;}
+.v-camera-modes{display:flex;gap:7px;overflow-x:auto;padding:12px 0;}
+.v-camera-modes button{flex:0 0 auto;padding:10px 13px;border:1px solid #ffffff20;border-radius:22px;background:#171426;color:#fff;font-weight:700;}
+.v-camera-modes button.active{background:linear-gradient(110deg,#8127ff,#bd42ff);}
+.v-media-stage video{cursor:pointer;}
+@media(max-width:600px){#vingupApp .v-content{padding-top:10px}.v-section{padding-left:13px;padding-right:13px}.v-post{border-radius:14px}.v-reel-actions{right:10px;bottom:105px;gap:17px}}
+
+/* VINGUP CHAT — EXPLORE AND PROFILE LAYOUT */
+.v-create-chooser[hidden],.v-create-editor[hidden]{display:none!important;}
+.v-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:14px;}
+.v-explore-result{min-width:0;border:0;padding:0;background:#11101b;color:#fff;text-align:left;overflow:hidden;}
+.v-explore-tile{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(145deg,#211735,#101523);overflow:hidden;font-size:13px;}
+.v-explore-tile img,.v-profile-tile img{width:100%;height:100%;object-fit:cover;display:block;}
+.v-explore-video{background:linear-gradient(145deg,#37204c,#101523);font-size:28px;}
+.v-explore-text{padding:10px;align-content:center;overflow-wrap:anywhere;}
+.v-explore-result>span{display:block;padding:5px 6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.v-explore-empty{padding:24px 12px;text-align:center;background:#11101b;border:1px solid #ffffff12;border-radius:15px;margin-top:14px;}
+.v-profile-heading{display:flex;align-items:center;justify-content:space-between;}
+.v-profile-overview{background:#11101b;border:1px solid #ffffff12;border-radius:18px;padding:16px;margin:12px 0;}
+.v-profile-top{display:flex;align-items:center;gap:14px;}
+.v-profile-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;background:linear-gradient(135deg,#8b1cff,#00cde5);flex:0 0 auto;}
+.v-profile-identity{min-width:0;}
+.v-profile-identity h2{margin:0 0 4px;font-size:19px;overflow-wrap:anywhere;}
+.v-profile-identity p{margin:0;overflow-wrap:anywhere;font-size:12px;}
+.v-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:20px 0 14px;}
+.v-profile-stats div{display:flex;flex-direction:column;gap:3px;}
+.v-profile-stats strong{font-size:18px;}
+.v-profile-stats span{font-size:11px;color:#aaa3ba;}
+.v-profile-bio{font-size:13px;margin:0 0 15px;}
+.v-profile-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff18;margin:10px -16px 0;}
+.v-profile-tabs button{padding:12px 4px;border:0;background:none;color:#aaa3ba;font-weight:700;}
+.v-profile-tabs button.active{color:#d5a3ff;border-bottom:2px solid #a34bff;}
+.v-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:3px -16px -16px;}
+.v-profile-tile{aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:#211735;font-size:24px;}
+.v-profile-text{padding:8px;font-size:11px;overflow-wrap:anywhere;}
+.v-profile-video{background:linear-gradient(145deg,#37204c,#101523);}
+@media(max-width:420px){.v-profile-overview{padding:12px}.v-profile-tabs{margin-left:-12px;margin-right:-12px}.v-profile-grid{margin-left:-12px;margin-right:-12px;margin-bottom:-12px}}
+
+/* Vingup Chat — Story and Instant local media preview */
+.v-camera-preview{margin:14px 0;max-height:48vh;overflow:hidden;border:1px solid #ffffff22;border-radius:18px;background:#080711;display:grid;place-items:center}
+.v-camera-preview[hidden]{display:none}
+.v-camera-preview img,.v-camera-preview video{display:block;width:100%;max-height:48vh;object-fit:contain}
+.v-camera-status{font-size:12px;line-height:1.5;margin:8px 0 12px}
+.v-create-mode-info [data-open-post-editor]{min-width:140px}
+
+
+/* Messages view polish — Vingup dark violet system */
+.v-message-empty{gap:10px;min-height:42vh;}
+.v-message-empty h3{margin:8px 0 0;font-size:19px;}
+.v-message-empty p{max-width:290px;line-height:1.55;margin:0 auto 8px;font-size:13px;}
+.v-message-cta{border:1px solid #a34bff88;border-radius:24px;padding:11px 20px;background:linear-gradient(110deg,#6720d8,#9d2cff);color:#fff;font-weight:750;box-shadow:0 7px 24px #7d24ff30;}
+.v-message-tabs button:focus-visible,.v-message-cta:focus-visible,.v-profile-tabs button:focus-visible{outline:2px solid #d2a0ff;outline-offset:3px;}
+
+
+/* Vingup camera placement and creator identity */
+.v-home-heading{display:flex;align-items:center;justify-content:flex-start}
+.v-reels-camera{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(151,116,255,.65);border-radius:13px;background:linear-gradient(135deg,#242044,#111827);color:#fff;cursor:pointer}
+.v-reels-camera svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.v-reels-heading{display:flex;align-items:center;justify-content:space-between}
+.v-reel-creator{display:flex;align-items:center;gap:9px;min-height:38px}
+.v-reel-avatar{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#22d3ee);color:#fff;font-weight:800;border:2px solid #fff}
+.v-reel-creator-name{display:flex;flex-direction:column;gap:1px}
+.v-reel-creator-name small{font-size:11px;opacity:.8}
+.v-reel-follow{margin-left:5px;padding:6px 12px;border:1px solid rgba(255,255,255,.75);border-radius:8px;background:rgba(12,12,20,.35);color:#fff;font-weight:700;font-size:12px}
+
+/* v7: honest story empty state and follow button states */
+.v-story-empty{align-self:center;flex:0 0 auto;max-width:190px;color:#aaa4bd;font-size:11px;line-height:1.35;padding:0 8px;}
+.v-reel-follow.is-following{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;}
+.v-reel-follow:disabled{opacity:.65;pointer-events:none;}
+
+.v-reel-avatar{overflow:hidden;display:grid;place-items:center;}
+.v-reel-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+
+/* Vingup Channels discovery layout */
+.v-channel-discover{width:100%;display:flex;flex-direction:column;gap:14px;text-align:left;padding:4px 0 18px}
+.v-channel-intro{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid rgba(169,113,255,.24);border-radius:18px;background:linear-gradient(135deg,rgba(113,54,190,.18),rgba(22,19,39,.72))}
+.v-channel-intro h3{margin:0 0 5px;font-size:17px}.v-channel-intro p{margin:0;font-size:13px;line-height:1.45}
+.v-channel-intro-icon,.v-channel-empty-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:23px;background:linear-gradient(135deg,#9a55f5,#5425a8);box-shadow:0 0 20px rgba(153,85,245,.28)}
+.v-channel-search-label{font-size:12px;font-weight:650;color:rgba(255,255,255,.76);margin-bottom:-8px}
+.v-channel-list{min-height:180px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(255,255,255,.025);padding:18px}
+.v-channel-empty{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;max-width:300px;margin:auto}
+.v-channel-empty-avatar{width:56px;height:56px;flex-basis:56px;margin-bottom:4px}.v-channel-empty strong{font-size:15px}.v-channel-empty p{font-size:12px;line-height:1.5;margin:0}
+
+
+/* Vingup v10 — settings, privacy, profile editor and help desk */
+.v-profile-tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.v-profile-tools button{border-radius:22px;padding:10px 14px;font-weight:700}.v-outline,.v-back{border:1px solid #ffffff30;background:#171426;color:#fff;padding:10px 14px;border-radius:22px}.v-settings-heading{display:flex;align-items:center;gap:12px;margin:5px 0 14px}.v-settings-heading .v-title{font-size:21px;margin:0}.v-settings-card{display:flex;flex-direction:column;gap:10px;padding:15px;margin:0 0 13px;border:1px solid #ffffff16;border-radius:17px;background:linear-gradient(145deg,#171326,#0f101b)}.v-settings-card h3{margin:0 0 4px;font-size:16px}.v-settings-card>button{width:100%;text-align:left;border:1px solid #ffffff12;border-radius:12px;background:#ffffff08;color:#fff;padding:13px;font-weight:650}.v-settings-card label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#ddd5eb}.v-setting-toggle{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff12}.v-setting-toggle input{width:20px;height:20px;accent-color:#a34bff}.v-settings-card .v-muted{font-size:11px;line-height:1.5}.v-owner-card{border-color:#d6a64b66;background:linear-gradient(145deg,#2b2114,#14101c)}.v-owner-card[hidden]{display:none!important}.v-edit-preview{width:84px;height:84px;border-radius:50%;overflow:hidden;background:#251a39}.v-edit-preview img{width:100%;height:100%;object-fit:cover}.v-edit-cover-preview{width:100%;height:100px;border-radius:13px;overflow:hidden;background:#211735}.v-edit-cover-preview img{width:100%;height:100%;object-fit:cover}.v-help-modes{display:flex;gap:8px}.v-help-modes button{flex:1;padding:10px;border-radius:22px;border:1px solid #a34bff66;background:#211735;color:#fff}.v-help-conversation{min-height:110px;max-height:260px;overflow:auto;padding:12px;border-radius:12px;background:#090812;border:1px solid #ffffff12;font-size:13px;line-height:1.5}.v-media-edit-tools{margin:16px 0;padding:14px;border:1px solid #ffffff18;border-radius:15px;background:#151222}.v-media-edit-tools h3{margin:0 0 12px}.v-edit-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v-edit-tool-grid label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#d6cce5}.v-edit-tool-grid .v-input{min-width:0;width:100%}.v-media-edit-tools>p{font-size:11px;line-height:1.5}@media(max-width:420px){.v-edit-tool-grid{grid-template-columns:1fr}}
+
+/* Vingup v12 — expanded privacy preferences and owner governance centre */
+.v-owner-card>h3:not(:first-child){padding-top:13px;margin-top:7px;border-top:1px solid rgba(255,255,255,.13)}
+.v-owner-card>button[data-settings-action^="owner-"]{position:relative;padding-right:38px}
+.v-owner-card>button[data-settings-action^="owner-"]::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:#c7a3ff}
+.v-settings-card .v-setting-toggle{gap:14px;min-height:42px}
+.v-settings-card .v-setting-toggle span{line-height:1.4}
+
+/* v13 — owner-only AdMob planning and extensible owner menu */
+.v-owner-custom-options{display:flex;flex-direction:column;gap:8px}
+.v-owner-custom-option{width:100%;text-align:left;border:1px solid #ffffff18;border-radius:12px;background:#ffffff08;color:#fff;padding:12px;font-weight:650}
+
+/* VINGUP CHAT v18 — edge-to-edge purple mobile app shell */
+:root{--v-bg:#05040d;--v-panel:#0b0918;--v-panel2:#111027;--v-purple:#8d16ff;--v-purple2:#bd35ff;--v-text:#fff;--v-muted:#a9a4bd;}
+html,body{margin:0;min-height:100%;background:var(--v-bg);color:var(--v-text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;overscroll-behavior-y:contain}
+body{padding:0!important}.vingup-welcome{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:28px 25px calc(25px + env(safe-area-inset-bottom));box-sizing:border-box;background:radial-gradient(ellipse at 85% 20%,#391078 0,transparent 43%),radial-gradient(ellipse at 8% 75%,#241052 0,transparent 44%),linear-gradient(155deg,#080616,#03030a 72%)}
+.welcome-brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;z-index:2}.welcome-v,.vmark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#c34aff,#6411f5);font-size:25px;font-weight:950;color:white;box-shadow:0 0 25px #8e21ff70}.welcome-copy{position:relative;z-index:2;max-width:440px;margin:auto 0}.welcome-kicker{font-size:11px;letter-spacing:2.5px;color:#c58aff;font-weight:800}.welcome-copy h1{font-size:clamp(48px,13vw,72px);line-height:.98;letter-spacing:-3px;margin:18px 0}.welcome-copy h1 em{font-style:normal;background:linear-gradient(90deg,#d58aff,#8c36ff);-webkit-background-clip:text;background-clip:text;color:transparent}.welcome-copy p{color:#b8b2ca;line-height:1.6;max-width:300px;margin:22px 0 30px}.welcome-primary,.welcome-secondary{width:100%;min-height:54px;border-radius:17px;font-size:16px;font-weight:800}.welcome-primary{border:0;color:white;background:linear-gradient(100deg,#6d18f5,#bd20ff);box-shadow:0 10px 35px #8d16ff45}.welcome-primary span{float:right;font-size:22px}.welcome-secondary{margin-top:12px;color:#fff;background:#ffffff0b;border:1px solid #ffffff24}.welcome-footer{z-index:2;color:#827b9b;font-size:10px;letter-spacing:2px;text-align:center;margin-top:34px}.welcome-orbit{position:absolute;border:1px solid #a64bff24;border-radius:50%;pointer-events:none}.orbit-one{width:310px;height:310px;right:-170px;top:22%}.orbit-two{width:440px;height:440px;right:-235px;top:16%}
+#vingupApp{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;left:0!important;transform:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;background:#05040d!important;color:white!important;overflow:hidden!important;z-index:50!important;padding-top:env(safe-area-inset-top)!important;box-sizing:border-box!important}
+#vingupApp .v-header{height:58px!important;min-height:58px!important;padding:0 15px!important;background:#080715f5!important;border-bottom:1px solid #ffffff12!important;backdrop-filter:blur(18px);display:flex!important;align-items:center!important}
+#vingupApp .v-brand-lockup{font-size:17px!important;font-weight:850!important}#vingupApp .v-logo{background:linear-gradient(145deg,#d34aff,#6d16f4)!important;box-shadow:0 0 18px #9b25ff55!important}
+#vingupApp .v-content{position:absolute!important;top:calc(58px + env(safe-area-inset-top))!important;bottom:calc(66px + env(safe-area-inset-bottom))!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:12px 14px 24px!important;box-sizing:border-box!important;background:#05040d!important}
+#vingupApp .v-section{width:100%!important;max-width:760px!important;margin:0 auto!important;box-sizing:border-box!important;padding:5px 0 24px!important}
+#vingupApp .v-title{font-size:23px!important;letter-spacing:-.5px!important;margin:8px 0 16px!important}
+#vingupApp .v-card,#vingupApp .v-post,#vingupApp .v-settings-card{background:linear-gradient(145deg,#111027,#090817)!important;border:1px solid #30204d!important;border-radius:17px!important;box-shadow:0 8px 25px #0005!important}
+#vingupApp .v-nav{position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:calc(64px + env(safe-area-inset-bottom))!important;padding:5px 5px env(safe-area-inset-bottom)!important;display:grid!important;grid-template-columns:repeat(5,1fr)!important;background:#080715f7!important;border-top:1px solid #ffffff18!important;backdrop-filter:blur(18px)!important;z-index:100!important;box-sizing:border-box!important}
+#vingupApp .v-nav button{min-width:0!important;border:0!important;background:transparent!important;color:#a7a0bd!important;font-size:10px!important;font-weight:650!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:3px 0!important}
+#vingupApp .v-nav button span{font-size:20px!important;line-height:1.1!important}#vingupApp .v-nav button.active{color:#c58aff!important}
+#vingupApp .v-nav button.v-nav-create{align-self:center!important;justify-self:center!important;width:48px!important;height:48px!important;border-radius:50%!important;background:linear-gradient(145deg,#d34aff,#7310f4)!important;color:white!important;box-shadow:0 0 22px #9d20ff80!important;margin-top:-13px!important}
+#vingupApp .v-stories{display:flex!important;gap:12px!important;overflow-x:auto!important;padding:5px 0 15px!important;white-space:nowrap!important}.v-story-ring{border:2px solid #a31cff!important;box-shadow:0 0 0 2px #5e21a0!important}
+#vingupApp .v-input{background:#100e20!important;border:1px solid #38245a!important;color:white!important;border-radius:12px!important;max-width:100%!important;box-sizing:border-box!important}
+#vingupApp button{cursor:pointer}#vingupApp .v-gradient,#vingupApp .v-message-cta{background:linear-gradient(100deg,#7417f5,#b51cff)!important;color:#fff!important;border:0!important;border-radius:13px!important;font-weight:750!important}
+#vingupApp .v-muted{color:#a9a4bd!important}#vingupApp .v-profile-grid,#vingupApp .v-explore-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+#vingupApp .v-profile-grid>* ,#vingupApp .v-explore-grid>*{min-width:0!important}#vingupApp .v-reels-fullscreen{min-height:70vh!important}
+#vingupApp .v-comments-sheet{background:#100d20!important;border:1px solid #35204f!important}
+.modal{display:none;position:fixed;inset:0;z-index:9999;background:#000c;place-items:center;padding:18px;box-sizing:border-box}.modal.show,.modal.vingup-visible{display:grid!important}.modal-card{width:min(100%,420px);box-sizing:border-box;padding:26px 22px;border-radius:23px;background:#100d20;border:1px solid #5b2c8d;box-shadow:0 20px 80px #000b}.modal-card h2{margin:17px 0 8px}.modal-card p,.modal-card small{color:#aaa4bd}.modal-card label{display:block;margin:14px 0;color:#e7e2f1;font-size:13px}.modal-card input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:14px;border-radius:12px;background:#080715;border:1px solid #40305c;color:white}.modal-card .gradient-btn{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(100deg,#7417f5,#b51cff);color:white;font-weight:800}.modal-card .close{float:right;background:none;border:0;color:white;font-size:27px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:10000}
+@media(min-width:800px){#vingupApp .v-content{padding-left:24px!important;padding-right:24px!important}#vingupApp .v-header{padding-left:max(18px,calc((100vw - 760px)/2))!important;padding-right:max(18px,calc((100vw - 760px)/2))!important}}
+
+/* VINGUP CHAT v19 — reference-aligned authenticated mobile UI */
+#vingupApp{--v-bg:#05040d;--v-surface:#10101d;--v-line:#28233d;--v-purple:#8d16ff;--v-lilac:#bd8cff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+#vingupApp .v-header{height:70px!important;min-height:70px!important;padding:0 22px!important;background:#070611f7!important;border-bottom:1px solid #28203d!important}
+#vingupApp .v-brand-lockup{display:flex!important;align-items:center!important;gap:8px!important;color:#e9d7ff!important;text-decoration:none!important;font-size:18px!important;letter-spacing:-.4px!important}
+#vingupApp .v-logo{width:36px!important;height:40px!important;display:grid!important;place-items:center!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#65dfff!important;font-size:38px!important;font-weight:950!important;font-style:italic!important}
+#vingupApp .v-header-actions{display:flex!important;gap:9px!important}
+#vingupApp .v-icon{width:46px!important;height:46px!important;display:grid!important;place-items:center!important;padding:10px!important;border-radius:17px!important;background:#17182a!important;border:1px solid #30324b!important;color:#fff!important}
+#vingupApp .v-icon svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#vingupApp .v-content{top:calc(70px + env(safe-area-inset-top))!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;padding:17px 22px 28px!important;background:#05040d!important}
+#vingupApp .v-section{max-width:760px!important;padding:0 0 28px!important}
+#vingupApp .v-title{font-size:29px!important;line-height:1.15!important;letter-spacing:-.8px!important;font-weight:850!important;margin:17px 0 23px!important}
+#vingupApp .v-home-heading .v-title{margin-top:22px!important;margin-bottom:25px!important}
+#vingupApp .v-feed-label{font-size:21px!important;font-weight:800!important;margin:24px 0 18px!important;color:#fff!important}
+#vingupApp .v-stories{gap:13px!important;align-items:flex-start!important;margin:0 -2px 14px!important;padding:4px 0 10px!important;min-height:100px!important}
+#vingupApp .v-story-item{flex:0 0 66px!important;width:66px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;border:0!important;background:none!important;color:#fff!important;padding:0!important}
+#vingupApp .v-story-ring{width:62px!important;height:62px!important;border-radius:50%!important;border:2px solid #a12cff!important;padding:3px!important;background:linear-gradient(135deg,#26203b,#11101c)!important;box-shadow:0 0 0 2px #35155b!important;display:grid!important;place-items:center!important}
+#vingupApp .v-story-add{font-size:28px!important;color:#fff!important;background:linear-gradient(145deg,#27133e,#12101e)!important}
+#vingupApp .v-story-item small{font-size:11px!important;color:#d7d1e3!important;max-width:68px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#vingupApp .v-story-empty{align-self:center!important;white-space:normal!important;min-width:180px!important;max-width:230px!important;color:#928da3!important;font-size:12px!important;line-height:1.4!important}
+#vingupApp .v-post{padding:17px!important;margin:0 0 18px!important;border-radius:20px!important;background:linear-gradient(145deg,#111725,#0d0d19)!important;border:1px solid #2b2a42!important;box-shadow:0 9px 28px #0005!important}
+#vingupApp .v-post>strong{font-size:16px!important;font-weight:800!important}
+#vingupApp .v-post>.v-muted{font-size:12px!important;line-height:1.5!important;color:#a7a3b5!important;margin:8px 0 15px!important}
+#vingupApp .v-post-text{font-size:16px!important;line-height:1.5!important;color:#f4f0fa!important;margin:12px 0!important}
+#vingupApp .v-media-stage{height:auto!important;min-height:220px!important;max-height:68vh!important;border-radius:17px!important;margin-top:14px!important;background:#000!important}
+#vingupApp .v-media-stage img,#vingupApp .v-media-stage video{max-height:68vh!important;object-fit:cover!important}
+#vingupApp .v-post-actions{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;margin-top:13px!important;padding-top:10px!important;border-top:1px solid #ffffff12!important}
+#vingupApp .v-post-actions .v-action-button{display:flex!important;align-items:center!important;gap:6px!important;padding:7px 5px!important;background:none!important;border:0!important;color:#d6d0e4!important;font-size:12px!important}
+#vingupApp .v-post-actions .v-action-button svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
+#vingupApp .v-post-actions .v-action-button.is-liked{color:#ff4d9b!important}
+#vingupApp .v-card,#vingupApp .v-settings-card{padding:18px!important;border-radius:19px!important;background:#111321!important;border:1px solid #2c2d44!important}
+#vingupApp .v-input{min-height:48px!important;background:#090b17!important;border:1px solid #34344d!important;border-radius:14px!important;color:#fff!important;padding:14px 16px!important;font-size:15px!important}
+#vingupApp .v-gradient,#vingupApp .v-message-cta{background:linear-gradient(105deg,#7218ef,#a51cff)!important;color:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 5px 20px #8b18ff30!important;padding:12px 18px!important}
+#vingupApp .v-nav{height:calc(76px + env(safe-area-inset-bottom))!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:5px 7px calc(7px + env(safe-area-inset-bottom))!important;background:#080713f8!important;border-top:1px solid #2b2041!important}
+#vingupApp .v-nav button{font-size:11px!important;font-weight:700!important;gap:5px!important;color:#a6a1b7!important}
+#vingupApp .v-nav button span{font-size:25px!important;line-height:1!important}
+#vingupApp .v-nav button.active{color:#c28aff!important}
+#vingupApp .v-nav button.v-nav-create{width:62px!important;height:62px!important;min-height:62px!important;margin-top:-20px!important;border:4px solid #45117b!important;outline:2px solid #9c1bff!important;outline-offset:2px!important;background:linear-gradient(145deg,#b313ff,#6710ec)!important;box-shadow:0 0 0 5px #8a19ff22,0 0 28px #8a19ffb0!important}
+#vingupApp .v-nav button.v-nav-create span{font-size:36px!important;font-weight:950!important}
+/* Explore discovery surface */
+#tab-explore .v-card{padding:17px!important;margin:0 0 18px!important}
+#tab-explore .v-card .v-muted{font-size:13px!important;margin:13px 0 2px!important}
+#vingupApp .v-explore-grid{gap:4px!important;margin-top:16px!important}
+#vingupApp .v-explore-result{border-radius:7px!important;background:#11101c!important}
+#vingupApp .v-explore-tile{aspect-ratio:1/1.22!important;background:linear-gradient(145deg,#21133a,#101522)!important}
+/* Reels: hide the ordinary app header and let the video dominate the viewport */
+#vingupApp:has(#tab-reels.active) .v-header{display:none!important}
+#vingupApp:has(#tab-reels.active) .v-content{top:env(safe-area-inset-top)!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;padding:0!important;overflow:hidden!important}
+#tab-reels.active{height:100%!important;padding:0!important;display:flex!important;flex-direction:column!important}
+#tab-reels .v-reels-header{position:absolute!important;top:12px!important;left:17px!important;right:17px!important;z-index:8!important;display:flex!important;align-items:center!important;justify-content:space-between!important;pointer-events:none!important}
+#tab-reels .v-reels-header .v-title{font-size:21px!important;margin:0!important;text-shadow:0 2px 10px #000!important}
+#tab-reels .v-reels-camera{pointer-events:auto!important;width:42px!important;height:42px!important;border-radius:50%!important;background:#080713aa!important;border:1px solid #ffffff55!important;color:white!important}
+#tab-reels .v-reels-tabs{position:absolute!important;top:58px!important;left:15px!important;z-index:8!important;margin:0!important;background:#08071388!important;border-radius:20px!important}
+#tab-reels .v-reels-fullscreen{flex:1!important;min-height:0!important;width:100%!important;height:100%!important;margin:0!important}
+#tab-reels .v-reels-stream{height:100%!important;max-height:none!important;scroll-snap-type:y mandatory!important}
+#tab-reels .v-reel-item{height:100%!important;min-height:100%!important;border-radius:0!important;scroll-snap-align:start!important}
+#tab-reels .v-reel-stage{height:100%!important;min-height:100%!important;border-radius:0!important;background:#000!important}
+#tab-reels .v-reel-video{width:100%!important;height:100%!important;object-fit:cover!important}
+#tab-reels .v-reel-actions{right:13px!important;bottom:115px!important;z-index:7!important}
+#tab-reels .v-reel-info,#tab-reels .v-reel-overlay{left:16px!important;right:78px!important;bottom:24px!important}
+/* Messages and profile */
+#vingupApp .v-message-tabs{margin:20px 0 16px!important}
+#vingupApp .v-message-tabs button{font-size:14px!important;padding:14px 4px!important}
+#vingupApp .v-message-search{border-radius:16px!important;background:#121020!important;border:1px solid #302b43!important;padding:4px 12px!important}
+#vingupApp .v-message-empty{min-height:48vh!important;justify-content:center!important}
+#vingupApp .v-message-empty-icon{width:92px!important;height:92px!important;border-radius:28px!important;background:linear-gradient(145deg,#7418ed,#b218ff)!important;box-shadow:0 0 35px #8a1cff55!important}
+#vingupApp .v-profile-overview{padding:17px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#vingupApp .v-profile-avatar{width:88px!important;height:88px!important;border:3px solid #a44cff!important;box-shadow:0 0 0 3px #281044!important}
+#vingupApp .v-profile-identity h2{font-size:22px!important}
+#vingupApp .v-profile-stats{margin:23px 0!important}
+#vingupApp .v-profile-stats strong{font-size:21px!important}
+#vingupApp .v-profile-tools{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important}
+#vingupApp .v-profile-grid{margin-top:17px!important;gap:4px!important}
+#vingupApp .v-profile-tile{aspect-ratio:1/1.12!important}
+/* Camera / editor */
+#vingupApp .v-camera-modes{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;padding:7px!important;border-radius:18px!important;background:#11101e!important;border:1px solid #302343!important}
+#vingupApp .v-camera-modes button{min-width:0!important;padding:11px 3px!important;border-radius:12px!important;font-size:11px!important;font-weight:750!important;color:#c8c0d7!important;background:transparent!important;border:0!important}
+#vingupApp .v-camera-modes button.active{color:#fff!important;background:linear-gradient(110deg,#7117ec,#b21cff)!important}
+#vingupApp .v-create-mode-info{margin-top:15px!important}
+#vingupApp .v-media-edit-tools{padding:15px!important;border-radius:16px!important;background:#0b0b17!important;border:1px solid #302744!important}
+#vingupApp .v-edit-tool-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#vingupApp .v-edit-tool-grid label{min-width:0!important;font-size:12px!important;color:#c7c0d5!important}
+#vingupApp .v-edit-tool-grid .v-input{width:100%!important}
+#vingupApp .v-camera-preview{border-radius:18px!important;border:1px solid #7732bb!important;min-height:160px!important}
+@media(max-width:420px){#vingupApp .v-content{padding-left:15px!important;padding-right:15px!important}#vingupApp .v-title{font-size:27px!important}#vingupApp .v-post{padding:14px!important}#vingupApp .v-nav button.v-nav-create{width:56px!important;height:56px!important;min-height:56px!important}#vingupApp .v-edit-tool-grid{grid-template-columns:1fr!important}}
+
+/* VINGUP CHAT v20 — reference-led mobile screen refinement */
+:root{--v-bg:#070611;--v-panel:#101827;--v-purple:#8b20ff;--v-purple2:#c020ff;--v-line:rgba(161,112,255,.22)}
+#vingupApp{background:var(--v-bg)!important;color:#f8f7ff!important;min-height:100dvh}
+#vingupApp .v-header{background:rgba(7,6,17,.97)!important;border-bottom:1px solid var(--v-line)!important;backdrop-filter:blur(18px)}
+#vingupApp .v-brand-lockup strong{background:linear-gradient(90deg,#fff,#cba8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#vingupApp .v-logo,.v-nav-create{background:linear-gradient(145deg,#b000ff,#6421ff)!important;box-shadow:0 0 18px rgba(145,35,255,.6),0 0 42px rgba(145,35,255,.24)!important}
+#vingupApp .v-content{padding-left:16px!important;padding-right:16px!important;padding-bottom:calc(94px + env(safe-area-inset-bottom))!important}
+#vingupApp .v-section{max-width:760px;margin-inline:auto}
+#vingupApp .v-title{font-size:clamp(25px,6vw,34px)!important;font-weight:800;letter-spacing:-.04em}
+#vingupApp .v-home-heading,#vingupApp .v-profile-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#vingupApp .v-stories{display:flex;align-items:flex-start;gap:13px;overflow-x:auto;padding:12px 0 18px;scrollbar-width:none}
+#vingupApp .v-stories::-webkit-scrollbar{display:none}
+#vingupApp .v-story-item{flex:0 0 68px;display:flex;align-items:center;flex-direction:column;gap:6px;background:none!important;border:0!important;color:#f7f4ff!important;padding:0!important}
+#vingupApp .v-story-ring{width:62px!important;height:62px!important;border-radius:50%!important;display:grid;place-items:center;border:2px solid #a92cff!important;padding:3px!important;background:linear-gradient(145deg,#1c1632,#101827)!important;box-shadow:0 0 0 2px #090714,0 0 12px rgba(163,55,255,.3)}
+#vingupApp .v-story-add{font-size:28px;color:#dcbcff}
+#vingupApp .v-story-item small{font-size:11px;color:#e7e1f4;white-space:nowrap}
+#vingupApp .v-story-empty{align-self:center;color:#9c96ad;font-size:12px;max-width:180px;line-height:1.35}
+#vingupApp .v-feed-label{font-size:19px;font-weight:750;margin:8px 0 14px}
+#vingupApp .v-post{background:linear-gradient(160deg,#121c2b,#0d1320)!important;border:1px solid rgba(155,130,205,.22)!important;border-radius:22px!important;padding:16px!important;margin:0 0 18px!important;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+#vingupApp .v-post>strong{font-size:16px}
+#vingupApp .v-post .v-muted{font-size:13px;color:#a9a5b7!important}
+#vingupApp .v-media-stage{height:auto!important;min-height:0!important;aspect-ratio:4/5;border-radius:15px!important;margin-top:14px!important}
+#vingupApp .v-media-stage img,#vingupApp .v-media-stage video{object-fit:cover!important}
+#vingupApp .v-post-actions{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--v-line);padding-top:12px}
+#vingupApp .v-action-button{background:transparent!important;border:0!important;color:#e8e3f2!important;display:inline-flex;align-items:center;gap:6px;padding:5px!important}
+#vingupApp .v-action-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+#vingupApp .v-action-button.is-liked{color:#ff4b91!important}
+#vingupApp .v-explore-categories{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px;scrollbar-width:none}
+#vingupApp .v-explore-categories button{white-space:nowrap;border:1px solid var(--v-line);border-radius:999px;padding:9px 14px;background:#151126;color:#e8ddff;font-size:12px}
+#vingupApp .v-explore-categories button.active{background:linear-gradient(100deg,#9b18ff,#642cff);border-color:transparent;color:#fff}
+#vingupApp #vSearch{border-radius:15px!important;background:#090d19!important;border:1px solid #34304a!important;min-height:48px}
+#vingupApp .v-profile-highlights{display:flex;gap:16px;overflow-x:auto;padding:16px 0;border-bottom:1px solid var(--v-line)}
+#vingupApp .v-profile-highlights button{display:flex;flex:0 0 60px;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#eee}
+#vingupApp .v-profile-highlights button span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:2px solid #8c28ff;background:#171329;font-size:21px}
+#vingupApp .v-profile-highlights small{font-size:11px;color:#c5bfd1}
+#vingupApp .v-profile-stats{display:flex;justify-content:space-around;text-align:center;padding:15px 0;border-bottom:1px solid var(--v-line)}
+#vingupApp .v-profile-stats div{display:flex;flex-direction:column;gap:3px}
+#vingupApp .v-profile-stats strong{font-size:19px}
+#vingupApp .v-profile-stats span{font-size:12px;color:#aaa4b8}
+#vingupApp .v-nav{background:rgba(7,6,17,.98)!important;border-top:1px solid var(--v-line)!important;backdrop-filter:blur(18px);padding-bottom:env(safe-area-inset-bottom)!important}
+#vingupApp .v-nav button{color:#aaa4bb!important}
+#vingupApp .v-nav button.active{color:#c18aff!important}
+#vingupApp .v-nav-create{border:4px solid #3a155d!important;color:white!important;transform:translateY(-10px) scale(1.08)}
+#vingupApp .v-message-tabs button.active{color:#fff!important;border-bottom:2px solid #b12cff!important}
+#vingupApp .v-card,#vingupApp .v-settings-card{background:#111827!important;border:1px solid rgba(155,130,205,.2)!important;border-radius:20px!important}
+#vingupApp .v-reels-fullscreen{min-height:65vh}
+#vingupApp .v-reel-item{min-height:calc(100dvh - 160px)!important}
+#vingupApp .v-camera-modes{display:flex;justify-content:space-between;gap:5px;overflow-x:auto}
+#vingupApp .v-camera-modes button{white-space:nowrap;border-radius:999px!important}
+@media(min-width:700px){#vingupApp .v-content{max-width:760px;margin-inline:auto}#vingupApp .v-nav{max-width:760px;left:50%;transform:translateX(-50%);border-radius:20px 20px 0 0}}
+
+
+/* V21 reference alignment: five-item bottom bar and compact top actions */
+#vingupApp { background:#05030d; color:#fff; }
+#vingupApp .v-header { min-height:62px; padding:9px 15px; background:rgba(5,3,13,.97); border-bottom:1px solid rgba(164,67,255,.24); }
+#vingupApp .v-logo { color:#d65cff; text-shadow:0 0 16px rgba(177,48,255,.72); font-size:29px; }
+#vingupApp .v-brand-lockup strong { color:#f8f3ff; letter-spacing:-.35px; }
+#vingupApp .v-header-actions { display:flex; gap:8px; align-items:center; }
+#vingupApp .v-header-actions .v-icon { width:39px; height:39px; padding:9px; display:grid; place-items:center; position:relative; border-radius:50%; background:#100b20; border:1px solid rgba(173,85,255,.25); }
+#vingupApp .v-header-actions .v-icon svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+#vingupApp .v-notification-button i { position:absolute; width:7px; height:7px; right:7px; top:6px; border-radius:50%; background:#ff347e; box-shadow:0 0 8px #ff347e; }
+#vingupApp .v-content { padding:10px 0 20px; background:#05030d; }
+#vingupApp .v-section { padding:0 13px 18px; }
+#vingupApp .v-section#tab-reels { padding:0; }
+#vingupApp .v-title { color:#fff; font-size:22px; font-weight:800; letter-spacing:-.45px; }
+#vingupApp .v-home-heading { padding:0 2px 9px; }
+#vingupApp .v-stories { display:flex; gap:13px; align-items:flex-start; overflow-x:auto; padding:5px 1px 14px; border-bottom:1px solid rgba(164,67,255,.18); scrollbar-width:none; }
+#vingupApp .v-stories::-webkit-scrollbar { display:none; }
+#vingupApp .v-story-item { flex:0 0 66px; display:flex; align-items:center; gap:6px; }
+#vingupApp .v-story-ring { width:58px; height:58px; border:2px solid #c52dff; background:#130b25; box-shadow:0 0 0 2px #080512,0 0 12px rgba(188,43,255,.42); }
+#vingupApp .v-story-add { color:#f2dfff; font-size:27px; }
+#vingupApp .v-story-item small { color:#e8e1f1; font-size:10px; }
+#vingupApp .v-feed-label { padding:0 2px; color:#c9b9df; font-size:12px; text-transform:uppercase; letter-spacing:1px; }
+#vingupApp .v-post, #vingupApp .v-card, #vingupApp .v-settings-card { background:#0d0918; border-color:rgba(166,91,255,.2); border-radius:16px; }
+#vingupApp .v-gradient { color:white; background:linear-gradient(110deg,#8b18ff,#c31dff); box-shadow:0 5px 18px rgba(137,24,255,.2); }
+#vingupApp .v-nav { min-height:66px; grid-template-columns:1fr 1fr 1.12fr 1fr 1fr; background:rgba(5,3,13,.98); border-top:1px solid rgba(170,78,255,.27); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
+#vingupApp .v-nav button { color:#a69bb9; font-size:10px; gap:4px; }
+#vingupApp .v-nav button span { font-size:22px; }
+#vingupApp .v-nav button.active { color:#d46aff; text-shadow:0 0 12px rgba(199,75,255,.55); }
+#vingupApp .v-nav button.v-nav-create { border:0; outline:2px solid rgba(222,135,255,.75); background:linear-gradient(145deg,#a400ff,#6514ed); box-shadow:0 0 0 4px rgba(160,30,255,.15),0 0 24px rgba(166,31,255,.68); }
+#vingupApp .v-nav button.v-nav-create span { color:white; font-size:28px; }
+#vingupApp .v-explore-categories button { border-radius:22px; background:#130d22; border:1px solid rgba(166,91,255,.2); color:#d8cbe9; padding:9px 14px; }
+#vingupApp .v-explore-categories button.active { background:linear-gradient(120deg,#8c16ff,#c01cff); color:white; }
+#vingupApp .v-message-tabs button.active { color:#fff; border-bottom-color:#bd32ff; }
+#vingupApp .v-message-empty-icon { background:linear-gradient(145deg,#8c16ff,#c01cff); }
+@media (min-width:700px) { #vingupApp { max-width:480px; } }
+
+
+/* v22: post overflow menu and mobile pull-to-refresh affordances */
+.v-post-heading { min-width:0; }
+.v-post-more { flex:0 0 auto; min-width:40px; min-height:40px; border:0; border-radius:50%; background:rgba(255,255,255,.07); color:#fff; font-size:20px; letter-spacing:2px; cursor:pointer; }
+.v-post-menu[hidden] { display:none !important; }
+.v-post-menu button { width:100%; min-height:40px; text-align:left; padding:9px 12px; border:0; border-radius:8px; color:#f7f2ff; background:rgba(255,255,255,.055); cursor:pointer; }
+.v-post-menu button:active,.v-post-more:active { background:rgba(164,91,255,.28); }
+
+/* v23 — faster, cleaner Reels loading and edge-to-edge Home media */
+#vingupApp #tab-home .v-post { padding:0!important; overflow:hidden!important; border-radius:0!important; border-left:0!important; border-right:0!important; }
+#vingupApp #tab-home .v-post-heading,
+#vingupApp #tab-home .v-post>.v-muted,
+#vingupApp #tab-home .v-post-text,
+#vingupApp #tab-home .v-post-menu,
+#vingupApp #tab-home .v-post-actions,
+#vingupApp #tab-home .v-comments { margin-left:14px!important; margin-right:14px!important; }
+#vingupApp #tab-home .v-post-heading { padding-top:12px; }
+#vingupApp #tab-home .v-media-stage { width:100%!important; margin:10px 0 0!important; border-radius:0!important; aspect-ratio:auto!important; height:min(72dvh,680px)!important; min-height:300px!important; background:#000!important; }
+#vingupApp #tab-home .v-media-stage img,
+#vingupApp #tab-home .v-media-stage video { width:100%!important; height:100%!important; object-fit:contain!important; display:block!important; }
+#vingupApp #tab-home .v-post-actions { margin-top:0!important; padding:12px 0!important; border-top:0!important; }
+#vingupApp #tab-home .v-post-actions [data-save] { display:none!important; }
+#vingupApp #tab-home .v-post-menu { margin-bottom:8px!important; }
+#vingupApp #tab-home .v-post-more { margin-right:0; }
+#vReelsFeed .v-reels-stream { contain:content; }
+#vReelsFeed .v-reel-video { background:#000; }
+#vReelsFeed .v-reels-load-error { min-height:55vh; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; color:#fff; }
+#vReelsFeed .v-reel-item video { content-visibility:auto; }
+@media(max-width:600px){ #vingupApp #tab-home .v-post { margin-left:-13px!important; margin-right:-13px!important; } }
+
+/* v24 — Home Feed creator row and clean outline header actions */
+#vingupApp .v-header-actions .v-icon { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
+#vingupApp .v-header-actions .v-icon svg { width:25px!important; height:25px!important; stroke:#fff!important; }
+#vingupApp .v-header-actions { gap:12px!important; }
+#vingupApp .v-feed-author-row { display:flex!important; align-items:center!important; justify-content:space-between!important; gap:10px!important; min-width:0; }
+#vingupApp .v-feed-author-identity { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
+#vingupApp .v-feed-avatar { width:44px; height:44px; flex:0 0 44px; border-radius:50%; display:grid; place-items:center; overflow:hidden; color:#fff; font-weight:800; background:linear-gradient(135deg,#a900ff,#4520b8); border:2px solid #c02cff; }
+#vingupApp .v-feed-avatar img { width:100%; height:100%; object-fit:cover; }
+#vingupApp .v-feed-author-copy { display:flex; flex-direction:column; min-width:0; gap:3px; }
+#vingupApp .v-feed-author-copy strong { color:#fff; font-size:14px; line-height:1.2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#vingupApp .v-feed-author-copy small { color:#a99dbb; font-size:10px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#vingupApp .v-feed-author-actions { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+#vingupApp .v-feed-follow { min-height:36px; padding:0 15px; border:0; border-radius:22px; color:#fff; font-weight:750; font-size:12px; background:linear-gradient(110deg,#8615f5,#c11dff); box-shadow:0 4px 14px rgba(137,24,255,.25); }
+#vingupApp .v-feed-follow.is-following { background:#211633; border:1px solid rgba(255,255,255,.22); box-shadow:none; color:#e7d8ff; }
+#vingupApp .v-feed-author-actions .v-post-more { min-width:34px; min-height:38px; width:34px; background:transparent!important; border-radius:8px!important; }
+@media(max-width:380px){#vingupApp .v-feed-avatar{width:38px;height:38px;flex-basis:38px}#vingupApp .v-feed-follow{padding:0 10px;font-size:11px}}
+
+/* v25 — edge-to-edge Reels, feed tabs and clean action rail */
+#vingupApp:has(#tab-reels.active) .v-nav { display:none!important; }
+#vingupApp:has(#tab-reels.active) .v-content { top:0!important; bottom:0!important; padding:0!important; }
+#vingupApp:has(#tab-reels.active) #tab-reels { height:100dvh!important; min-height:100dvh!important; }
+#tab-reels #vReelsFeed { position:relative!important; width:100%!important; height:100dvh!important; min-height:100dvh!important; margin:0!important; padding:0!important; overflow:hidden!important; background:#000!important; }
+#tab-reels .v-reels-header { position:absolute!important; top:calc(env(safe-area-inset-top) + 10px)!important; left:18px!important; right:18px!important; z-index:30!important; display:flex!important; align-items:center!important; justify-content:space-between!important; pointer-events:none!important; }
+#tab-reels .v-reels-tabs { display:flex!important; align-items:center!important; gap:26px!important; margin:0!important; padding:0!important; background:transparent!important; border:0!important; border-radius:0!important; pointer-events:auto!important; }
+#tab-reels .v-reels-tabs button { position:relative!important; padding:8px 0 12px!important; border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; color:#ffffffbd!important; font-size:18px!important; font-weight:600!important; }
+#tab-reels .v-reels-tabs button.active { color:#fff!important; background:transparent!important; }
+#tab-reels .v-reels-tabs button.active:after { content:""; position:absolute; left:18%; right:18%; bottom:3px; height:3px; border-radius:3px; background:#d56bff; }
+#tab-reels .v-reels-camera { pointer-events:auto!important; width:42px!important; height:42px!important; display:grid!important; place-items:center!important; border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; color:#fff!important; }
+#tab-reels .v-reels-camera svg { width:28px!important; height:28px!important; stroke:currentColor!important; }
+#tab-reels .v-reels-stream { height:100dvh!important; max-height:none!important; padding:0!important; margin:0!important; overflow-y:auto!important; scroll-snap-type:y mandatory!important; }
+#tab-reels .v-reel-item, #tab-reels .v-reel-stage { width:100%!important; height:100dvh!important; min-height:100dvh!important; border-radius:0!important; }
+#tab-reels .v-reel-video { width:100%!important; height:100%!important; object-fit:cover!important; }
+#tab-reels .v-reel-actions button { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
+#tab-reels .v-reel-actions .v-icon-drawing { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
+#tab-reels .v-reel-follow { border:0!important; border-radius:22px!important; padding:9px 18px!important; color:#fff!important; background:linear-gradient(110deg,#8b18ff,#126bff)!important; box-shadow:none!important; }
+#tab-reels .v-reel-follow.is-following { background:#ffffff24!important; border:1px solid #ffffff70!important; }
+#vReelsFeed.is-refreshing:after { content:""; position:absolute; top:calc(env(safe-area-inset-top) + 58px); left:50%; width:18px; height:18px; margin-left:-9px; border:2px solid #ffffff55; border-top-color:#d56bff; border-radius:50%; animation:vReelSpin .7s linear infinite; z-index:40; }
+.v-reels-loading { height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; background:#000; }
+.v-reels-spinner { width:26px; height:26px; border:3px solid #ffffff38; border-top-color:#d56bff; border-radius:50%; animation:vReelSpin .7s linear infinite; }
+@keyframes vReelSpin { to { transform:rotate(360deg); } }
+@media(max-width:600px) { #tab-reels .v-reel-actions { right:12px!important; bottom:calc(90px + env(safe-area-inset-bottom))!important; } #tab-reels .v-reel-bottom-info { bottom:calc(24px + env(safe-area-inset-bottom))!important; } }
+
+
+/* VINGUP v26 — clean Home header: remove the Search/Notifications circle cluster.
+   The Home story-create control and all other screen navigation remain available. */
+#vingupApp:has(#tab-home.active) .v-header-actions {
+  display: none !important;
+}
+
+/* VINGUP v27 — full-screen Story Camera, matching the supplied reference */
+#vingupApp #vStoryCamera[hidden],#vingupApp #vCreateLegacy[hidden]{display:none!important}
+#vingupApp .v-story-camera{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#05040b;color:#fff;isolation:isolate;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
+#vingupApp .v-story-camera>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#090812;z-index:-2;}
+#vingupApp .v-story-camera-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 70%,rgba(0,0,0,.72));z-index:-1;}
+#vingupApp .v-story-camera button{color:#fff;border:0;background:transparent;box-shadow:none;border-radius:0;display:flex;align-items:center;justify-content:center;}
+#vingupApp .v-story-camera-close,#vingupApp .v-story-camera-settings{position:absolute;top:calc(env(safe-area-inset-top) + 18px);width:48px;height:48px;font-size:38px;font-weight:300;}
+#vingupApp .v-story-camera-close{left:18px;}#vingupApp .v-story-camera-settings{right:20px;font-size:31px;}
+#vingupApp .v-story-camera-tools{position:absolute;left:14px;top:19%;bottom:24%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:62px;z-index:2;}
+#vingupApp .v-story-camera-tools button{width:62px;min-height:48px;display:flex;flex-direction:column;gap:3px;padding:2px;text-shadow:0 1px 5px #000;}
+#vingupApp .v-story-camera-tools span{font-size:31px;line-height:1.05;font-weight:400;}
+#vingupApp .v-story-camera-tools small,#vingupApp .v-story-camera-gallery small,#vingupApp .v-story-camera-flip small{font-size:12px;font-weight:650;}
+#vingupApp .v-story-camera-gallery{position:absolute;left:30px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 5px #000;}
+#vingupApp .v-story-camera-gallery span{font-size:35px;line-height:1;}
+#vingupApp .v-story-camera-shutter{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);width:112px;height:112px;border:6px solid #a100ff!important;border-radius:50%!important;padding:7px;background:rgba(255,255,255,.05)!important;touch-action:none;}
+#vingupApp .v-story-camera-shutter span{width:100%;height:100%;display:block;border-radius:50%;background:#fff;border:3px solid #17121f;}
+#vingupApp .v-story-camera-shutter:active span{transform:scale(.92);}
+#vingupApp .v-story-camera-flip{position:absolute;right:28px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 5px #000;}
+#vingupApp .v-story-camera-flip span{font-size:39px;line-height:1;}
+#vingupApp .v-story-camera-bottom{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:70px;display:flex;align-items:center;justify-content:space-around;gap:2px;background:rgba(0,0,0,.8);border-top:1px solid #ffffff18;padding:0 7px;}
+#vingupApp .v-story-camera-bottom button{font-size:12px;font-weight:800;white-space:nowrap;padding:11px 8px;min-width:0;}
+#vingupApp .v-story-camera-bottom button.active{background:linear-gradient(130deg,#6415cb,#9b1dff);border-radius:28px;box-shadow:0 3px 0 #d54cff;}
+#vingupApp .v-story-camera-recording{position:absolute;top:calc(env(safe-area-inset-top) + 78px);left:50%;transform:translateX(-50%);padding:7px 13px;border-radius:20px;background:#c21845;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;}
+#vingupApp .v-story-camera-recording[hidden]{display:none;}
+#vingupApp #vStoryCamera .v-camera-preview{position:absolute;left:15%;right:15%;bottom:calc(190px + env(safe-area-inset-bottom));max-height:28vh;margin:0;background:#090812;border-radius:12px;z-index:3;}
+#vingupApp #vStoryCamera .v-camera-status{position:absolute;left:12%;right:12%;bottom:calc(174px + env(safe-area-inset-bottom));text-align:center;color:#fff;text-shadow:0 1px 4px #000;z-index:4;}
+#vingupApp .v-story-camera button:focus-visible{outline:2px solid #dca5ff;outline-offset:3px;}
+@media(max-height:700px){#vingupApp .v-story-camera-tools{top:17%;bottom:27%;}#vingupApp .v-story-camera-tools button{min-height:39px;}#vingupApp .v-story-camera-tools span{font-size:26px;}#vingupApp .v-story-camera-shutter{width:88px;height:88px;bottom:calc(94px + env(safe-area-inset-bottom));}}
+
+/* v28: functional camera tool drawers, clean transparent controls and live framing aids */
+#vingupApp .v-camera-tool-panel{position:absolute;left:12px;right:12px;bottom:calc(184px + env(safe-area-inset-bottom));z-index:8;max-height:42vh;overflow:auto;padding:14px;border:1px solid #a45cff88;border-radius:18px;background:rgba(13,10,25,.96);backdrop-filter:blur(16px);box-shadow:0 12px 36px #0009;color:#fff}
+#vingupApp .v-camera-tool-panel[hidden]{display:none!important}
+#vingupApp .v-camera-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#vingupApp .v-camera-panel-head strong{font-size:16px}
+#vingupApp .v-camera-panel-head button{font-size:28px;width:36px;height:36px}
+#vingupApp .v-camera-panel-body p{font-size:13px;line-height:1.45;margin:6px 0 12px;color:#eee}
+#vingupApp .v-camera-panel-body button{min-height:40px;padding:9px 12px;border:1px solid #a45cff88;border-radius:12px;background:#281542;color:#fff;font-weight:700}
+#vingupApp .v-camera-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#vingupApp .v-camera-panel-note{font-size:11px!important;color:#c9bdd8!important;margin-top:10px!important}
+#vingupApp .v-camera-zoom-range{width:100%;accent-color:#b12cff}
+#vingupApp .v-camera-framing-grid{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(to right,transparent 33.1%,#ffffff55 33.3%,transparent 33.5%,transparent 66.4%,#ffffff55 66.6%,transparent 66.8%),linear-gradient(to bottom,transparent 33.1%,#ffffff55 33.3%,transparent 33.5%,transparent 66.4%,#ffffff55 66.6%,transparent 66.8%)}
+#vingupApp #vCameraMusicPreview{position:absolute;left:12px;right:12px;bottom:calc(178px + env(safe-area-inset-bottom));width:calc(100% - 24px);z-index:9}
+#vingupApp .v-story-camera-tools button:active,#vingupApp .v-story-camera-gallery:active,#vingupApp .v-story-camera-flip:active{opacity:.65}
+@media(max-height:700px){#vingupApp .v-camera-tool-panel{bottom:calc(158px + env(safe-area-inset-bottom));max-height:38vh}}
+
+
+/* V29: actionable Home Feed save and Reels More menu */
+.v-action-button.is-saved{color:#c18aff!important}
+.v-action-button.is-saved svg{fill:currentColor;stroke:currentColor}
+.v-reel-more-menu{position:absolute;right:76px;bottom:92px;z-index:30;min-width:180px;padding:8px;background:rgba(17,13,31,.97);border:1px solid rgba(180,120,255,.5);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:4px}
+.v-reel-more-menu[hidden]{display:none!important}
+.v-reel-more-menu button{border:0;background:transparent;color:#fff;text-align:left;padding:11px 12px;border-radius:9px;font:inherit;font-size:13px;cursor:pointer}
+.v-reel-more-menu button:active,.v-reel-more-menu button:hover{background:rgba(139,72,255,.22)}
+
+
+/* V30: clickable creator identities and public profile viewer */
+#vingupApp .v-user-profile-link{appearance:none;border:0;background:transparent;color:inherit;text-align:left;padding:0;margin:0;cursor:pointer;font:inherit;min-width:0}
+#vingupApp .v-feed-author-copy{display:flex;flex-direction:column;gap:3px}
+#vingupApp .v-feed-author-copy strong,#vingupApp .v-reel-creator-name strong{color:#fff}
+#vingupApp .v-user-profile-link:active{opacity:.72}
+#vingupApp .v-feed-follow.is-following,#vingupApp .v-reel-follow.is-following{background:#211633;color:#d9b8ff;border:1px solid #9855db}
+#vingupApp .v-public-profile-modal{position:fixed;inset:0;z-index:10050;background:#05030bdc;display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
+#vingupApp .v-public-profile-modal[hidden]{display:none!important}
+#vingupApp .v-public-profile-card{position:relative;width:min(100%,440px);max-height:82dvh;overflow:auto;padding:24px 18px 20px;border:1px solid #7543a8;border-radius:22px;background:linear-gradient(160deg,#1b1230,#090812 72%);color:#fff;box-shadow:0 18px 60px #000b}
+#vingupApp .v-public-profile-close{position:absolute;right:12px;top:8px;border:0;background:transparent;color:#fff;font-size:30px;cursor:pointer}
+#vingupApp .v-public-profile-top{display:flex;align-items:center;gap:14px;padding:18px 4px 10px}
+#vingupApp .v-public-profile-top img,#vingupApp .v-public-profile-top>span{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #a64cff;display:grid;place-items:center;background:#28163f;font-size:30px}
+#vingupApp .v-public-profile-top h2{margin:0 0 4px;font-size:21px}#vingupApp .v-public-profile-top p{margin:0;color:#c9b8dc}
+#vingupApp .v-public-profile-bio{color:#eee;white-space:pre-wrap}
+#vingupApp .v-public-profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:18px 0;text-align:center}
+#vingupApp .v-public-profile-stats span{font-size:11px;color:#c9bdd8}#vingupApp .v-public-profile-stats b{display:block;color:#fff;font-size:18px}
+#vingupApp .v-public-profile-follow{width:100%;min-height:44px;border:0;border-radius:12px;color:#fff;font-weight:800}
+#vingupApp .v-public-profile-note{font-size:11px;text-align:center;margin:12px 0 0}
+
+
+/* VINGUP CREATE & EDIT — EDGE-TO-EDGE STUDIO */
+.v-editor-fullscreen{position:fixed;inset:0;z-index:100000;background:#05040c;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);overflow:auto}
+.v-editor-top{height:58px;min-height:58px;display:grid;grid-template-columns:48px 1fr 76px;align-items:center;gap:8px}
+.v-editor-top strong{text-align:center;font-size:16px;letter-spacing:.04em}
+.v-editor-back,.v-editor-save{border:0;color:#fff;cursor:pointer}
+.v-editor-back{background:transparent;font-size:32px;text-align:left;line-height:1}
+.v-editor-save{background:linear-gradient(135deg,#6900f5,#b000ff);border-radius:16px;padding:11px 16px;font-weight:700}
+.v-editor-preview-wrap{flex:1;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px 0}
+.v-editor-preview-stage{position:relative;width:100%;height:100%;max-height:58vh;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#090812;border-radius:12px}
+.v-editor-preview-stage img,.v-editor-preview-stage video{width:100%;height:100%;object-fit:contain;transition:filter .2s,transform .2s}
+.v-editor-preview-stage.v-editor-crop-fill img,.v-editor-preview-stage.v-editor-crop-fill video{object-fit:cover}
+.v-editor-text-overlay{position:absolute;left:8%;right:8%;top:45%;text-align:center;font-size:clamp(20px,5vw,34px);font-weight:800;text-shadow:0 2px 8px #000;pointer-events:none;white-space:pre-wrap}
+.v-editor-sticker-overlay{position:absolute;right:10%;top:12%;font-size:42px;pointer-events:none}
+#vEditorDrawCanvas{position:absolute;inset:0;pointer-events:none;touch-action:none}
+.v-editor-preview-stage.effect-glow img,.v-editor-preview-stage.effect-glow video{filter:brightness(1.08) saturate(1.25) drop-shadow(0 0 10px #a000ff)}
+.v-editor-preview-stage.effect-soft img,.v-editor-preview-stage.effect-soft video{filter:brightness(1.06) saturate(.9) blur(.25px)}
+.v-editor-preview-stage.effect-dramatic img,.v-editor-preview-stage.effect-dramatic video{filter:contrast(1.25) saturate(1.2)}
+.v-editor-timeline{display:flex;align-items:center;gap:12px;padding:8px 4px 12px;border-bottom:1px solid #242033}
+.v-editor-play{border:0;background:transparent;color:#fff;font-size:25px;width:38px}
+.v-editor-track{flex:1;display:flex;align-items:center;gap:12px}
+.v-editor-track input{flex:1;accent-color:#a000ff;min-width:0}
+.v-editor-track small{white-space:nowrap;color:#eee;font-variant-numeric:tabular-nums}
+.v-editor-timeline.photo-timeline{opacity:.7}
+.v-editor-tool-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:12px 0}
+.v-editor-tool-grid button{background:transparent;border:0;color:#fff;min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;cursor:pointer}
+.v-editor-tool-grid button span{font-size:25px;line-height:1.2}
+.v-editor-tool-grid button:active{color:#c16aff}
+.v-editor-audio-strip{display:flex;align-items:center;gap:12px;border-radius:15px;background:#171326;padding:10px 14px;margin:0 0 12px;min-height:54px}
+.v-editor-audio-strip>span{font-size:27px;color:#c06bff}
+.v-editor-audio-strip div{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.v-editor-audio-strip small{color:#b8afc9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-editor-audio-strip button{background:transparent;border:0;color:#fff;font-size:24px}
+.v-editor-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 0 10px}
+.v-editor-bottom button{border:0;border-radius:17px;min-height:54px;font-size:15px;font-weight:750;color:#fff;cursor:pointer}
+.v-editor-draft{background:#191426}
+.v-editor-publish{background:linear-gradient(110deg,#7900f5,#b000ff)}
+@media(min-width:700px){.v-editor-fullscreen{padding-left:max(24px,calc((100vw - 680px)/2));padding-right:max(24px,calc((100vw - 680px)/2))}.v-editor-preview-stage{max-height:58vh}}
+
+
+/* VINGUP MESSAGES — EDGE-TO-EDGE LAYOUT */
+#tab-messages.v-section{height:100%;min-height:0;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(88px + env(safe-area-inset-bottom));}
+#tab-messages .v-messages-heading.v-messages-topbar{display:flex;align-items:center;justify-content:space-between;padding:5px 2px 18px;margin:0}
+#tab-messages .v-messages-heading .v-title{font-size:27px;font-weight:800;margin:0;letter-spacing:-.025em}
+#tab-messages .v-messages-top-actions{display:flex;align-items:center;gap:18px}
+#tab-messages .v-messages-top-actions .v-icon{width:34px;height:38px;min-width:34px;padding:0;background:transparent;border:0;color:#fff;font-size:29px;line-height:1;display:grid;place-items:center}
+#tab-messages .v-message-tabs{margin:0 -16px 10px;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #252137}
+#tab-messages .v-message-tabs button{padding:14px 4px 13px;font-size:15px}
+#tab-messages .v-message-search{margin:10px 0 14px;transition:opacity .18s ease,transform .18s ease}
+#tab-messages .v-message-search-collapsed{display:none}
+#tab-messages .v-message-search button{border:0;background:transparent;color:#c9c2dc;font-size:24px;padding:0 3px}
+#tab-messages .v-message-empty{min-height:52vh;border:0;background:transparent}
+#tab-messages .v-message-empty-icon{width:66px;height:66px;border-radius:50%}
+#tab-messages .v-message-cta{border:1px solid #8d39ff;background:#21133d;color:#fff;border-radius:14px;padding:12px 18px;font-weight:700}
+#tab-messages .v-channel-discover{padding-top:8px}
+#tab-messages .v-channel-empty{margin-top:16px}
+@media(min-width:700px){#tab-messages.v-section{max-width:none!important;width:100%!important;padding-left:24px;padding-right:24px}#tab-messages .v-message-tabs{margin-left:-24px;margin-right:-24px}}
+
+
+/* VINGUP PROFILE — EDGE-TO-EDGE PROFILE VIEW */
+#vingupApp:has(#tab-profile.active) .v-nav{display:none!important}
+#vingupApp:has(#tab-profile.active) .v-content{height:100dvh!important;max-height:100dvh!important;padding:0!important;margin:0!important;overflow-y:auto!important;overscroll-behavior:contain}
+#tab-profile.active{min-height:100dvh!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;margin:0!important}
+#tab-profile .v-profile-topbar{position:sticky;top:0;z-index:25;display:flex!important;align-items:center;justify-content:space-between;min-height:58px;padding:8px 18px;background:rgba(5,6,17,.96);backdrop-filter:blur(14px);border:0}
+#tab-profile .v-profile-back{border:0;background:transparent;color:#fff;font-size:38px;line-height:1;padding:0 12px 4px 0;cursor:pointer}
+#tab-profile .v-profile-top-actions{display:flex;align-items:center;gap:18px}
+#tab-profile .v-profile-icon{border:0;background:transparent;color:#fff;font-size:27px;padding:7px;cursor:pointer}
+#tab-profile .v-profile-edge{width:100%;max-width:none;margin:0;padding:8px 18px 24px;background:#050611}
+#tab-profile .v-profile-center{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 8px 8px}
+#tab-profile .v-profile-avatar{width:132px;height:132px;min-width:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid #eee;background:linear-gradient(135deg,#ffbd9d,#8d46ff);font-size:42px;font-weight:800;margin:0 auto 14px}
+#tab-profile .v-profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#tab-profile .v-profile-handle{font-size:21px;font-weight:800;margin:4px 0 6px}
+#tab-profile .v-profile-display-name{font-size:16px;font-weight:700;margin:0 0 8px}
+#tab-profile .v-profile-bio{font-size:14px;line-height:1.55;color:#e9e5f2;text-align:center;margin:0 auto 12px;max-width:420px}
+#tab-profile .v-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;padding:12px 0 16px;margin:0}
+#tab-profile .v-profile-stats>div{display:flex;flex-direction:column;gap:5px}
+#tab-profile .v-profile-stats strong{font-size:21px;color:#fff}
+#tab-profile .v-profile-stats span{font-size:13px;color:#c9c3d5}
+#tab-profile .v-profile-primary-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 18px}
+#tab-profile .v-profile-primary-actions button{min-height:48px;border-radius:14px;font-size:15px;font-weight:750}
+#tab-profile .v-profile-highlights{display:flex;justify-content:space-between;gap:10px;overflow-x:auto;padding:4px 0 18px;margin:0}
+#tab-profile .v-profile-highlights button{flex:0 0 66px;width:66px;background:transparent;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;cursor:pointer}
+#tab-profile .v-profile-highlights button span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:2px solid #8e3dff;background:#171329;font-size:25px}
+#tab-profile .v-profile-highlights button small{font-size:11px;color:#eee}
+#tab-profile .v-profile-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #252033;border-bottom:1px solid #252033;margin:0 -18px 2px;padding:0 18px}
+#tab-profile .v-profile-tabs button{height:52px;border:0;border-bottom:2px solid transparent;background:transparent;color:#aaa;font-size:25px}
+#tab-profile .v-profile-tabs button.active{color:#b76aff;border-bottom-color:#a100ff}
+#tab-profile .v-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 -18px}
+#tab-profile .v-profile-grid .v-profile-tile{aspect-ratio:1/1;min-width:0;overflow:hidden;background:#171329;border-radius:0}
+#tab-profile .v-profile-grid .v-profile-tile img{width:100%;height:100%;object-fit:cover}
+#tab-profile .v-profile-grid .v-explore-empty{grid-column:1/-1;padding:28px 18px;text-align:center}
+#tab-profile #vLogout{margin:20px 18px 0;width:calc(100% - 36px)}
+@media(min-width:700px){#tab-profile .v-profile-edge{max-width:720px;margin:0 auto}#tab-profile .v-profile-grid{margin:0}}
+
+
+/* Vingup Channels V35 — full-screen discovery */
+#tab-messages:has(#vMessageContent[data-message-content="channels"]){padding:0!important;overflow-y:auto!important;}
+#tab-messages:has(#vMessageContent[data-message-content="channels"]) .v-messages-heading,
+#tab-messages:has(#vMessageContent[data-message-content="channels"]) .v-message-tabs,
+#tab-messages:has(#vMessageContent[data-message-content="channels"]) .v-message-search{display:none!important;}
+#tab-messages #vMessageContent[data-message-content="channels"]{margin:0!important;padding:0!important;min-height:100%;}
+.v-channel-screen{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(26px + env(safe-area-inset-bottom));box-sizing:border-box;background:radial-gradient(ellipse at 80% 0%,rgba(111,42,195,.18),transparent 40%),#05040d;color:#fff;display:flex;flex-direction:column;gap:16px;}
+.v-channel-topbar{height:48px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;}
+.v-channel-topbar h2{font-size:25px;letter-spacing:-.5px;margin:0;font-weight:850;}
+.v-channel-search-toggle{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff24;background:#171326;color:#fff;font-size:29px;display:grid;place-items:center;}
+.v-channel-search-wrap{display:block;}
+.v-channel-search-wrap .v-input{width:100%;height:45px;border-radius:14px;background:#151222;border:1px solid #ffffff18;color:#fff;padding:0 14px;box-sizing:border-box;}
+.v-channel-categories{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:1px 0 5px;}
+.v-channel-categories::-webkit-scrollbar{display:none;}
+.v-channel-categories button{white-space:nowrap;border:1px solid #ffffff20;border-radius:22px;padding:9px 17px;background:#141120;color:#c9c2d8;font-size:13px;font-weight:700;}
+.v-channel-categories button.active{color:#fff;border-color:#a64cff;background:linear-gradient(105deg,#6420c8,#9b28dc);box-shadow:0 5px 18px #8d16ff35;}
+.v-channel-feature-title{display:flex;justify-content:space-between;align-items:baseline;margin-top:1px;}
+.v-channel-feature-title span{font-size:17px;font-weight:800;}.v-channel-feature-title small{font-size:11px;color:#9991ad;}
+.v-channel-list{display:flex;flex-direction:column;gap:10px;padding:0;min-height:170px;border:0;background:transparent;}
+.v-channel-card{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #ffffff13;border-radius:17px;background:linear-gradient(110deg,#151124,#0d0b17);min-width:0;}
+.v-channel-identity{display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-align:left;border:0;background:transparent;color:#fff;padding:0;}
+.v-channel-avatar{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(140deg,#c04cff,#5b25cf);font-size:23px;font-weight:900;border:2px solid #b77aff;}
+.v-channel-avatar img{width:100%;height:100%;object-fit:cover;}
+.v-channel-name{display:flex;flex-direction:column;gap:3px;min-width:0;}.v-channel-name strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.v-channel-name small{font-size:11px;color:#a9a2b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px;}
+.v-channel-subscribe{flex:0 0 auto;border:0;border-radius:22px;padding:10px 14px;background:linear-gradient(105deg,#7022dc,#a42aff);color:#fff;font-size:12px;font-weight:800;min-width:94px;}
+.v-channel-subscribe.is-subscribed{background:#282333;border:1px solid #ffffff30;color:#e5d9ff;}
+.v-channel-subscribe:disabled{opacity:.65;}
+.v-channel-content-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff1c;border-bottom:1px solid #ffffff1c;margin-top:7px;}
+.v-channel-content-tabs button{padding:15px 2px;background:transparent;border:0;color:#a9a2b8;font-weight:750;font-size:13px;border-bottom:2px solid transparent;}
+.v-channel-content-tabs button.active{color:#fff;border-bottom-color:#a64cff;}
+.v-channel-footer-note{text-align:center;color:#8e879e;font-size:11px;margin:0;padding:4px 0 12px;}
+.v-channel-empty{border:1px dashed #ffffff20;border-radius:17px;background:#ffffff05;min-height:165px;padding:20px 14px;box-sizing:border-box;}
+@media(min-width:700px){.v-channel-screen{max-width:760px;margin:0 auto;padding-left:28px;padding-right:28px;}}
+
+/* Vingup Channels V35.1 — reference-matched edge-to-edge channel layout */
+#tab-messages:has(#vMessageContent[data-message-content="channels"]){width:100vw!important;max-width:none!important;margin:0!important;padding:0!important;}
+#tab-messages:has(#vMessageContent[data-message-content="channels"]) #vMessageContent{width:100%!important;max-width:none!important;}
+.v-channel-screen{width:100%;max-width:none!important;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(12px + env(safe-area-inset-bottom));gap:13px;}
+.v-channel-search-wrap{display:none;}.v-channel-search-wrap.is-open{display:block;}
+.v-channel-topbar{padding:0 3px;}.v-channel-search-toggle{position:relative;border:0;background:transparent;font-size:0;}
+.v-channel-search-toggle:before{content:"";width:17px;height:17px;border:2.5px solid #fff;border-radius:50%;display:block;transform:translate(-2px,-2px)}
+.v-channel-search-toggle:after{content:"";width:9px;height:2.5px;background:#fff;display:block;position:absolute;transform:translate(9px,9px) rotate(48deg);border-radius:3px}
+.v-channel-feature-title{display:none;}
+.v-channel-list{gap:8px;min-height:0;}
+.v-channel-card{background:transparent;border:0;border-radius:15px;padding:8px 4px;min-height:88px;}
+.v-channel-card.is-selected{background:rgba(137,49,255,.07);}
+.v-channel-avatar{width:66px;height:66px;flex-basis:66px;border:0;}
+.v-channel-name strong{font-size:15px;}.v-channel-name small{font-size:12px;max-width:220px;}
+.v-channel-verified{display:inline-grid;place-items:center;vertical-align:middle;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#b52aff,#651aff);color:white;font-size:11px;font-weight:900;}
+.v-channel-subscribe{min-width:112px;padding:12px 16px;font-size:13px;border-radius:24px;}
+.v-channel-feature-card{position:relative;margin-top:3px;border-radius:22px;overflow:hidden;background:#080711;border:1px solid #ffffff12;padding-bottom:18px;}
+.v-channel-banner{height:118px;display:grid;place-items:center;background:radial-gradient(circle at 20% 80%,#9417ff 0,transparent 42%),linear-gradient(115deg,#301071 0%,#192f82 55%,#080d2a 100%);position:relative;overflow:hidden;}
+.v-channel-banner:before,.v-channel-banner:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#a000ff33;filter:blur(3px);left:-45px;top:28px;}
+.v-channel-banner:after{left:auto;right:-65px;top:-85px;background:#3289ff33;}
+.v-channel-banner-mark{font-size:94px;line-height:1;font-weight:1000;letter-spacing:-12px;background:linear-gradient(135deg,#ec20ff,#55baff 75%);color:transparent;background-clip:text;-webkit-background-clip:text;z-index:1;text-shadow:0 8px 32px #681cff55;}
+.v-channel-feature-avatar{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;overflow:hidden;position:relative;margin:-39px 0 0 16px;background:linear-gradient(135deg,#b528ff,#4b22ca);border:4px solid #090714;color:#fff;font-size:34px;font-weight:900;z-index:2;}
+.v-channel-feature-avatar img{width:100%;height:100%;object-fit:cover;}
+.v-channel-feature-info{text-align:center;padding:0 16px;}.v-channel-feature-info h3{font-size:21px;margin:0 0 7px;font-weight:850;}.v-channel-subscriber-count{font-size:14px;color:#c4bad8;margin:0 0 12px;}.v-channel-description{font-size:15px;line-height:1.4;margin:0 0 18px;color:#f1eafa;}
+.v-channel-feature-subscribe{width:100%;height:52px;border:0;border-radius:28px;background:linear-gradient(100deg,#a514ed,#6419f5);color:#fff;font-size:17px;font-weight:850;}
+.v-channel-feature-subscribe.is-subscribed{background:#292235;border:1px solid #ffffff35;}
+.v-channel-content-tabs{position:sticky;bottom:0;background:#05040d;z-index:5;margin:0 -14px;padding:0 14px;border-top:0;border-bottom:0;}
+.v-channel-content-tabs button{padding:15px 2px 13px;font-size:14px;}
+.v-channel-detail-content{padding:3px 0 12px;min-height:72px;}
+.v-channel-tab-empty,.v-channel-about{padding:18px 12px;text-align:center;border-radius:15px;background:#ffffff06;color:#cfc6dc;font-size:13px;line-height:1.5;}
+.v-channel-tab-empty strong,.v-channel-about h3{display:block;color:#fff;font-size:15px;margin:0 0 6px;}.v-channel-tab-empty p,.v-channel-about p{margin:4px 0;}
+.v-channel-post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;}
+.v-channel-post-item{min-width:0;background:#11101a;overflow:hidden;}.v-channel-post-item img,.v-channel-post-item video{width:100%;aspect-ratio:1;object-fit:cover;display:block;}.v-channel-post-item p{font-size:11px;padding:6px;margin:0;max-height:48px;overflow:hidden;}
+@media(min-width:700px){.v-channel-screen{padding-left:24px;padding-right:24px;}.v-channel-content-tabs{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px;}}
+/* V36 Settings & Activity refresh */
+#vingupApp .v-settings-page{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));}
+#vingupApp .v-settings-page .v-settings-heading{align-items:flex-start;gap:12px;margin:8px 0 18px;}
+#vingupApp .v-settings-page .v-settings-heading>div{min-width:0;flex:1;}
+#vingupApp .v-settings-page .v-settings-heading .v-title{font-size:20px;line-height:1.25;}
+#vingupApp .v-settings-page .v-settings-heading .v-muted{margin:5px 0 0;font-size:12px;}
+#vingupApp .v-settings-page .v-settings-card{gap:7px;padding:15px;margin-bottom:12px;}
+#vingupApp .v-settings-page .v-settings-card>button{position:relative;min-height:48px;padding:12px 34px 12px 13px;line-height:1.3;background:#ffffff06;border-color:#ffffff0c;}
+#vingupApp .v-settings-page .v-settings-card>button span{display:block;margin-top:4px;color:#aaa4ba;font-size:11px;font-weight:400;}
+#vingupApp .v-settings-page .v-settings-card>button:after{content:'›';position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#b58aff;font-size:22px;font-weight:400;}
+#vingupApp .v-settings-page .v-settings-card h3{font-size:13px;letter-spacing:.07em;color:#c7a6ff;margin:0 0 5px;}
+#vingupApp .v-settings-page .v-settings-card h3 small{display:block;margin-top:5px;color:#aaa4ba;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;}
+#vingupApp .v-settings-page .v-setting-toggle{padding:11px 2px;}
+#vingupApp .v-settings-page .v-setting-toggle span{font-size:13px;color:#f4f0fb;}
+#vingupApp .v-settings-page .v-setting-toggle small{display:block;margin-top:4px;color:#aaa4ba;font-size:11px;font-weight:400;}
+#vingupApp .v-settings-page .v-setting-toggle input{flex:0 0 20px;}
+
+/* V37 profile actions and media */
+#vingupApp .v-profile-cover{height:150px;margin:0 0 12px;border-radius:0 0 22px 22px;background:linear-gradient(120deg,#26005f,#111b4d 58%,#070711);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px 18px;overflow:hidden}
+#vingupApp .v-profile-cover span{font-size:12px;font-weight:800;letter-spacing:2px;color:#fff;text-shadow:0 2px 10px #000}
+#vingupApp .v-profile-avatar img,#vingupApp .v-profile-avatar video{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#vingupApp .v-profile-stats button{background:transparent;border:0;color:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;cursor:pointer}
+#vingupApp .v-profile-quick-actions,#vingupApp .v-profile-account-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0;padding:0 14px}
+#vingupApp .v-profile-account-actions{margin:18px 0 30px}
+#vingupApp .v-profile-account-actions button,#vingupApp .v-profile-quick-actions button{min-height:42px}
+#vingupApp .v-danger{border:1px solid rgba(255,75,105,.55);background:rgba(130,20,48,.18);color:#ff8298;border-radius:12px;padding:10px 14px;font-weight:700}
+#vingupApp .v-edit-preview img,#vingupApp .v-edit-preview video{display:block;max-width:100%;max-height:180px;object-fit:cover;border-radius:16px}
+#vingupApp .v-edit-cover-preview img{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:16px}
+
+/* V38 — full-bleed Home feed and remove dark circular action backplates */
+#vingupApp:has(#tab-home.active) .v-content{
+  left:0!important;right:0!important;width:100vw!important;max-width:none!important;
+  padding:0 0 calc(94px + env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;overscroll-behavior-y:contain!important;
+}
+#vingupApp:has(#tab-home.active) #tab-home{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:0 0 24px!important;
+}
+#tab-home .v-home-heading{padding:10px 16px 8px!important;margin:0!important;}
+#tab-home .v-stories,#tab-home .v-feed-label{margin-left:14px!important;margin-right:14px!important;}
+#tab-home #vFeed{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;}
+#tab-home #vFeed .v-post{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border-radius:0!important;}
+#tab-home #vFeed .v-post .v-media-stage{width:100%!important;border-radius:0!important;}
+@media(max-width:600px){
+  #vingupApp:has(#tab-home.active) .v-content{padding-left:0!important;padding-right:0!important;}
+  #vingupApp:has(#tab-home.active) #tab-home{padding-left:0!important;padding-right:0!important;}
+}
+
+/* Keep action glyphs, remove the unwanted black circular backgrounds on every main screen. */
+#vingupApp .v-header-actions .v-icon,
+#vingupApp .v-home-heading>.v-icon,
+#vingupApp .v-reels-camera,
+#vingupApp .v-messages-top-actions .v-icon,
+#vingupApp .v-profile-top-actions .v-profile-icon,
+#vingupApp .v-profile-topbar .v-profile-icon,
+#vingupApp .v-post-more,
+#vingupApp .v-feed-author-actions .v-post-more,
+#vingupApp .v-message-search button,
+#vingupApp .v-channel-search-button,
+#vingupApp .v-explore-search-button{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+#vingupApp .v-header-actions .v-icon,
+#vingupApp .v-home-heading>.v-icon,
+#vingupApp .v-reels-camera,
+#vingupApp .v-messages-top-actions .v-icon,
+#vingupApp .v-profile-top-actions .v-profile-icon,
+#vingupApp .v-profile-topbar .v-profile-icon{
+  min-width:36px!important;min-height:36px!important;padding:4px!important;
+  color:#fff!important;display:inline-grid!important;place-items:center!important;
+}
+#vingupApp .v-header-actions .v-icon svg,
+#vingupApp .v-home-heading>.v-icon svg,
+#vingupApp .v-reels-camera svg,
+#vingupApp .v-messages-top-actions .v-icon svg,
+#vingupApp .v-profile-top-actions .v-profile-icon svg,
+#vingupApp .v-profile-topbar .v-profile-icon svg{fill:none!important;stroke:currentColor!important;}
+
+
+/* Vingup Chat Owner Control Centre — 40 protected configuration modules */
+.v-owner-summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;margin:12px 0;border:1px solid rgba(168,85,247,.35);border-radius:14px;background:rgba(91,33,182,.12)}
+.v-owner-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 18px}
+.v-owner-control{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:7px;min-height:72px;padding:12px;border:1px solid rgba(168,85,247,.24);border-radius:13px;background:rgba(18,13,31,.82);color:inherit;text-align:left}
+.v-owner-control span{font-weight:650;font-size:13px;line-height:1.3}
+.v-owner-control small{color:#b9a6d5;font-size:11px;line-height:1.3}
+.v-owner-control:active{transform:scale(.985)}
+.v-owner-audit-tools{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.v-owner-audit-tools button{flex:1 1 145px}
+@media(max-width:520px){.v-owner-control-grid{grid-template-columns:1fr}.v-owner-control{min-height:62px}}
+
+/* V38.1 — remove unwanted black circular icon backplates across every app screen.
+   Keep identity avatars, story rings, the V create button and camera shutter intact. */
+#vingupApp .v-header-actions button,
+#vingupApp .v-header-actions .v-icon,
+#vingupApp .v-home-heading > button:not(.v-story-camera),
+#vingupApp .v-reels-heading > button,
+#vingupApp .v-reels-camera,
+#vingupApp .v-reel-actions button,
+#vingupApp .v-reel-more-menu button,
+#vingupApp .v-post-more,
+#vingupApp .v-feed-author-actions button,
+#vingupApp .v-messages-top-actions button,
+#vingupApp .v-message-search button,
+#vingupApp .v-profile-top-actions .v-profile-icon,
+#vingupApp .v-profile-topbar .v-profile-icon,
+#vingupApp .v-channel-topbar button,
+#vingupApp .v-channel-search-toggle,
+#vingupApp .v-channel-search-button,
+#vingupApp .v-explore-search-button,
+#vingupApp .v-search-actions button,
+#vingupApp .v-notification-actions button,
+#vingupApp .v-alert-actions button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+#vingupApp .v-header-actions button,
+#vingupApp .v-reel-actions button,
+#vingupApp .v-messages-top-actions button,
+#vingupApp .v-profile-top-actions .v-profile-icon,
+#vingupApp .v-profile-topbar .v-profile-icon,
+#vingupApp .v-channel-topbar button {
+  color: #fff !important;
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-grid;
+  place-items: center;
+}
+#vingupApp .v-reel-actions button svg,
+#vingupApp .v-header-actions button svg,
+#vingupApp .v-channel-topbar button svg {
+  background: transparent !important;
+  fill: none !important;
+  stroke: currentColor !important;
+}

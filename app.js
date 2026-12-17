@@ -3079,12 +3079,17 @@ function applyVingupTheme(themeId, save=true){
 }
 
 function setupDashboardEvents() {
-  app.addEventListener('input', event => { if (event.target.matches('#vChannelSearch')) { vingupChannelSearch = event.target.value || ''; renderVingupChannelCards(); } });
-
   const app = $('#vingupApp');
   if (!app) return;
 
-  // ==========================================
+  app.addEventListener('input', event => {
+    if (event.target.matches('#vChannelSearch')) {
+      vingupChannelSearch = event.target.value || '';
+      renderVingupChannelCards();
+    }
+  });
+  
+// ==========================================
   // DASHBOARD CLICK EVENTS
   // ==========================================
 

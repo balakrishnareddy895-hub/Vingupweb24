@@ -943,32 +943,193 @@ body{padding:0!important}.vingup-welcome{position:relative;min-height:100svh;ove
 #vingupApp:has(#tab-reels.active) .v-content { top:0!important; bottom:0!important; padding:0!important; }
 #vingupApp:has(#tab-reels.active) #tab-reels { height:100dvh!important; min-height:100dvh!important; }
 #tab-reels #vReelsFeed { position:relative!important; width:100%!important; height:100dvh!important; min-height:100dvh!important; margin:0!important; padding:0!important; overflow:hidden!important; background:#000!important; }
-#tab-reels .v-reels-header { position:absolute!important; top:calc(env(safe-area-inset-top) + 10px)!important; left:18px!important; right:18px!important; z-index:30!important; display:flex!important; align-items:center!important; justify-content:space-between!important; pointer-events:none!important; }
-#tab-reels .v-reels-tabs { display:flex!important; align-items:center!important; gap:26px!important; margin:0!important; padding:0!important; background:transparent!important; border:0!important; border-radius:0!important; pointer-events:auto!important; }
-#tab-reels .v-reels-tabs button { position:relative!important; padding:8px 0 12px!important; border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; color:#ffffffbd!important; font-size:18px!important; font-weight:600!important; }
-#tab-reels .v-reels-tabs button.active { color:#fff!important; background:transparent!important; }
-#tab-reels .v-reels-tabs button.active:after { content:""; position:absolute; left:18%; right:18%; bottom:3px; height:3px; border-radius:3px; background:#d56bff; }
-#tab-reels .v-reels-camera { pointer-events:auto!important; width:42px!important; height:42px!important; display:grid!important; place-items:center!important; border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; color:#fff!important; }
-#tab-reels .v-reels-camera svg { width:28px!important; height:28px!important; stroke:currentColor!important; }
-#tab-reels .v-reels-stream { height:100dvh!important; max-height:none!important; padding:0!important; margin:0!important; overflow-y:auto!important; scroll-snap-type:y mandatory!important; }
-#tab-reels .v-reel-item, #tab-reels .v-reel-stage { width:100%!important; height:100dvh!important; min-height:100dvh!important; border-radius:0!important; }
-#tab-reels .v-reel-video { width:100%!important; height:100%!important; object-fit:cover!important; }
-#tab-reels .v-reel-actions button { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
-#tab-reels .v-reel-actions .v-icon-drawing { background:transparent!important; border:0!important; box-shadow:none!important; border-radius:0!important; }
-#tab-reels .v-reel-follow { border:0!important; border-radius:22px!important; padding:9px 18px!important; color:#fff!important; background:linear-gradient(110deg,#8b18ff,#126bff)!important; box-shadow:none!important; }
-#tab-reels .v-reel-follow.is-following { background:#ffffff24!important; border:1px solid #ffffff70!important; }
-#vReelsFeed.is-refreshing:after { content:""; position:absolute; top:calc(env(safe-area-inset-top) + 58px); left:50%; width:18px; height:18px; margin-left:-9px; border:2px solid #ffffff55; border-top-color:#d56bff; border-radius:50%; animation:vReelSpin .7s linear infinite; z-index:40; }
-.v-reels-loading { height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; background:#000; }
-.v-reels-spinner { width:26px; height:26px; border:3px solid #ffffff38; border-top-color:#d56bff; border-radius:50%; animation:vReelSpin .7s linear infinite; }
-@keyframes vReelSpin { to { transform:rotate(360deg); } }
-@media(max-width:600px) { #tab-reels .v-reel-actions { right:12px!important; bottom:calc(90px + env(safe-area-inset-bottom))!important; } #tab-reels .v-reel-bottom-info { bottom:calc(24px + env(safe-area-inset-bottom))!important; } }
-
-
-/* VINGUP v26 — clean Home header: remove the Search/Notifications circle cluster.
-   The Home story-create control and all other screen navigation remain available. */
-#vingupApp:has(#tab-home.active) .v-header-actions {
-  display: none !important;
+#tab-reels .v-reels-header {
+  position:absolute!important;
+  top:calc(env(safe-area-inset-top) + 10px)!important;
+  left:18px!important;
+  right:18px!important;
+  z-index:30!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  pointer-events:none!important;
 }
+
+#tab-reels .v-reels-tabs {
+  position:absolute!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:26px!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  white-space:nowrap!important;
+  pointer-events:auto!important;
+}
+
+#tab-reels .v-reels-tabs button {
+  position:relative!important;
+  padding:8px 0 12px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#ffffffbd!important;
+  font-size:18px!important;
+  font-weight:600!important;
+}
+
+#tab-reels .v-reels-tabs button.active {
+  color:#fff!important;
+  background:transparent!important;
+}
+
+#tab-reels .v-reels-tabs button.active:after {
+  content:"";
+  position:absolute;
+  left:18%;
+  right:18%;
+  bottom:3px;
+  height:3px;
+  border-radius:3px;
+  background:#d56bff;
+}
+
+#tab-reels .v-reels-camera {
+  position:absolute!important;
+  right:0!important;
+  top:0!important;
+  pointer-events:auto!important;
+  width:42px!important;
+  height:42px!important;
+  display:grid!important;
+  place-items:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#fff!important;
+}
+
+#tab-reels .v-reels-camera svg {
+  width:28px!important;
+  height:28px!important;
+  stroke:currentColor!important;
+}
+
+#tab-reels .v-reels-stream {
+  height:100dvh!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+  overflow-y:auto!important;
+  scroll-snap-type:y mandatory!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+
+#tab-reels .v-reel-item,
+#tab-reels .v-reel-stage {
+  width:100%!important;
+  height:100dvh!important;
+  min-height:100dvh!important;
+  border-radius:0!important;
+  scroll-snap-align:start!important;
+}
+
+#tab-reels .v-reel-video {
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+
+#tab-reels .v-reel-actions button {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+
+#tab-reels .v-reel-actions .v-icon-drawing {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+
+#tab-reels .v-reel-follow {
+  border:0!important;
+  border-radius:22px!important;
+  padding:9px 18px!important;
+  color:#fff!important;
+  background:linear-gradient(110deg,#8b18ff,#126bff)!important;
+  box-shadow:none!important;
+}
+
+#tab-reels .v-reel-follow.is-following {
+  background:#ffffff24!important;
+  border:1px solid #ffffff70!important;
+}
+
+#vReelsFeed.is-refreshing:after {
+  content:"";
+  position:absolute;
+  top:calc(env(safe-area-inset-top) + 58px);
+  left:50%;
+  width:18px;
+  height:18px;
+  margin-left:-9px;
+  border:2px solid #ffffff55;
+  border-top-color:#d56bff;
+  border-radius:50%;
+  animation:vReelSpin .7s linear infinite;
+  z-index:40;
+}
+
+.v-reels-loading {
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  color:#fff;
+  background:#000;
+}
+
+.v-reels-spinner {
+  width:26px;
+  height:26px;
+  border:3px solid #ffffff38;
+  border-top-color:#d56bff;
+  border-radius:50%;
+  animation:vReelSpin .7s linear infinite;
+}
+
+@keyframes vReelSpin {
+  to { transform:rotate(360deg); }
+}
+
+@media(max-width:600px) {
+  #tab-reels .v-reel-actions {
+    right:12px!important;
+    bottom:calc(90px + env(safe-area-inset-bottom))!important;
+  }
+
+  #tab-reels .v-reel-bottom-info {
+    bottom:calc(24px + env(safe-area-inset-bottom))!important;
+  }
+}
+
+/* VINGUP v26 — clean Home header */
+#vingupApp:has(#tab-home.active) .v-header-actions {
+  display:none!important;
+}
+
 
 /* VINGUP v27 — full-screen Story Camera, matching the supplied reference */
 #vingupApp #vStoryCamera[hidden],#vingupApp #vCreateLegacy[hidden]{display:none!important}

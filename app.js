@@ -3612,7 +3612,7 @@ function setupDashboardEvents() {
       if (chooser) chooser.hidden = false;
       if (editor) editor.hidden = true;
       const preferredMode = trigger.dataset.cameraDefault || 'story';
-      vingupCameraPreviousTab = app.querySelector('.v-nav [data-tab].active')?.dataset.tab || 'reels';
+      vingupCameraPreviousTab = app.querySelector('.v-section.active')?.id?.replace('tab-', '') || 'reels';
       app.querySelectorAll('[data-camera-mode]').forEach(button => button.classList.toggle('active', button.dataset.cameraMode === preferredMode));
       updateVingupCameraMode(preferredMode);
       switchTab('create');

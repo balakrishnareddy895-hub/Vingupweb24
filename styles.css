@@ -1126,10 +1126,6 @@ body{padding:0!important}.vingup-welcome{position:relative;min-height:100svh;ove
 }
 
 /* VINGUP v26 — clean Home header */
-#vingupApp:has(#tab-home.active) .v-header-actions {
-  display:none!important;
-}
-
 
 /* VINGUP v27 — full-screen Story Camera, matching the supplied reference */
 #vingupApp #vStoryCamera[hidden],#vingupApp #vCreateLegacy[hidden]{display:none!important}

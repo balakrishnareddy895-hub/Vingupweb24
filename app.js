@@ -4607,39 +4607,47 @@ console.error('Session restore error:', error);
 }
 
 // ==========================================
-// START APP
-// ==========================================
+ // START APP
+ // ==========================================
 
 async function startVingup() {
+  const hash = window.location.hash || '';
 
-const hash = window.location.hash || '';
+  if (hash.includes('type=recovery')) {
+    recoveryMode = true;
+  }
 
-if (hash.includes('type=recovery')) {
-recoveryMode = true;
+  await restoreSession();
+
+  // Create dashboard history entry after session restoration
+  if (!recoveryMode) {
+    const { data, error } = await db.auth.getSession();
+
+    if (!error && data.session) {
+      history.pushState(
+        { vingupDashboard: true },
+        '',
+        window.location.href
+      );
+    }
+  }
 }
 
-await restoreSession();
-
-}
 // KEEP DASHBOARD OPEN ON ANDROID BACK BUTTON
-
 window.addEventListener('popstate', async () => {
-
   const { data, error } = await db.auth.getSession();
 
   if (!error && data.session) {
-
-    showAccount(data.session);
-
+    // Preserve the currently open screen.
+    // Do not rebuild the dashboard.
     history.pushState(
       { vingupDashboard: true },
       '',
       window.location.href
     );
-
   }
-
 });
+
 startVingup();
 
 // ==========================================
